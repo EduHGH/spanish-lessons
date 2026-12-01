@@ -1,0 +1,2758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Clase 11 · ¡Qué bien que…!, ¡qué pena que…!, me parece fatal que · Stefan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg-canvas: #EDEAE1; --bg-surface: #F6F5F0; --bg-surface-2: #ECE9DF; --bg-cover: #362217;
+    --ink: #191919; --ink-muted: #5C574E; --line: #C8C2B4; --line-strong: #191919; --line-input: #8A8374;
+    /* marca: «action» cambia con el tema; «deep» y «highlight» son fijos */
+    --action: #172A45; --on-action: #F5F2EC; --deep: #172A45; --highlight: #FFC800;
+    --paper: #F5F2EC; --ink-fixed: #191919; --seg-bg: #191919; --seg-fg: #FFFFFF;
+    --accent-terra: #9D4324; --prog: #146C38;
+    --spk-npc: #9D4324; --spk-tu: #172A45;
+    --ok-bg: #E9F5EE; --ok-bd: #88C9A1; --ok-ink: #14532D;
+    --bad-bg: #FDECEC; --bad-bd: #E5A9A9; --bad-ink: #8A1F1F;
+    /* categorías gramaticales */
+    --hl-pink: #F6D2DC; --hl-orange: #F6C792; --hl-mint: #BBE6D6;
+    --hl-pink-ink: #191919; --hl-orange-ink: #191919; --hl-mint-ink: #191919;
+    /* radios, sombras y escala tipográfica */
+    --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-card: 20px; --r-pill: 999px;
+    --shadow-card: 0 1px 2px rgba(25,25,25,0.04);
+    --fs-xs: 12px; --fs-sm: 14px; --fs-md: 16px; --fs-lg: 20px; --fs-xl: 24px; --fs-2xl: 32px; --fs-3xl: 44px;
+  }
+  html.dark {
+    color-scheme: dark;
+    --bg-canvas: #141310; --bg-surface: #1E1C18; --bg-surface-2: #282520; --bg-cover: #2C1B12;
+    --ink: #F5F2EC; --ink-muted: #C2BCB0; --line: #464139; --line-strong: #8D8679; --line-input: #8D8679;
+    --action: #FFC800; --on-action: #191919; --seg-bg: #FFC800; --seg-fg: #191919;
+    --ok-bg: #1B3626; --ok-bd: #356B4B; --ok-ink: #A8E6C1;
+    --bad-bg: #3B1E1E; --bad-bd: #7A3B3B; --bad-ink: #F9BABA;
+    --hl-pink: #7D334A; --hl-orange: #7C4A15; --hl-mint: #1D5A45;
+    --hl-pink-ink: #FFF2F6; --hl-orange-ink: #FFF4E6; --hl-mint-ink: #E8FFF6;
+    --prog: #3FB26B;
+    --spk-npc: #F0A27F; --spk-tu: #FFC800;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg-canvas);
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: var(--fs-md);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 24px 16px 80px;
+  }
+
+  /* ── 1. ENCABEZADO SÓLIDO CON RESALTADO AMARILLO ── */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+    color: var(--paper);
+    padding: 36px 38px 30px;
+    margin-bottom: 22px;
+    border: 0;
+  }
+  .hero-eyebrow {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: var(--fs-xs);
+    color: var(--highlight);
+    font-weight: 600;
+    margin: 0 0 12px;
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-family: "Newsreader", Georgia, serif;
+    font-size: clamp(30px, 4.4vw, 44px);
+    line-height: 1.12;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: -0.015em;
+  }
+  .hero-hl {
+    position: relative;
+    display: inline-block;
+    color: var(--ink-fixed);
+    padding: 0 10px;
+    margin: 0 2px;
+    z-index: 1;
+  }
+  .hero-hl::before {
+    content: "";
+    position: absolute;
+    inset: 3px -2px 2px;
+    background: var(--highlight);
+    border-radius: var(--r-sm);
+    transform: rotate(-0.8deg);
+    z-index: -1;
+  }
+  .hero-sub {
+    margin: 0 0 16px;
+    font-family: "Newsreader", Georgia, serif;
+    font-style: italic;
+    font-size: var(--fs-lg);
+    color: #E8E2D6;
+  }
+  .hero-desc {
+    margin: 0 0 6px;
+    font-size: var(--fs-md);
+    color: var(--paper);
+    max-width: 72ch;
+  }
+  .hero-desc-tr {
+    margin: 0 0 22px;
+    font-family: "Newsreader", Georgia, serif;
+    font-style: italic;
+    font-size: var(--fs-sm);
+    color: #D7CFC2;
+    max-width: 72ch;
+  }
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.16);
+  }
+  .hero-meta-k {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: var(--fs-sm);
+    color: #D7CFC2;
+  }
+  .hero-meta-k strong {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-style: normal;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: #E8E2D6;
+  }
+  .hero-meta-v {
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-top: 2px;
+  }
+
+  /* ── 2. BARRA DE CONTROLES ── */
+  .topbar {
+    position: sticky;
+    top: 10px;
+    z-index: 40;
+    background: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 20px rgba(25,25,25,0.06);
+  }
+  .topbar-left, .topbar-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 14px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line);
+    background: var(--bg-surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .15s, border-color .15s;
+  }
+  .btn:hover {
+    background: var(--bg-surface-2);
+    border-color: var(--line-strong);
+  }
+  .btn[aria-pressed="true"], .btn[aria-expanded="true"] { background: var(--action); color: var(--on-action); border-color: var(--action); }
+  .seg-lang {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+    background: var(--bg-surface-2);
+    gap: 2px;
+  }
+  .seg-lang button {
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    transition: background-color .15s, color .15s;
+  }
+  .seg-lang button.active { background: var(--seg-bg); color: var(--seg-fg); }
+  .prog-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: var(--fs-xs);
+    color: var(--ink-muted);
+    padding: 0 6px;
+  }
+  .prog-track {
+    width: 68px;
+    height: 7px;
+    border-radius: var(--r-pill);
+    background: var(--bg-surface-2);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--prog);
+    transition: width .25s ease;
+  }
+
+  .badge-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: var(--r-pill);
+    background: var(--accent-terra);
+    color: #FFFFFF;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+  }
+
+  /* ── MENÚ DESPLEGABLE (DRAWER) ── */
+  .menu-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(25,25,25,0.45);
+    z-index: 60;
+    display: none;
+  }
+  .menu-backdrop.open { display: block; }
+  .menu-drawer {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    bottom: 16px;
+    width: min(330px, calc(100vw - 32px));
+    background: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 20px;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+  }
+  .menu-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+  }
+  .menu-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: var(--r-sm);
+    text-decoration: none;
+    color: var(--ink);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    border: 1px solid transparent;
+  }
+  .menu-nav a:hover {
+    background: var(--bg-surface-2);
+    border-color: var(--line);
+  }
+  /* Traducciones EN/FR de los textos generados por JS */
+  .js-tr { display: block; margin-top: 2px; font-family: "Newsreader", Georgia, serif; font-style: italic; font-weight: 400; font-size: 0.92em; text-transform: none; letter-spacing: normal; color: var(--ink-muted); }
+  .js-tr.js-tr-in { display: inline; margin: 0 0 0 0.4em; }
+  .chip .js-tr, .opt-btn .js-tr { color: inherit; }
+  .menu-nav .m-lbl { display: inline-flex; align-items: center; gap: 10px; }
+  .menu-ico { width: 18px; height: 18px; flex-shrink: 0; color: var(--ink); }
+  .menu-nav span.m-time {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: var(--fs-xs);
+    color: var(--ink-muted);
+  }
+
+  /* ── CONTENEDORES DE SECCIÓN ── */
+  section.card-sec {
+    background: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    padding: 28px 30px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-card);
+    scroll-margin-top: 84px;
+  }
+  .sec-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .sec-h2 {
+    margin: 0;
+    font-family: "Newsreader", Georgia, serif;
+    font-size: var(--fs-2xl);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .sec-sub-it {
+    font-family: "Newsreader", Georgia, serif;
+    font-style: italic;
+    font-size: var(--fs-md);
+    color: var(--ink-muted);
+  }
+  .sec-lead { margin: 0 0 3px; font-size: var(--fs-md); }
+  .sec-lead-tr {
+    margin: 0;
+    font-family: "Newsreader", Georgia, serif;
+    font-style: italic;
+    font-size: var(--fs-sm);
+    color: var(--ink-muted);
+  }
+  .sec-div {
+    border: 0;
+    height: 1px;
+    background: var(--line);
+    margin: 16px 0 20px;
+  }
+
+  /* Visibilidad de idiomas */
+  body.lang-es .tr { display: none !important; }
+  body.lang-en .tr-fr { display: none !important; }
+  body.lang-fr .tr-en { display: none !important; }
+  /* Sin mirar: se difumina solo el contenido; títulos y botones se quedan visibles */
+  body.sin-mirar .ref-blur > table,
+  body.sin-mirar .ref-blur > .conj-grid,
+  body.sin-mirar .ref-blur > .motion-stage {
+    filter: blur(7px);
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* ── 3. PLAN DE HOY ── */
+  .plan-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-bottom: 14px;
+  }
+  .plan-summary {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: var(--fs-xs);
+    color: var(--ink-muted);
+  }
+  .plan-bar {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    padding: 5px;
+    background: transparent;
+    margin-bottom: 22px;
+  }
+  /* Marco hand-drawn (mismo trazo que el cuadro final; el texto queda nítido) */
+  .plan-bar::before, .plan-bar::after { content: ""; position: absolute; pointer-events: none; }
+  .plan-bar::before { inset: 0; z-index: -1; background: var(--bg-surface-2); border: 2px solid var(--line-strong); border-radius: 14px 10px 16px 9px; filter: url(#hd-card-a); }
+  .plan-bar::after { inset: 5px -4px -5px 4px; z-index: -2; border: 2px solid var(--highlight); border-radius: 10px 15px 9px 14px; filter: url(#hd-card-b); }
+  .plan-seg {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 8px;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    flex-basis: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  /* Marcador pastel de cada tramo (mismos colores que los resaltados) */
+  .plan-seg:nth-child(5n+1) { --hl: #F6D2DC; }
+  .plan-seg:nth-child(5n+2) { --hl: #F6C792; }
+  .plan-seg:nth-child(5n+3) { --hl: #BBE6D6; }
+  .plan-seg:nth-child(5n+4) { --hl: #F6D2DC; }
+  .plan-seg:nth-child(5n+5) { --hl: #F6C792; }
+  html.dark .plan-seg:nth-child(5n+1), html.dark .plan-seg:nth-child(5n+4) { --hl: #7D334A; }
+  html.dark .plan-seg:nth-child(5n+2), html.dark .plan-seg:nth-child(5n+5) { --hl: #7C4A15; }
+  html.dark .plan-seg:nth-child(5n+3) { --hl: #1D5A45; }
+  .plan-seg::before { content: ""; position: absolute; inset: 2px 3px; z-index: -1; background: var(--hl); border: 2px solid transparent; border-radius: 10px 7px 11px 6px; transform-origin: left center; filter: url(#hd-card-a); }
+  .plan-seg:nth-child(2)::before, .plan-seg:nth-child(4)::before { filter: url(#hd-card-b); border-radius: 7px 11px 6px 10px; }
+  .plan-seg:nth-child(3)::before { filter: url(#hd-card-c); border-radius: 11px 6px 10px 8px; }
+  /* Separador dibujado a mano */
+  .plan-seg:not(:last-child)::after { content: ""; position: absolute; top: 5px; bottom: 5px; right: -1px; width: 0; border-left: 2px solid var(--line-strong); z-index: 1; pointer-events: none; filter: url(#hd-line-a); }
+  .plan-seg:nth-child(2):not(:last-child)::after { filter: url(#hd-line-b); }
+  .plan-seg:nth-child(3):not(:last-child)::after { filter: url(#hd-line-c); }
+  .plan-seg:nth-child(4):not(:last-child)::after { filter: url(#hd-line-b); }
+  /* Hover / foco: el marcador se «entinta» y hierve (sin transición, es stop-motion) */
+  .plan-seg:hover::before, .plan-seg:focus-visible::before { border-color: var(--line-strong); }
+  .plan-bar:not(.tl-go) .plan-seg:hover::before, .plan-bar:not(.tl-go) .plan-seg:focus-visible::before { animation: cc-boil 0.5s cubic-bezier(.22,1,.36,1) 2; }
+  .plan-seg .pm {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: var(--fs-xs);
+    color: var(--ink);
+  }
+  .plan-tips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .plan-tip {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 16px 18px;
+  }
+  .plan-tip p { margin: 0 0 6px; font-size: var(--fs-sm); font-weight: 500; }
+  .plan-tip p.tr {
+    margin: 0;
+    font-family: "Newsreader", Georgia, serif;
+    font-style: italic;
+    font-size: var(--fs-sm);
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+  .plan-tip strong {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: var(--fs-sm);
+    margin-right: 4px;
+  }
+
+  /* ── 4. HABLAMOS ── */
+  .modismo-card {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    background: transparent;
+    border: 0;
+    padding: 26px 24px;
+    text-align: center;
+    cursor: pointer; margin-bottom: 22px; color: var(--ink); font: inherit; }
+  /* Tarjeta hand-drawn: papel con trazo irregular + contorno amarillo desplazado (el texto queda nítido) */
+  .modismo-card::before, .modismo-card::after { content: ""; position: absolute; pointer-events: none; }
+  .modismo-card::before { inset: 0; z-index: -1; background: var(--bg-surface); border: 2px solid var(--line-strong); border-radius: 18px 14px 20px 12px; filter: url(#hd-card-a); transition: background-color .15s; }
+  .modismo-card::after { inset: 6px -5px -6px 5px; z-index: -2; border: 2px solid var(--highlight); border-radius: 14px 20px 12px 18px; filter: url(#hd-card-b); }
+  .modismo-card:hover::before { background: var(--bg-surface-2); }
+  .modismo-card.cc-wait { opacity: 0; }
+  .modismo-card.cc-go { animation: cc-pop 0.5s cubic-bezier(.22,1,.36,1) both; }
+  .modismo-card.cc-go::before, .modismo-card.md-boil::before { animation: cc-boil 0.5s cubic-bezier(.22,1,.36,1) 4; }
+  .modismo-card.cc-go::after, .modismo-card.md-boil::after { animation: cc-boil2 0.5s cubic-bezier(.22,1,.36,1) 4; }
+  .modismo-card[data-flipped="1"] .m-front { display: none; }
+  .modismo-card .m-back { display: none; text-align: left; max-width: 640px; margin: 0 auto; }
+  .modismo-card[data-flipped="1"] .m-back { display: block; }
+  .m-kicker {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: var(--fs-xs);
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+  .m-expr { font-size: var(--fs-xl); font-weight: 800; margin-bottom: 6px; }
+  .m-ipa { font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; font-size: var(--fs-sm); color: var(--ink-muted); margin-bottom: 6px; }
+  .m-tr { font-family: "Newsreader", Georgia, serif; font-style: italic; font-size: var(--fs-md); color: var(--ink-muted); }
+  .audio-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+  .q-panel, .tips-drawer {
+    margin-top: 12px;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 16px 20px;
+  }
+  .into-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0 12px;
+  }
+  .into-card {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .chunks { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .chunk {
+    padding: 6px 12px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line);
+    background: var(--bg-surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .chunk.is-active { background: var(--action); color: var(--on-action); border-color: var(--action); }
+
+  /* ── RESALTADOS SEMÁNTICOS E ICONOS DE SECCIÓN ── */
+  .sec-ico {
+    width: 22px;
+    height: 22px;
+    color: var(--ink);
+    flex-shrink: 0;
+    transform: translateY(2px);
+  }
+  .hl-pink, .hl-orange, .hl-mint {
+    display: inline-block; padding: 1px 6px; border-radius: var(--r-sm); font-weight: 700; color: var(--hl-ink);
+    background: linear-gradient(var(--hl), var(--hl)) no-repeat left center / var(--hl-w, 100%) 100%;
+    text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; /* segundo canal además del color */
+  }
+  .hl-pink { --hl: var(--hl-pink); --hl-ink: var(--hl-pink-ink); text-decoration-style: solid; }
+  .hl-orange { --hl: var(--hl-orange); --hl-ink: var(--hl-orange-ink); text-decoration-style: dashed; }
+  .hl-mint { --hl: var(--hl-mint); --hl-ink: var(--hl-mint-ink); text-decoration-style: dotted; }
+
+  /* ── 5. EXPLICACIÓN FUSIONADA (MÁXIMA INFORMACIÓN) ── */
+  .truco-banner {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--action);
+    border-radius: var(--r-md);
+    padding: 13px 16px;
+    margin-bottom: 16px;
+    font-size: var(--fs-sm);
+  }
+  .decide {
+    display: grid;
+    grid-template-columns: minmax(150px, 215px) 48px minmax(0, 1fr);
+    align-items: stretch;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 22px 20px;
+    margin-bottom: 16px;
+  }
+  .step-k {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+  /* Nodo de pregunta: mismo trazo hand-drawn que el cuadro final */
+  .dec-q { position: relative; isolation: isolate; align-self: center; display: flex; flex-direction: column; gap: 3px; padding: 16px 18px; color: var(--paper); }
+  .dec-q::before, .dec-q::after { content: ""; position: absolute; pointer-events: none; }
+  .dec-q::before { inset: 0; z-index: -1; background: var(--deep); border-radius: 16px 20px 14px 18px; filter: url(#hd-card-c); }
+  .dec-q::after { inset: 6px -5px -6px 5px; z-index: -2; border: 2px solid var(--highlight); border-radius: 18px 12px 20px 14px; filter: url(#hd-card-a); }
+  .dec-q .step-k { color: #C9D3E3; }
+  .dec-q strong { font-size: var(--fs-md); }
+  .dec-q-sub { font-size: var(--fs-sm); color: #D5DCE8; }
+  .dec-q .dec-tr { color: #C9D3E3; }
+  .dec-fork { width: 100%; height: 100%; min-height: 120px; display: block; overflow: visible; filter: url(#hd-a); }
+  .dec-fork path { fill: none; stroke: var(--line-strong); stroke-width: 2.2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .dec-rows { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; }
+  .dec-row { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); align-items: center; gap: 10px; padding: 8px 0; }
+  .dec-cond { display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-sm); }
+  .dec-eg { font-weight: 600; }
+  .dec-arrow, .ms-arrow, .fx-arrow { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: url(#hd-a); flex: none; }
+  .dec-arrow { width: 44px; height: 16px; }
+  .dec-res { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+  .dec-chip { position: relative; isolation: isolate; display: inline-block; padding: 8px 14px; font-size: var(--fs-md); color: var(--ink); }
+  .dec-chip::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hl); border: 2px solid transparent; border-radius: 10px 7px 11px 6px; transform-origin: left center; filter: url(#hd-card-a); }
+  .dec-chip.pink { --hl: var(--hl-pink); }
+  .dec-chip.mint { --hl: var(--hl-mint); }
+  .dec-row:nth-child(2) .dec-chip::before { filter: url(#hd-card-b); border-radius: 7px 11px 6px 10px; }
+  .dec-ex { font-family: "Newsreader", Georgia, serif; font-size: var(--fs-md); font-weight: 600; }
+  .dec-tr { display: block; font-family: "Newsreader", Georgia, serif; font-style: italic; font-size: var(--fs-sm); font-weight: 400; color: var(--ink-muted); }
+  .patron-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+  .patron-main {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: var(--fs-xl);
+    font-weight: 700;
+  }
+  .patron-notes {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: var(--fs-xs);
+    color: var(--ink-muted);
+    text-align: right;
+  }
+  .motion-box {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .motion-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .motion-stage {
+    background: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .m-node {
+    position: relative;
+    isolation: isolate;
+    padding: 11px 16px;
+    text-align: center;
+    font-weight: 700;
+  }
+  .m-node::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--nb); border: 1.5px solid var(--nbd); border-radius: 12px 9px 13px 8px; filter: url(#hd-card-a); }
+  .m-node small { display: block; font-size: var(--fs-xs); font-weight: 500; opacity: 0.85; }
+  .m-node.steel { --nb: var(--deep); --nbd: var(--deep); color: var(--paper); }
+  .m-node.bridge { --nb: #FDE7D9; --nbd: #E3A788; color: #5D1800; }
+  .m-node.pink { --nb: #FCE9EC; --nbd: #DFB5BE; color: var(--ink-fixed); }
+  .m-node.ghost { --nb: transparent; --nbd: var(--ink-muted); color: var(--ink-muted); }
+  .m-node.ghost::before { border-style: dashed; }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .rule-card {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 16px 18px;
+  }
+  .table-card {
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .table-card-head {
+    padding: 12px 16px;
+    background: var(--bg-surface-2);
+    border-bottom: 1px solid var(--line);
+    font-family: "Newsreader", Georgia, serif;
+    font-size: var(--fs-lg);
+    font-weight: 700;
+  }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+  table.cmp th {
+    text-align: left;
+    padding: 10px 14px;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: var(--fs-xs);
+    color: var(--ink-muted);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-surface);
+  }
+  table.cmp td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  table.cmp tr:last-child td { border-bottom: none; }
+
+  .conj-box {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .verb-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .conj-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .conj-cell {
+    background: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    padding: 10px 12px;
+  }
+  .conj-cell small {
+    display: block;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: var(--fs-xs);
+    color: var(--ink-muted);
+  }
+  .conj-cell strong { font-size: var(--fs-md); }
+  .chips-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .chip {
+    padding: 6px 12px;
+    border-radius: var(--r-pill);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    border: 1px solid transparent;
+  }
+  .chip.bad { background: var(--bad-bg); border-color: var(--bad-bd); color: var(--bad-ink); text-decoration: line-through; }
+  .chip.good { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-ink); }
+  .flip-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .flip-card {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 14px 16px;
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink);
+    font-family: inherit;
+  }
+  .flip-card .fc-back { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: var(--fs-sm); }
+  .flip-card[data-open="1"] .fc-back { display: block; }
+
+  /* ── 6. EJERCICIOS DE AUTO-CORRECCIÓN (SIN BOTÓN COMPROBAR) ── */
+  .ex-block {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .ex-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .ex-item {
+    background: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .ex-item:last-child { margin-bottom: 0; }
+  .opt-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .opt-btn {
+    padding: 7px 13px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line);
+    background: var(--bg-surface-2);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .opt-btn.is-ok { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-ink); }
+  .opt-btn.is-bad { background: var(--bad-bg); border-color: var(--bad-bd); color: var(--bad-ink); }
+
+  input.auto-inp {
+    padding: 6px 10px;
+    border-radius: var(--r-sm);
+    border: 1.5px solid var(--line);
+    background: var(--bg-surface-2);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    min-width: 140px;
+  }
+  input.auto-inp.is-ok { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-ink); }
+  input.auto-inp.is-bad { background: var(--bad-bg); border-color: var(--bad-bd); color: var(--bad-ink); }
+  .fb-msg {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+  .fb-msg.ok { color: var(--ok-ink); }
+  .fb-msg.bad { color: var(--bad-ink); }
+
+  /* Ordena la frase */
+  .tile-zone {
+    min-height: 44px;
+    padding: 8px;
+    border-radius: var(--r-sm);
+    border: 1px dashed var(--line);
+    background: var(--bg-surface-2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+  }
+  .tile-btn {
+    padding: 6px 11px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line);
+    background: var(--bg-surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Empareja */
+  .match-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .match-col { display: flex; flex-direction: column; gap: 8px; }
+  .match-btn {
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line);
+    background: var(--bg-surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .match-btn.sel { border-color: var(--action); box-shadow: 0 0 0 2px var(--action); }
+  .match-btn.done { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-ink); cursor: default; }
+  .match-btn.err { background: var(--bad-bg); border-color: var(--bad-bd); color: var(--bad-ink); }
+
+  /* ── 7. CIERRE Y HUB DE ESTUDIO ── */
+  .closing-card { position: relative; isolation: isolate; background: transparent; color: var(--paper); border-radius: var(--r-md); padding: 22px 24px; margin: 14px 0 10px; }
+  .closing-card p { margin: 0 0 6px; color: var(--paper); }
+  .closing-card p.tr { color: #D5DFEE; font-family: "Newsreader", Georgia, serif; font-style: italic; }
+
+  /* ── Lectura cultural (cierre de la sección 02) ── */
+  .cultura-card { position: relative; isolation: isolate; background: transparent; color: var(--paper); border: 0; border-radius: var(--r-lg); padding: 22px 26px 20px; margin: 18px 0 12px; }
+  .cultura-card .cc-label {
+    margin: 0 0 10px;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--highlight);
+  }
+  .cultura-card .cc-title {
+    margin: 0 0 12px;
+    font-family: "Newsreader", Georgia, serif;
+    font-size: var(--fs-lg);
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: normal;
+    color: #FFFFFF;
+  }
+  .cultura-card p { margin: 0 0 8px; color: var(--paper); font-size: var(--fs-md); line-height: 1.55; }
+  .cultura-card p.cc-tr { margin: 0; color: #D5DFEE; font-family: "Newsreader", Georgia, serif; font-style: italic; font-size: var(--fs-md); }
+  body.lang-en .cc-es, body.lang-fr .cc-es { display: none; }
+  textarea.notes-area {
+    width: 100%;
+    min-height: 96px;
+    padding: 12px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+    background: var(--bg-surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    resize: vertical;
+  }
+
+  @media (max-width: 760px) {
+    .hero { padding: 26px 22px; }
+    .plan-tips, .rules-grid, .conj-grid, .flip-grid, .match-grid { grid-template-columns: 1fr; }
+    .decide { grid-template-columns: 1fr; padding: 18px 16px; }
+    .dec-q { margin: 0 6px 18px 0; }
+    .dec-fork { display: none; }
+    .dec-row { grid-template-columns: 1fr; gap: 6px; background: var(--bg-surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; margin-bottom: 10px; }
+    .dec-arrow { transform: rotate(90deg); margin: 12px 0 12px 8px; }
+    .fx-row { grid-template-columns: 1fr; }
+    .plan-bar { flex-wrap: wrap; gap: 4px; }
+    .plan-seg { flex: 1 1 auto; }
+    .plan-seg::after { display: none; }
+    .patron-notes { text-align: left; }
+  }
+
+  /* ── ACCESIBILIDAD (WCAG 2.2 AA) ── */
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  html { scroll-padding-top: 96px; }
+  :focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+  ::placeholder { color: var(--ink-muted); opacity: 1; }
+  
+  .modismo-card .m-front { display: block; }
+  .modismo-card .m-front > span, .modismo-card .m-back > span, .flip-card > span { display: block; }
+  input.auto-inp, textarea.notes-area { border-color: var(--line-input); }
+  input.auto-inp { min-width: min(140px, 100%); max-width: 100%; }
+  .inf-hint { font-size: var(--fs-sm); color: var(--ink-muted); font-style: italic; }
+  .table-card { overflow-x: auto; }
+  /* Acierto/error: marca en la propia opción, no solo color */
+  .opt-btn.is-ok::after, .match-btn.done::after { content: " ✓"; }
+  .opt-btn.is-bad::after, .match-btn.err::after { content: " ✗"; }
+  .opt-btn.is-bad, .match-btn.err { border-style: dashed; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
+  @media (forced-colors: active) {
+    .prog-fill { background: Highlight; }
+    .opt-btn.is-ok, .match-btn.done { border-width: 3px; }
+  }
+
+  /* ── Iconos hand-drawn + stop-motion (≈6 fps, 3 fotogramas) ── */
+  svg[aria-hidden="true"][viewBox="0 0 24 24"] {
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round; }
+  svg[aria-hidden="true"][viewBox="0 0 24 24"].ico-go { animation: ico-stop 0.5s cubic-bezier(.22,1,.36,1) 3; }
+  @keyframes ico-stop {
+    0%   { filter: url(#hd-a); rotate: 0deg; translate: 0 0; }
+    33%  { filter: url(#hd-b); rotate: -2deg; translate: 0.3px 0.2px; }
+    66%  { filter: url(#hd-c); rotate: 1.5deg; translate: -0.2px -0.3px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg[aria-hidden="true"][viewBox="0 0 24 24"].ico-go { animation: none; }
+  }
+
+  /* ── Resaltados en stop-motion: el marcador se «dibuja» en 6 fotogramas al entrar en pantalla ── */
+  .hl-wait { --hl-w: 0%; }
+  :is(.hl-pink, .hl-orange, .hl-mint).hl-go { animation: hl-draw 0.6s cubic-bezier(.22,1,.36,1) both, hl-jit 0.6s cubic-bezier(.22,1,.36,1) both; }
+  .hero-hl::before { transform-origin: left center; }
+  .hero-hl.hl-wait::before { transform: scaleX(0) rotate(-0.8deg); }
+  .hero-hl.hl-go::before { animation: hl-hero 0.7s cubic-bezier(.22,1,.36,1) both, hl-jit 0.7s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes hl-draw { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+  @keyframes hl-hero { from { transform: scaleX(0) rotate(-0.8deg); } to { transform: scaleX(1) rotate(-0.8deg); } }
+  @keyframes hl-jit {
+    0% { rotate: -1.2deg; } 17% { rotate: 0.8deg; } 34% { rotate: -0.6deg; }
+    51% { rotate: 0.9deg; } 68% { rotate: -0.4deg; } 85% { rotate: 0.3deg; } 100% { rotate: 0deg; }
+  }
+
+  /* ── Cuadro final hand-drawn + stop-motion ── */
+  
+  .closing-card::before, .closing-card::after { content: ""; position: absolute; pointer-events: none; }
+  .closing-card::before { inset: 0; z-index: -1; background: var(--deep); border-radius: 18px 14px 20px 12px; filter: url(#hd-card-a); }
+  .closing-card::after { inset: 6px -5px -6px 5px; z-index: -2; border: 2px solid var(--highlight); border-radius: 14px 20px 12px 18px; filter: url(#hd-card-b); }
+  .closing-card.cc-wait { opacity: 0; }
+  .closing-card.cc-go { animation: cc-pop 0.5s cubic-bezier(.22,1,.36,1) both; }
+  .closing-card.cc-go::before { animation: cc-boil 0.5s cubic-bezier(.22,1,.36,1) 4; }
+  .closing-card.cc-go::after { animation: cc-boil2 0.5s cubic-bezier(.22,1,.36,1) 4; }
+  @keyframes cc-pop {
+    0% { opacity: 0; rotate: -2deg; scale: 0.96; } 20% { opacity: 1; rotate: 1.6deg; scale: 1.02; }
+    40% { rotate: -1deg; scale: 0.99; } 60% { rotate: 0.7deg; scale: 1.01; } 80% { rotate: -0.3deg; scale: 1; } 100% { opacity: 1; rotate: 0deg; scale: 1; }
+  }
+  @keyframes cc-boil { 0% { filter: url(#hd-card-a); } 33% { filter: url(#hd-card-b); } 66% { filter: url(#hd-card-c); } }
+  @keyframes cc-boil2 { 0% { filter: url(#hd-card-b); } 33% { filter: url(#hd-card-c); } 66% { filter: url(#hd-card-a); } }
+
+  /* ── Cabecera hand-drawn + stop-motion: mismo trazo que el cuadro final (el texto queda nítido) ── */
+  .hero::before, .hero::after { content: ""; position: absolute; pointer-events: none; }
+  .hero::before { inset: 0; z-index: -1; background: var(--bg-cover); border-radius: 24px 18px 26px 16px; filter: url(#hd-card-b); }
+  .hero::after { inset: 6px -5px -6px 5px; z-index: -2; border: 2px solid var(--highlight); border-radius: 18px 24px 16px 22px; filter: url(#hd-card-c); }
+  .hero.cc-wait { opacity: 0; }
+  .hero.cc-go { animation: cc-pop 0.5s cubic-bezier(.22,1,.36,1) both; }
+  .hero.cc-go::before { animation: cc-boil 0.5s cubic-bezier(.22,1,.36,1) 4; }
+  .hero.cc-go::after { animation: cc-boil2 0.5s cubic-bezier(.22,1,.36,1) 4; }
+
+  /* ── Nota cultural: mismo estilo hand-drawn + stop-motion que el cuadro final ── */
+  
+  .cultura-card::before, .cultura-card::after { content: ""; position: absolute; pointer-events: none; }
+  .cultura-card::before { inset: 0; z-index: -1; background: var(--deep); border-radius: 16px 20px 14px 18px; filter: url(#hd-card-c); }
+  .cultura-card::after { inset: 6px -5px -6px 5px; z-index: -2; border: 2px solid var(--highlight); border-radius: 18px 12px 20px 14px; filter: url(#hd-card-a); }
+  .cultura-card.cc-wait { opacity: 0; }
+  .cultura-card.cc-go { animation: cc-pop 0.5s cubic-bezier(.22,1,.36,1) both; }
+  .cultura-card.cc-go::before { animation: cc-boil2 0.5s cubic-bezier(.22,1,.36,1) 4; }
+  .cultura-card.cc-go::after { animation: cc-boil 0.5s cubic-bezier(.22,1,.36,1) 4; }
+  /* ── Timeline «Plan de hoy»: mismo hand-drawn + stop-motion ── */
+  .plan-bar.tl-wait::before, .plan-bar.tl-wait::after { opacity: 0; }
+  .plan-bar.tl-wait .plan-seg::before { transform: scaleX(0) rotate(-0.8deg); }
+  .plan-bar.tl-wait .plan-seg > span, .plan-bar.tl-wait .plan-seg::after { opacity: 0; }
+  .plan-bar.tl-go::before { animation: tl-frame 0.5s cubic-bezier(.22,1,.36,1) both, cc-boil 0.5s cubic-bezier(.22,1,.36,1) 4; }
+  .plan-bar.tl-go::after { animation: tl-frame 0.5s cubic-bezier(.22,1,.36,1) both, cc-boil2 0.5s cubic-bezier(.22,1,.36,1) 4; animation-delay: 0.12s; }
+  .plan-bar.tl-go .plan-seg::before { animation: tl-draw 0.5s cubic-bezier(.22,1,.36,1) both, hl-jit 0.5s cubic-bezier(.22,1,.36,1) both, cc-boil 0.5s cubic-bezier(.22,1,.36,1) 4; animation-delay: calc(0.35s + var(--i, 0) * 0.4s); }
+  .plan-bar.tl-go .plan-seg > span { animation: tl-label 0.4s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(0.6s + var(--i, 0) * 0.4s); }
+  .plan-bar.tl-go .plan-seg::after { animation: tl-line 0.5s cubic-bezier(.22,1,.36,1) both, tl-line-boil 0.5s cubic-bezier(.22,1,.36,1) 4; animation-delay: calc(0.65s + var(--i, 0) * 0.4s); }
+  @keyframes tl-frame {
+    0% { opacity: 0; rotate: -0.4deg; } 25% { opacity: 1; rotate: 0.3deg; }
+    50% { rotate: -0.2deg; } 75% { rotate: 0.1deg; } 100% { opacity: 1; rotate: 0deg; }
+  }
+  @keyframes tl-draw { from { transform: scaleX(0) rotate(-0.8deg); } to { transform: scaleX(1); } }
+  @keyframes tl-label {
+    0% { opacity: 0; rotate: -3deg; scale: 0.9; } 25% { opacity: 1; rotate: 2deg; scale: 1.06; }
+    50% { rotate: -1.2deg; scale: 0.98; } 75% { rotate: 0.6deg; scale: 1.02; } 100% { opacity: 1; rotate: 0deg; scale: 1; }
+  }
+  @keyframes tl-line { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 1; } }
+  @keyframes tl-line-boil { 0% { filter: url(#hd-line-a); } 33% { filter: url(#hd-line-b); } 66% { filter: url(#hd-line-c); } }
+  @media (prefers-reduced-motion: reduce) {
+    .plan-bar .plan-seg:hover::before, .plan-bar .plan-seg:focus-visible::before { animation: none; }
+  }
+  /* ── Contraste: la glosa dentro de un botón activo hereda el color del botón ── */
+  .btn[aria-pressed="true"] .js-tr, .btn[aria-expanded="true"] .js-tr { color: inherit; opacity: 0.9; }
+
+  /* ── Conjugador: la terminación es el patrón ── */
+  .conj-cell .cj-end { padding: 1px 3px; margin-left: 1px; }
+
+  /* ── Diagrama de decisión: hand-drawn + stop-motion ── */
+  @keyframes dc-wipe { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0 -10% 0); } }
+  @keyframes dc-line-boil { 0% { filter: url(#hd-a); } 33% { filter: url(#hd-b); } 66% { filter: url(#hd-c); } }
+  .decide.dc-wait .dec-q, .decide.dc-wait .dec-cond, .decide.dc-wait .dec-chip > strong, .decide.dc-wait .dec-ex, .decide.dc-wait .dec-res .dec-tr { opacity: 0; }
+  .decide.dc-wait .dec-fork, .decide.dc-wait .dec-arrow { clip-path: inset(-10% 100% -10% 0); }
+  .decide.dc-wait .dec-chip::before { transform: scaleX(0) rotate(-0.8deg); }
+  .decide.dc-go .dec-q { animation: cc-pop 0.5s cubic-bezier(.22,1,.36,1) both; }
+  .decide.dc-go .dec-q::before { animation: cc-boil 0.5s cubic-bezier(.22,1,.36,1) 4; }
+  .decide.dc-go .dec-q::after { animation: cc-boil2 0.5s cubic-bezier(.22,1,.36,1) 4; }
+  .decide.dc-go .dec-fork { animation: dc-wipe 0.6s cubic-bezier(.22,1,.36,1) 0.5s both, dc-line-boil 0.5s cubic-bezier(.22,1,.36,1) 4 0.5s; }
+  .decide.dc-go .dec-row { --d: calc(1.1s + var(--r, 0) * 0.8s); }
+  .decide.dc-go .dec-cond { animation: tl-label 0.4s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--d); }
+  .decide.dc-go .dec-arrow { animation: dc-wipe 0.4s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--d) + 0.3s); }
+  .decide.dc-go .dec-chip::before { animation: tl-draw 0.5s cubic-bezier(.22,1,.36,1) both, hl-jit 0.5s cubic-bezier(.22,1,.36,1) both, cc-boil 0.5s cubic-bezier(.22,1,.36,1) 4; animation-delay: calc(var(--d) + 0.6s); }
+  .decide.dc-go .dec-chip > strong, .decide.dc-go .dec-ex, .decide.dc-go .dec-res .dec-tr { animation: tl-label 0.4s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--d) + 0.85s); }
+
+  /* ── Gramática en movimiento: la frase se monta pieza a pieza ── */
+  .ms-vis { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
+  .ms-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; padding-top: 8px; }
+  .ms-cap { font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; font-size: var(--fs-xs); color: var(--ink-muted); text-align: center; }
+  .ms-cap b { color: var(--ink); }
+  .ms-arrow { width: 40px; height: 16px; }
+  .ms-word { display: inline-block; }
+  .ms-end { display: inline-grid; }
+  .ms-old, .ms-new { grid-area: 1 / 1; }
+  .ms-old { display: none; background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 100% 2.5px; }
+  .ms-new { background: #F4B6C6; border-radius: var(--r-sm); padding: 0 2px; margin: 0 -2px; }
+  .ms-strike { background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 100% 2.5px; }
+  .ms-badge { position: absolute; top: -13px; right: -10px; z-index: 2; isolation: isolate; padding: 2px 9px; font-size: var(--fs-xs); font-weight: 700; color: var(--ink-fixed); }
+  .ms-badge::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #F6C792; border: 1.5px solid var(--ink-fixed); border-radius: 8px 6px 9px 6px; filter: url(#hd-a); }
+  .ms-badge.mint::before { background: #BBE6D6; }
+  @keyframes ms-strike { from { background-size: 0% 2.5px; } }
+  @keyframes ms-out { from { opacity: 1; } to { opacity: 0; } }
+  .ms-wait .ms-n1, .ms-wait .ms-n2, .ms-wait .ms-n3, .ms-wait .ms-cap { opacity: 0; }
+  .ms-wait .ms-arrow { clip-path: inset(-10% 100% -10% 0); }
+  .ms-go .ms-n1 { animation: cc-pop 0.5s cubic-bezier(.22,1,.36,1) both; }
+  .ms-go .ms-a1 { animation: dc-wipe 0.4s cubic-bezier(.22,1,.36,1) 0.5s both; }
+  .ms-go .ms-n2 { animation: cc-pop 0.5s cubic-bezier(.22,1,.36,1) 0.9s both; }
+  .ms-go.ms-diff .ms-a2 { animation: dc-wipe 0.4s cubic-bezier(.22,1,.36,1) 1.4s both; }
+  .ms-go.ms-diff .ms-n3 { animation: cc-pop 0.5s cubic-bezier(.22,1,.36,1) 1.8s both; }
+  .ms-go.ms-diff .ms-badge { animation: tl-label 0.4s cubic-bezier(.22,1,.36,1) 2.4s both; }
+  .ms-go.ms-diff .ms-old { display: inline-block; animation: ms-strike 0.35s cubic-bezier(.22,1,.36,1) 2.9s both, ms-out 0.1s cubic-bezier(.22,1,.36,1) 3.3s both; }
+  .ms-go.ms-diff .ms-new { animation: tl-label 0.4s cubic-bezier(.22,1,.36,1) 3.3s both; }
+  .ms-go.ms-diff .ms-cap { animation: tl-label 0.4s cubic-bezier(.22,1,.36,1) 3.8s both; }
+  .ms-go.ms-same .ms-strike { animation: ms-strike 0.4s cubic-bezier(.22,1,.36,1) 1.5s both; }
+  .ms-go.ms-same .ms-a2 { animation: dc-wipe 0.4s cubic-bezier(.22,1,.36,1) 2s both; }
+  .ms-go.ms-same .ms-n3 { animation: cc-pop 0.5s cubic-bezier(.22,1,.36,1) 2.4s both; }
+  .ms-go.ms-same .ms-badge { animation: tl-label 0.4s cubic-bezier(.22,1,.36,1) 3s both; }
+  .ms-go.ms-same .ms-cap { animation: tl-label 0.4s cubic-bezier(.22,1,.36,1) 3.5s both; }
+
+  /* ── Errores y correcciones emparejados ── */
+  .chips-row.fx-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 10px 14px; }
+  .fx-pair { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .fx-arrow { width: 30px; height: 12px; }
+  .fx-pair .chip.bad { text-decoration: none; }
+  .fx-txt { background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 100% 2px; }
+  .fx-row.fx-wait .fx-txt { background-size: 0% 2px; }
+  .fx-row.fx-wait .fx-arrow { clip-path: inset(-10% 100% -10% 0); }
+  .fx-row.fx-wait .chip.good { opacity: 0; }
+  .fx-row.fx-go .fx-txt { animation: ms-strike 0.4s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(0.3s + var(--i, 0) * 0.9s); }
+  .fx-row.fx-go .fx-arrow { animation: dc-wipe 0.3s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(0.8s + var(--i, 0) * 0.9s); }
+  .fx-row.fx-go .chip.good { animation: tl-label 0.4s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(1.1s + var(--i, 0) * 0.9s); }
+
+  /* ═══ v2 · móvil, jerarquía, impresión ═══ */
+  /* Diálogo ramificado: dos voces distinguibles (etiqueta en negrita + color + filo lateral; no solo color) */
+  .dlg-line { border-left: 4px solid transparent; }
+  .dlg-npc { border-left-color: var(--spk-npc); }
+  .dlg-tu { border-left-color: var(--spk-tu); }
+  .spk { font-weight: 700; }
+  .spk-npc { color: var(--spk-npc); }
+  .spk-tu { color: var(--spk-tu); }
+  /* «Correcto» se marca igual en todos los ejercicios: fondo verde + borde + ✓ Correcto */
+  .ans-ok, .tile-btn.is-ok { background: var(--ok-bg); border: 1px solid var(--ok-bd); color: var(--ok-ink); }
+  .ans-ok { border-radius: var(--r-sm); padding: 6px 10px; }
+  .dlg-line.ans-ok { border-left: 4px solid var(--spk-tu); }
+  .skip-link { position: absolute; left: 12px; top: -64px; z-index: 100; background: var(--action); color: var(--on-action); padding: 10px 14px; border-radius: var(--r-sm); font-weight: 600; text-decoration: none; }
+  .skip-link:focus { top: 12px; }
+  .sec-title-row .sec-time { margin-left: auto; align-self: center; font-size: var(--fs-sm); color: var(--ink-muted); white-space: nowrap; }
+  .sec-title-row .btn { align-self: center; margin-left: 8px; }
+  .sec-title-row > svg { filter: url(#hd-a); }
+  .gloss { font-family: "Newsreader", Georgia, serif; font-style: italic; font-size: var(--fs-sm); color: var(--ink-muted); }
+  table.cmp :is(.hl-pink, .hl-orange, .hl-mint) { font-weight: inherit; }
+  /* Nivel 2: la barra del plan es navegación, no un momento de énfasis */
+  .plan-bar::before { border: 1px solid var(--line); border-radius: var(--r-md); filter: none; animation: none !important; }
+  .plan-bar::after, .plan-seg:not(:last-child)::after { display: none; }
+  .chips-row.fx-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+  .fx-pair { flex-wrap: nowrap; }
+  .topbar-settings-btn { display: none; }
+
+  @media (max-width: 760px) {
+    .hero-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .topbar { padding: 8px 10px; gap: 8px; top: 6px; }
+    .topbar-left { width: 100%; flex-wrap: wrap; gap: 8px; }
+    .topbar-settings-btn { display: inline-flex; margin-left: auto; }
+    .prog-pill { padding: 0; }
+    .topbar .seg-lang, .topbar .topbar-right { display: none; }
+    .topbar.settings-open .seg-lang { display: inline-flex; order: 5; flex: 1 1 100%; }
+    .topbar.settings-open .seg-lang button { flex: 1; }
+    .topbar.settings-open .topbar-right { display: flex; width: 100%; }
+    .topbar.settings-open .topbar-right .btn { flex: 1; justify-content: center; }
+    .fx-pair { flex-wrap: wrap; }
+  }
+  @media (max-width: 760px), (pointer: coarse) {
+    .opt-btn, .chunk, .tile-btn, .match-btn, .seg-lang button, .btn, input.auto-inp { min-height: 44px; }
+    .opt-btn, .chunk, .tile-btn { display: inline-flex; align-items: center; }
+    /* los filtros de desplazamiento son caros en móviles: se conservan los radios irregulares */
+    :is(.hero, .modismo-card, .closing-card, .cultura-card, .dec-q, .plan-seg, .dec-chip, .m-node, .ms-badge)::before,
+    :is(.hero, .modismo-card, .closing-card, .cultura-card, .dec-q)::after,
+    .dec-fork, .dec-arrow, .ms-arrow, .fx-arrow { filter: none !important; }
+  }
+  @media (max-width: 600px) {
+    table.cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    table.cmp, table.cmp tbody, table.cmp tr, table.cmp td { display: block; width: 100%; }
+    table.cmp tr { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+    table.cmp tr:last-child { border-bottom: 0; }
+    table.cmp td { border: 0; padding: 4px 0; }
+    table.cmp td::before { content: attr(data-label); display: block; font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; font-size: var(--fs-xs); color: var(--ink-muted); }
+    table.cmp td:first-child { font-weight: 700; }
+    table.cmp td:first-child::before { display: none; }
+  }
+  @media (max-width: 480px) {
+    .page { padding: 12px 12px 64px; }
+    section.card-sec { padding: 20px 16px; }
+    .hero { padding: 22px 18px; }
+    .sec-h2 { font-size: var(--fs-xl); }
+  }
+  @media print {
+    @page { margin: 14mm; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; animation: none !important; transition: none !important; }
+    *::before, *::after, svg { filter: none !important; }
+    html, body { background: #fff !important; }
+    .page { max-width: none; padding: 0; }
+    .topbar, .menu-backdrop, .skip-link, .btn { display: none !important; }
+    section.card-sec { box-shadow: none; }
+    .ex-block, .decide, .rule-card, .table-card, .closing-card, .cultura-card, .modismo-card { break-inside: avoid; }
+    .cc-wait { opacity: 1 !important; }
+    .hl-wait { --hl-w: 100%; }
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     VERBA · capa de sistema de diseño (aplicada desde clase1_janique.html)
+     Solo CSS: el marcado y el JS de la plantilla no se tocan.
+     Burdeos (hero, énfasis) · bosque (apoyo) · terracota (acción) · marfil (superficies)
+     Sin trazo irregular ni stop-motion: movimiento suave y trazos limpios.
+     ═══════════════════════════════════════════════════════════════════ */
+  :root {
+    --bg-canvas: #E3DFD3; --bg-surface: #F6F5F0; --bg-surface-2: #ECE9DF; --bg-cover: #361B21;
+    --ink: #191919; --ink-muted: #46443F; --line: #B8B4A9; --line-strong: #6B675F; --line-input: #6B675F;
+    --action: #963C22; --on-action: #FFFFFF; --deep: #0B4646; --highlight: #E58A68;
+    --paper: #F6F5F0; --ink-fixed: #191919; --seg-bg: #191919; --seg-fg: #FFFFFF;
+    --accent-terra: #A04024; --prog: #2F6B55; --spk-npc: #A04024; --spk-tu: #0B4646;
+    --ok-bg: #D8EFE0; --ok-bd: #14532D; --ok-ink: #14532D;
+    --bad-bg: #F8DADA; --bad-bd: #8A1C1C; --bad-ink: #8A1C1C;
+    --hl-pink: #F4E2DC; --hl-orange: #F7EAD1; --hl-mint: #E3EEEC;
+    --hl-pink-ink: #191919; --hl-orange-ink: #191919; --hl-mint-ink: #191919;
+    --r-sm: 12px; --r-md: 18px; --r-lg: 22px; --r-card: 28px;
+    --shadow-card: none;
+    --focus: #191919;
+    --grad-hero: linear-gradient(145deg, #2E171C, #361B21 60%, #3D2227);
+    --grad-burgundy: linear-gradient(135deg, #361B21, #3E2027);
+    --grad-forest: linear-gradient(135deg, #0B4646, #0A3F3F);
+    --grad-terra: linear-gradient(135deg, #963C22, #8C3820);
+    --grad-paper: linear-gradient(160deg, #F6F5F0, #F1EFE8);
+    --grad-ok: linear-gradient(135deg, #D8EFE0, #D0EBD9);
+    --grad-bad: linear-gradient(135deg, #F8DADA, #F5D2D2);
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  html.dark {
+    --bg-canvas: #181715; --bg-surface: #22201D; --bg-surface-2: #2B2925; --bg-cover: #261216;
+    --ink: #F2EFE9; --ink-muted: #CBC7BD; --line: #4A4640; --line-strong: #837D75; --line-input: #837D75;
+    --action: #E07A57; --on-action: #191919; --seg-bg: #F2EFE9; --seg-fg: #191919;
+    --prog: #6BB396; --spk-npc: #F1BCA9; --spk-tu: #88D5D0;
+    --hl-pink: #5A3326; --hl-orange: #5A4620; --hl-mint: #1F4A48;
+    --hl-pink-ink: #F6F5F0; --hl-orange-ink: #F6F5F0; --hl-mint-ink: #F6F5F0;
+    --focus: #F6F5F0;
+    --grad-paper: linear-gradient(160deg, #22201D, #1E1C19);
+    --grad-ok: linear-gradient(135deg, #1B3626, #183121);
+    --grad-bad: linear-gradient(135deg, #3B1E1E, #351B1B);
+  }
+
+  body { line-height: 1.65; }
+  ::selection { background: #F4E2DC; color: #191919; }
+
+  /* Etiquetas pequeñas: mono en mayúsculas con tracking amplio */
+  .hero-eyebrow, .cultura-card .cc-label, .step-k, .m-kicker, .plan-summary, .prog-pill,
+  .conj-cell small, table.cmp th, .menu-nav span.m-time, .hero-meta-k strong, .ms-cap {
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+  .hero-eyebrow, .cultura-card .cc-label { color: #E58A68; }
+
+  /* Cabecera: burdeos con brillos terracota y bosque */
+  .hero { color: #F6F5F0; margin-bottom: 22px; }
+  .hero::before {
+    inset: 0; border-radius: 28px; filter: none;
+    background-color: #261216;
+    background-image:
+      radial-gradient(ellipse 60% 55% at 15% 30%, rgba(201,100,66,.30), transparent 75%),
+      radial-gradient(ellipse 55% 60% at 85% 50%, rgba(11,70,70,.45), transparent 80%),
+      var(--grad-hero);
+  }
+  .hero::after, .modismo-card::after, .closing-card::after, .cultura-card::after, .dec-q::after, .plan-bar::after { display: none; }
+  .hero h1 { font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+  .hero-hl { color: #E58A68; font-style: italic; padding: 0; margin: 0; }
+  .hero-hl::before { display: none; }
+  .hero-sub, .hero-desc-tr { color: #D9CFD1; }
+  .hero-meta { border-top-color: rgba(246,245,240,.20); }
+  .hero-meta-k, .hero-meta-k strong { color: #D9CFD1; }
+
+  /* Barra de controles: marfil plano con filete de piedra */
+  .topbar { border-color: var(--line); border-radius: 18px; box-shadow: none; }
+  .btn { border-radius: 12px; min-height: 44px; border-width: 1.5px; }
+  .btn[aria-pressed="true"], .btn[aria-expanded="true"], .chunk.is-active {
+    background-color: var(--action); border-color: var(--action); color: var(--on-action);
+  }
+  html:not(.dark) .btn[aria-pressed="true"], html:not(.dark) .btn[aria-expanded="true"], html:not(.dark) .chunk.is-active {
+    background-image: var(--grad-terra);
+  }
+  .seg-lang { border-radius: 14px; border-width: 1.5px; }
+  .seg-lang button { border-radius: 10px; min-height: 44px; }
+  .menu-drawer { border-radius: 28px; box-shadow: none; border-color: var(--line); }
+
+  /* Paneles 28px · tarjetas 18px */
+  section.card-sec { border-radius: 28px; box-shadow: none; }
+  .sec-h2 { letter-spacing: -0.005em; }
+  :is(.rule-card, .plan-tip, .ex-block, .conj-box, .motion-box, .into-card, .patron-strip, .q-panel, .tips-drawer, .flip-card, .decide) {
+    border-radius: 18px;
+  }
+  html:not(.dark) :is(.rule-card, .plan-tip, .ex-block, .conj-box, .motion-box, .into-card, .patron-strip, .flip-card) {
+    background-image: var(--grad-paper);
+  }
+  .table-card { border-radius: 18px; }
+  .ex-item, .conj-cell, .motion-stage { border-radius: 14px; }
+  .truco-banner { border-left-width: 4px; border-left-color: var(--action); border-radius: 18px; }
+
+  /* Línea del plan de hoy: segmentos terracota / bosque / burdeos con texto blanco */
+  .plan-bar::before { background: var(--bg-surface-2); border: 1.5px solid var(--line); border-radius: 20px; }
+  .plan-seg, .plan-seg .pm { color: #FFFFFF; }
+  .plan-seg::before {
+    background-color: var(--c); background-image: var(--g);
+    border: 2px solid transparent; border-radius: 14px; filter: none;
+  }
+  .plan-seg:nth-child(3n+1) { --c: #963C22; --g: var(--grad-terra); }
+  .plan-seg:nth-child(3n+2) { --c: #0B4646; --g: var(--grad-forest); }
+  .plan-seg:nth-child(3n)   { --c: #361B21; --g: var(--grad-burgundy); }
+  .plan-seg:hover::before, .plan-seg:focus-visible::before { border-color: #FFFFFF; }
+
+  /* Hablamos: tarjeta marfil con trazo limpio */
+  .modismo-card { padding: 28px 26px; }
+  .modismo-card::before { border: 1.5px solid var(--line-strong); border-radius: 24px; filter: none; }
+  html:not(.dark) .modismo-card::before { background: var(--grad-paper); }
+  .modismo-card:hover::before { background: var(--bg-surface-2); }
+  .m-expr { letter-spacing: -0.01em; }
+
+  /* Bloques de énfasis: cultura y cierre = burdeos · pregunta de decisión = bosque */
+  .closing-card::before, .cultura-card::before { background: var(--grad-burgundy); background-color: #361B21; border-radius: 22px; filter: none; }
+  .dec-q::before { background: var(--grad-forest); background-color: #0B4646; border-radius: 18px; filter: none; }
+  .closing-card p.tr, .cultura-card p.cc-tr, .dec-q .step-k, .dec-q-sub, .dec-q .dec-tr { color: #D9CFD1; }
+  .dec-q .step-k { color: #D9CFD1; }
+
+  /* Resaltados semánticos: terracota suave · ámbar suave · bosque suave (más subrayado distinto) */
+  .hl-pink, .hl-orange, .hl-mint { border-radius: 8px; }
+  .ms-new { background: #F0C4B3; color: #191919; }
+  .ms-badge::before { background: #F7EAD1; border-color: #191919; }
+  .ms-badge.mint::before { background: #CFE3E0; }
+  .m-node.steel { --nb: #0B4646; --nbd: #0B4646; }
+  .m-node.bridge { --nb: #F4E2DC; --nbd: #D9A38F; color: #5C2212; }
+  .m-node.pink { --nb: #F7EAD1; --nbd: #D1A04B; color: #191919; }
+  .m-node::before, .dec-chip::before { border-radius: 12px; }
+  .dec-chip.pink { --hl: var(--hl-pink); }
+  .dec-chip.mint { --hl: var(--hl-mint); }
+  .dec-row:nth-child(2) .dec-chip::before { border-radius: 12px; }
+  .dec-chip { color: var(--hl-pink-ink); }
+
+  /* Ejercicios: hueco con subrayado grueso · aciertos y errores con degradado suave */
+  input.auto-inp { border-width: 0 0 3px; border-bottom-color: var(--line-input); border-radius: 10px 10px 0 0; font-weight: 700; }
+  .dec-cond .step-k { letter-spacing: 0.06em; font-size: 0.75rem; }
+  input.auto-inp:focus-visible { border-bottom-color: var(--action); }
+  .opt-btn, .tile-btn, .match-btn { border-radius: 12px; border-width: 1.5px; }
+  .opt-btn.is-ok, .match-btn.done, input.auto-inp.is-ok, .ans-ok, .tile-btn.is-ok { background-image: var(--grad-ok); }
+  .opt-btn.is-bad, .match-btn.err, input.auto-inp.is-bad { background-image: var(--grad-bad); }
+  .chip { border-width: 1.5px; }
+  .badge-count { background: var(--accent-terra); }
+
+  /* Foco visible: 3px con halo de separación */
+  :focus-visible { outline: 3px solid var(--focus) !important; outline-offset: 3px; }
+  html:not(.dark) :is(button, a, summary, input, textarea, select):focus-visible { box-shadow: 0 0 0 2px #FFFFFF; }
+  html.dark :is(button, a, summary, input, textarea, select):focus-visible { box-shadow: 0 0 0 2px #181715; }
+  .skip-link { background: #191919; color: #fff; border-radius: 12px; }
+
+  /* Movimiento: entradas suaves en lugar de stop-motion */
+  @keyframes cc-pop {
+    from { opacity: 0; transform: translateY(10px) scale(.98); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes tl-label {
+    from { opacity: 0; transform: translateY(5px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes tl-frame { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes tl-line { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes tl-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes cc-boil { from { opacity: 1; } to { opacity: 1; } }
+  @keyframes cc-boil2 { from { opacity: 1; } to { opacity: 1; } }
+  @keyframes ico-stop { from { opacity: 1; } to { opacity: 1; } }
+  @keyframes hl-jit { from { opacity: 1; } to { opacity: 1; } }
+  @keyframes dc-line-boil { from { opacity: 1; } to { opacity: 1; } }
+  @keyframes tl-line-boil { from { opacity: 1; } to { opacity: 1; } }
+  .plan-bar.tl-wait .plan-seg::before { transform: scaleX(0); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+
+  /* ═══ Diálogos · un único componente para los dos formatos ═══
+     Cada turno es una tarjeta .ex-item (igual que el resto de ejercicios) con filo lateral de la voz,
+     etiqueta del hablante encima y la frase debajo. «Tú» siempre cierra el turno: elige (D1) o escribe (D2). */
+  .dlg-thread { display: grid; gap: 10px; }
+  #dlg1Log { margin-bottom: 10px; }
+  #dlg1Log:empty { display: none; }
+  .dlg-turn { display: grid; gap: 10px; }
+  .ex-item.dlg-line { margin: 0; padding: 10px 14px 12px 16px; }
+  .dlg-who { display: block; margin-bottom: 2px; font-size: var(--fs-xs); line-height: 1.4; letter-spacing: 0.02em; }
+  .dlg-txt { display: block; font-size: var(--fs-md); }
+  .dlg-line .js-tr { margin-top: 3px; }
+  .dlg-line.ans-ok .dlg-txt { font-weight: 600; }
+  .dlg-pick-hint, .dlg-note { font-size: var(--fs-sm); color: var(--ink-muted); }
+  .dlg-pick-hint { display: block; }
+  .dlg-note { margin: 0 0 12px; }
+  .dlg-pick .opt-row, .dlg-answer .opt-row { margin-top: 10px; }
+  .dlg-field { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+  .dlg-field input.auto-inp { flex: 1 1 260px; min-width: 0; }
+  .dlg-fb.fb-msg { display: block; margin: 8px 0 0; }
+  .dlg-fb.fb-msg:empty { display: none; }
+  .dlg-aid { margin-top: 8px; padding: 8px 12px; border: 1px dashed var(--line); border-radius: var(--r-sm); background: var(--bg-surface-2); font-size: var(--fs-sm); color: var(--ink-muted); }
+  .dlg-aid.model { font-family: "Newsreader", Georgia, serif; font-style: italic; font-size: var(--fs-md); }
+  .dlg-end { margin-top: 10px; }
+  .dlg-end:empty { display: none; }
+  .dlg-end .chip { display: flex; align-items: flex-start; gap: 6px; width: fit-content; max-width: 100%; padding: 8px 14px; border-radius: var(--r-md); }
+
+  /* ═══ Ejercicio E · detectar errores en un texto ═══ */
+  .err-text { display: grid; gap: 12px; font-size: var(--fs-md); line-height: 2.1; padding: 14px 16px; background: var(--bg-surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+  .err-p { margin: 0; }
+  .err-w { font: inherit; color: inherit; background: none; border: 0; border-bottom: 2px dotted var(--line-input); border-radius: 6px 6px 0 0; padding: 0 2px; cursor: pointer; }
+  .err-w:hover { background-color: var(--bg-surface-2); border-bottom-color: var(--action); }
+  .err-w.is-bad { background-color: var(--bad-bg); background-image: var(--grad-bad); color: var(--bad-ink); border-bottom: 2px dashed var(--bad-bd); }
+  .err-w.is-bad::after { content: " ✗"; }
+  .err-w.is-found, .err-w.is-found:hover { background-color: var(--ok-bg); background-image: var(--grad-ok); color: var(--ok-ink); border-bottom: 2px solid var(--ok-bd); cursor: default; }
+  .err-w.is-found s { text-decoration-thickness: 2px; }
+  .err-fix { text-decoration: none; font-weight: 700; }
+  .err-fix::after { content: " ✓"; }
+  .err-found { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 8px; font-size: var(--fs-sm); }
+  .err-found:empty { display: none; }
+  .err-found .err-cat { font-weight: 700; }
+.tr-fr{display:none!important}
+
+  /* ── DATOS: visualizaciones ── */
+  .dv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+  .dv-card{background:var(--bg-surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;min-width:0}
+  .dv-card.wide{grid-column:1/-1}
+  .dv-card h3{margin:0 0 2px;font-size:var(--fs-md)}
+  .dv-card .dv-q{margin:8px 0 0;font-size:var(--fs-sm);color:var(--ink-muted)}
+  .dv-card svg{width:100%;height:auto;display:block;overflow:visible}
+  .dv-card svg text{fill:var(--ink-muted);font:11px "Plus Jakarta Sans",system-ui,sans-serif}
+  .dv-card svg .ax{stroke:var(--line);stroke-width:1}
+  .dv-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+  .dv-kpi{background:var(--bg-surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:12px;text-align:center}
+  .dv-kpi:hover,.dv-kpi:focus{border-color:var(--line-strong);outline:none}
+  .dv-kpi b{display:block;font:700 28px "Newsreader",Georgia,serif;color:var(--ink)}
+  .dv-kpi span{font-size:var(--fs-xs);color:var(--ink-muted)}
+  .dv-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:var(--fs-xs);color:var(--ink-muted);margin-top:6px}
+  .dv-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  table.dv-t{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+  table.dv-t th{text-align:left;padding:8px;border-bottom:2px solid var(--line-strong);cursor:pointer;user-select:none;font-size:var(--fs-xs)}
+  table.dv-t th:hover{background:var(--bg-surface-2)}
+  table.dv-t td{padding:7px 8px;border-bottom:1px solid var(--line)}
+  .dv-bar{display:block;height:8px;border-radius:4px;background:var(--action);opacity:.85}
+  .dv-wrap{overflow-x:auto}
+  .dv-ctrl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;background:var(--bg-surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:12px;margin-top:14px}
+  .dv-ctrl label{display:flex;flex-direction:column;gap:3px;font-size:var(--fs-xs);font-weight:600;color:var(--ink-muted)}
+  .dv-ctrl label.row{flex-direction:row;align-items:center;gap:6px;min-height:36px}
+  .dv-ctrl select{min-height:36px;border:1px solid var(--line-input);border-radius:var(--r-sm);background:var(--bg-surface);color:var(--ink);font:inherit;font-size:var(--fs-sm);padding:0 8px}
+  .dv-ctrl input[type=range]{accent-color:var(--action);min-height:36px;width:130px}
+  .dv-chips{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+  .dv-chips button{border:1px solid var(--line-input);background:var(--bg-surface);color:var(--ink);border-radius:var(--r-pill);padding:4px 11px;font:600 12px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+  .dv-chips button[aria-pressed=true]{background:var(--seg-bg);color:var(--seg-fg);border-color:var(--seg-bg)}
+  .dv-tip{position:fixed;z-index:200;display:none;max-width:260px;pointer-events:none;background:var(--ink);color:var(--bg-surface);padding:7px 10px;border-radius:var(--r-sm);font-size:12px;line-height:1.4;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .dv-card svg [data-tip]{cursor:pointer;transition:opacity .15s}
+  .dv-card svg [data-tip]:hover,.dv-card svg [data-tip]:focus{stroke:var(--ink);stroke-width:1.5;outline:none}
+  .dv-examples{background:var(--bg-surface-2);border:1px solid var(--line);border-left:4px solid var(--action);border-radius:var(--r-md);padding:14px 16px;margin-top:14px}
+  .dv-examples-title{font-size:var(--fs-sm);font-weight:700;margin:0 0 8px;color:var(--ink)}
+  .dv-examples-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+  .dv-ex-item{background:var(--bg-surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 12px;font-size:var(--fs-sm)}
+  .dv-ex-item .dv-ex-note{display:block;font-size:var(--fs-xs);color:var(--ink-muted);margin-top:3px}
+  @media (max-width:700px){.dv-grid,.dv-examples-grid{grid-template-columns:1fr}.dv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body class="lang-en">
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<!-- Filtros hand-drawn: 3 «fotogramas» de trazo para el stop-motion de los iconos -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;">
+  <defs>
+    <filter id="hd-a" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0"/></filter>
+    <filter id="hd-b" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0"/></filter>
+    <filter id="hd-c" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="27" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0"/></filter>
+    <filter id="hd-card-a" x="-5%" y="-12%" width="110%" height="124%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0"/></filter>
+    <filter id="hd-card-b" x="-5%" y="-12%" width="110%" height="124%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0"/></filter>
+    <filter id="hd-card-c" x="-5%" y="-12%" width="110%" height="124%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="27" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0"/></filter>
+    <filter id="hd-line-a" x="-200%" y="-4%" width="500%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0"/></filter>
+    <filter id="hd-line-b" x="-200%" y="-4%" width="500%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0"/></filter>
+    <filter id="hd-line-c" x="-200%" y="-4%" width="500%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="27" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0"/></filter>
+  </defs>
+</svg>
+
+<!-- MENÚ LATERAL -->
+<div class="menu-backdrop" id="menuBackdrop" role="dialog" aria-modal="true" aria-label="Índice de la clase">
+  <nav class="menu-drawer" aria-label="Secciones de la clase">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <strong style="font-family:'Newsreader',serif;font-size:var(--fs-lg);">Índice de la clase</strong>
+      <button type="button" class="btn" id="closeMenuBtn">Cerrar</button>
+    </div>
+    <div class="menu-nav">
+      <a href="#plan"><span class="m-lbl"><svg class="menu-ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Plan de hoy</span><span class="m-time">Mapa 50m</span></a>
+      <a href="#s1"><span class="m-lbl"><svg class="menu-ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg> 01 · Hablamos</span><span class="m-time">5 min</span></a>
+      <a href="#s2"><span class="m-lbl"><svg class="menu-ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg> 02 · La idea</span><span class="m-time">12 min</span></a>
+      <a href="#s3"><span class="m-lbl"><svg class="menu-ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> 03 · Elige y escribe</span><span class="m-time">18 min</span></a>
+      <a href="#s4"><span class="m-lbl"><svg class="menu-ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg> 04 · Tu semana y sin mirar</span><span class="m-time">10 min</span></a>
+      <a href="#datos"><span class="m-lbl"><svg class="menu-ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Los datos hablan</span></a>
+      <a href="#s5"><span class="m-lbl"><svg class="menu-ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> 05 · Antes de terminar</span><span class="m-time">5 min</span></a>
+    </div>
+  </nav>
+</div>
+
+<main class="page" id="main" tabindex="-1">
+
+  <!-- 1. ENCABEZADO SÓLIDO -->
+  <header class="hero">
+    <p class="hero-eyebrow">Español · Clase 11 · Nivel B1 · Stefan</p>
+    <h1><span class="hero-hl">¡Qué bien que</span> suban los mercados!</h1>
+    <p class="hero-sub tr tr-en">“¡Qué bien que vengas!” = How great that you are coming!</p>
+    <p class="hero-desc">¡Qué bien que…!, ¡qué pena que…!, me parece fatal que + subjuntivo.</p>
+    <p class="hero-desc-tr tr tr-en">¡Qué bien que…!, ¡qué pena que…! and me parece fatal que + subjunctive. “¡Qué bien que vengas!” = How great that you are coming!</p>
+
+    <div class="hero-meta">
+      <div><div class="hero-meta-k"><strong>Nivel</strong> · <span class="tr tr-en">Level</span></div><div class="hero-meta-v">B1 Umbral</div></div>
+      <div><div class="hero-meta-k"><strong>Patrones</strong> · <span class="tr tr-en">Patterns</span></div><div class="hero-meta-v">3 estructuras</div></div>
+      <div><div class="hero-meta-k"><strong>Partes</strong> · <span class="tr tr-en">Parts</span></div><div class="hero-meta-v">5 bloques</div></div>
+      <div><div class="hero-meta-k"><strong>Duración</strong> · <span class="tr tr-en">Duration</span></div><div class="hero-meta-v">50 min</div></div>
+    </div>
+  </header>
+
+  <!-- 2. BARRA DE CONTROLES -->
+  <div class="topbar" id="topbar">
+    <div class="topbar-left">
+      <button type="button" class="btn" id="openMenuBtn" aria-expanded="false" aria-controls="menuBackdrop">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span>Menú</span>
+      </button>
+      <div class="seg-lang" role="group" aria-label="Idioma de apoyo">
+        <button type="button" data-lang="es" aria-pressed="false">Solo español</button>
+        <button type="button" data-lang="en" class="active" aria-pressed="true">ES + EN</button>
+              </div>
+      <div class="prog-pill" id="progBar" role="progressbar" aria-label="Ejercicios resueltos" aria-valuemin="0" aria-valuemax="75" aria-valuenow="0" aria-valuetext="0 de 75 ejercicios resueltos">
+        <span id="progText">0/75</span>
+        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      </div>
+      <button type="button" class="btn topbar-settings-btn" id="settingsBtn" aria-expanded="false" aria-controls="topbar"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></svg> <span>Ajustes</span></button>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="soundBtn" aria-pressed="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5.5 6.2 9.2H2.8v5.6h3.4L11 18.5V5.5z"/><path d="M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M18.6 5.4a9.2 9.2 0 0 1 0 13.2"/></svg> <span>Sonido</span></button>
+      <button type="button" class="btn" id="darkBtn" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg> <span>Modo oscuro</span></button>
+    </div>
+  </div>
+
+  <!-- 3. PLAN DE HOY -->
+  <section class="card-sec" id="plan">
+    <div class="plan-head">
+      <div class="sec-title-row" style="margin:0;">
+        <svg aria-hidden="true" focusable="false" class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <h2 class="sec-h2" style="font-size:var(--fs-lg);">Plan de hoy</h2>
+        <span class="sec-sub-it tr tr-en">Today’s 50-minute map</span>
+      </div>
+      </div>
+    <div class="plan-bar" role="navigation" aria-label="Plan de hoy">
+      <a class="plan-seg" href="#s1" style="flex:5 0 auto;--i:0;"><span>Hablamos</span><span class="pm">5m</span></a>
+      <a class="plan-seg" href="#s2" style="flex:12 0 auto;--i:1;"><span>La idea</span><span class="pm">12m</span></a>
+      <a class="plan-seg" href="#s3" style="flex:18 0 auto;--i:2;"><span>Elige y escribe</span><span class="pm">18m</span></a>
+      <a class="plan-seg" href="#s4" style="flex:10 0 auto;--i:3;"><span>Tu semana y sin mirar</span><span class="pm">10m</span></a>
+      <a class="plan-seg" href="#s5" style="flex:5 0 auto;--i:4;"><span>Antes de terminar</span><span class="pm">5m</span></a>
+    </div>
+    <div class="plan-tips">
+      <div class="plan-tip">
+        <p><strong>01.</strong> ¿Reaccionas a una noticia? → que + subjuntivo; ¿«me parece que»? → indicativo.</p>
+        <p class="tr tr-en">Reacting to news? → que + subjunctive; “me parece que”? → indicative.</p>
+      </div>
+      <div class="plan-tip">
+        <p><strong>02.</strong> Todos los ejercicios se autocorrigen al instante: prueba sin mirar las tablas.</p>
+        <p class="tr tr-en">All exercises self-correct instantly: try them without looking at the tables.</p>
+      </div>
+      <div class="plan-tip">
+        <p><strong>03.</strong> Cada fallo pasa automáticamente al Banco de errores para repasarlo al final.</p>
+        <p class="tr tr-en">Every mistake goes automatically to the Error Bank for review at the end.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 01 · HABLAMOS -->
+  <section class="card-sec" id="s1">
+    <div class="sec-title-row">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" style="transform:translateY(2px);"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
+      <h2 class="sec-h2">Hablamos</h2>
+      <span class="sec-sub-it tr tr-en">Let’s talk</span>
+    <span class="sec-time">5 min</span></div>
+    <p class="sec-lead">Escucha, responde con frases completas y practica la entonación por bloques.</p>
+    <p class="sec-lead-tr tr tr-en">Listen, answer in full sentences, and practice chunked intonation.</p>
+    <hr class="sec-div">
+
+    <button type="button" class="modismo-card" id="modismoCard" data-flipped="0" aria-expanded="false">
+      <span class="m-front"><span class="m-kicker">Modismo · B1 Umbral</span><span class="m-expr">«¡Qué faena!»</span><span class="m-ipa">/ke faˈena/</span><span class="m-tr tr tr-en">What a pain! / What bad luck!</span></span>
+      <span class="m-back"><span class="m-kicker">Significado</span><span style="margin:0 0 8px;font-weight:600;">Se dice cuando algo nos fastidia o nos sale mal: es un contratiempo.</span><span class="m-kicker">Ejemplo en contexto</span><span style="margin:0;font-weight:600;">«¡Qué faena que el vuelo salga con retraso!»</span></span>
+    </button>
+    <div class="audio-row">
+      <button type="button" class="btn" data-say="¡Qué faena! ¡Qué faena que el vuelo salga con retraso!"> <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5.5 6.2 9.2H2.8v5.6h3.4L11 18.5V5.5z"/><path d="M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M18.6 5.4a9.2 9.2 0 0 1 0 13.2"/></svg> <span>Escuchar el modismo</span></button>
+      <span style="font-size:var(--fs-sm);color:var(--ink-muted);">Pulsa la tarjeta para ver el significado sin prisas.</span>
+    </div>
+    <div style="margin-bottom:16px;">
+      <button type="button" class="btn" id="qToggleBtn" aria-expanded="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="2.8"/></svg> <span>Mostrar preguntas (las lee el profesor)</span></button>
+      <div class="q-panel" id="qPanel" hidden>
+        <ol style="margin:0;padding-left:20px;display:grid;gap:8px;">
+          <li><strong>Titular: «Los mercados suben un 2 %». ¿Cómo reaccionas?</strong><div class="tr tr-en gloss">Headline: “Markets rise 2%”. How do you react?</div></li>
+          <li><strong>Titular: «El vuelo a Sevilla sale con retraso». ¿Qué dices?</strong><div class="tr tr-en gloss">Headline: “The flight to Seville leaves late”. What do you say?</div></li>
+          <li><strong>¿Qué noticia te parece fatal? ¿Y cuál te parece genial?</strong><div class="tr tr-en gloss">Which piece of news seems awful to you? And which one seems great?</div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="into-card">
+      <div>
+        <div style="font-size:var(--fs-sm);font-weight:700;">Entonación por grupos <span class="tr tr-en gloss" style="font-weight:400;">· intonation by phrase groups</span></div>
+        <div class="chunks">
+          <button type="button" class="chunk" aria-pressed="false" data-say="¡Qué bien que">¡Qué bien que</button><span aria-hidden="true">/</span>
+          <button type="button" class="chunk" aria-pressed="false" data-say="los mercados">los mercados</button><span aria-hidden="true">/</span>
+          <button type="button" class="chunk" aria-pressed="false" data-say="suban">suban</button><span aria-hidden="true">/</span>
+          <button type="button" class="chunk" aria-pressed="false" data-say="hoy">hoy</button>
+        </div>
+        <p class="tr tr-en gloss" style="margin:0;">How great that the markets are rising today!</p>
+      </div>
+      <button type="button" class="btn" data-say="¡Qué bien que, los mercados, suban, hoy!"> <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5.5 6.2 9.2H2.8v5.6h3.4L11 18.5V5.5z"/><path d="M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M18.6 5.4a9.2 9.2 0 0 1 0 13.2"/></svg> <span>Escuchar frase</span></button>
+    </div>
+    <div class="into-card">
+      <div>
+        <div style="font-size:var(--fs-sm);font-weight:700;">Entonación por grupos · con «¡qué faena!»</div>
+        <div class="chunks">
+          <button type="button" class="chunk" aria-pressed="false" data-say="¡Qué faena que">¡Qué faena que</button><span aria-hidden="true">/</span>
+          <button type="button" class="chunk" aria-pressed="false" data-say="el vuelo">el vuelo</button><span aria-hidden="true">/</span>
+          <button type="button" class="chunk" aria-pressed="false" data-say="salga">salga</button><span aria-hidden="true">/</span>
+          <button type="button" class="chunk" aria-pressed="false" data-say="tarde">tarde</button>
+        </div>
+        <p class="tr tr-en gloss" style="margin:0;">What a pain that the flight leaves late!</p>
+      </div>
+      <button type="button" class="btn" data-say="¡Qué faena que, el vuelo, salga, tarde!"> <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5.5 6.2 9.2H2.8v5.6h3.4L11 18.5V5.5z"/><path d="M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M18.6 5.4a9.2 9.2 0 0 1 0 13.2"/></svg> <span>Escuchar frase</span></button>
+    </div>
+    </section>
+
+  <!-- 5. 02 · LA IDEA -->
+  <section class="card-sec" id="s2">
+    <div class="sec-title-row">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sec-ico"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+      <h2 class="sec-h2">La idea</h2>
+      <span class="sec-sub-it tr tr-en">The idea</span>
+    <span class="sec-time">12 min</span><button type="button" class="btn" id="sinMirarBtn" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="2.8"/></svg> <span>Sin mirar</span></button></div>
+    <p class="sec-lead">Reacción a una noticia → «que + subjuntivo»; con «me parece que» → indicativo.</p>
+    <p class="sec-lead-tr tr tr-en">Reacting to news → “que + subjunctive”; with “me parece que” → indicative.</p>
+    <hr class="sec-div">
+
+    <div class="truco-banner">
+      <strong>El truco:</strong> cuando reaccionas a una noticia, usa <em>¡qué + bien / pena / rollo + que + subjuntivo</em>, aunque la noticia sea real. Con el mismo sujeto, usa el infinitivo: <em>¡qué bien poder ir!</em>
+    </div>
+    <p class="tr tr-en gloss" style="margin:-6px 0 12px;">The trick: when you react to a piece of news, use ¡qué + bien / pena / rollo + que + subjunctive, even if the news is real. With the same subject, use the infinitive: ¡qué bien poder ir!</p>
+
+    <div class="decide" role="group" aria-label="Cómo decidir la estructura: ¿reaccionas o opinas?">
+      <div class="dec-q"><div class="step-k">1 · Pregunta</div><strong>¿Qué haces con la noticia?</strong><span class="dec-q-sub">Comprueba si reaccionas a ella o si das una opinión con «me parece que»</span><span class="dec-tr tr tr-en">What do you do with the news?</span></div>
+      <svg class="dec-fork" aria-hidden="true" focusable="false" viewBox="0 0 56 100" preserveAspectRatio="none"><path d="M0 50C26 50 26 25 56 25"/><path d="M0 50C26 50 26 75 56 75"/></svg>
+      <ul class="dec-rows">
+        <li class="dec-row" style="--r:0;"><div class="dec-cond"><span class="step-k">2 · Reacciono a la noticia<span class="tr tr-en"> · I react to the news</span></span><span class="dec-eg">¡qué bien! → los mercados suben</span></div>
+<svg class="dec-arrow" aria-hidden="true" focusable="false" viewBox="0 0 44 16"><path d="M2 8.5C14 6 28 11 40 8"/><path d="M33 2.5 40.5 8 33 13.5"/></svg>
+<div class="dec-res"><span class="sr-only">Se usa: </span><span class="dec-chip pink"><strong>que + subjuntivo</strong></span><span class="dec-tr tr tr-en">que + subjunctive</span><span class="dec-ex">¡Qué bien que suban los mercados!</span></div></li>
+        <li class="dec-row" style="--r:1;"><div class="dec-cond"><span class="step-k">2 · «Me parece que»<span class="tr tr-en"> · I give an opinion</span></span><span class="dec-eg">opino → tienes razón</span></div>
+<svg class="dec-arrow" aria-hidden="true" focusable="false" viewBox="0 0 44 16"><path d="M2 8.5C14 6 28 11 40 8"/><path d="M33 2.5 40.5 8 33 13.5"/></svg>
+<div class="dec-res"><span class="sr-only">Se usa: </span><span class="dec-chip mint"><strong>indicativo</strong></span><span class="dec-tr tr tr-en">indicative</span><span class="dec-ex">Me parece que tienes razón.</span></div></li>
+      </ul>
+    </div>
+
+    <div class="patron-strip"><div><div class="m-kicker" style="margin-bottom:2px;">Patrón del día</div>
+      <div class="patron-main">¡Qué bien · pena · faena que + <span class="hl-pink">subjuntivo</span> · Me parece fatal que + <span class="hl-pink">subjuntivo</span></div></div></div>
+
+    <div class="rules-grid">
+      <div class="rule-card">
+        <div class="m-kicker">Regla general · reacción</div>
+        <h3 style="margin:0 0 6px;font-size:var(--fs-md);">Reaccionar a una noticia</h3>
+        <p style="margin:0 0 6px;font-size:var(--fs-sm);">¡Qué bien que <span class="hl-pink">suban</span> los mercados! Me parece fatal que <span class="hl-pink">cierren</span> el hotel.</p>
+        <p class="tr tr-en gloss" style="margin:0;">Reacting to news: ¡qué + bien / pena / rollo + que + subjunctive, even if the news is real.</p>
+      </div>
+      <div class="rule-card">
+        <div class="m-kicker">Mismo sujeto · infinitivo</div>
+        <h3 style="margin:0 0 6px;font-size:var(--fs-md);">¡Qué bien poder ir!</h3>
+        <p style="margin:0 0 6px;font-size:var(--fs-sm);">Mismo sujeto: <span class="hl-mint">¡Qué bien poder ir!</span> Otro sujeto: <span class="hl-pink">¡Qué bien que puedas ir!</span></p>
+        <p class="tr tr-en gloss" style="margin:0;">Same subject: infinitive. Different subject: que + subjunctive.</p>
+      </div>
+    </div>
+
+    <div class="table-card ref-blur" role="region" tabindex="0" aria-labelledby="tc1">
+      <div class="table-card-head" id="tc1">Tres estructuras del día</div>
+      <table class="cmp">
+        <thead><tr><th scope="col">Estructura</th><th scope="col">Valoración</th><th scope="col">Ejemplo</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Estructura"><strong>¡Qué bien que + subjuntivo!</strong></td><td data-label="Valoración">alegría</td><td data-label="Ejemplo"><span class="hl-pink">¡Qué bien que suban los mercados!</span></td></tr>
+          <tr><td data-label="Estructura"><strong>¡Qué pena que + subjuntivo!</strong></td><td data-label="Valoración">tristeza</td><td data-label="Ejemplo"><span class="hl-pink">¡Qué pena que cancelen el vuelo!</span></td></tr>
+          <tr><td data-label="Estructura"><strong>Me parece fatal que + subjuntivo</strong></td><td data-label="Valoración">rechazo</td><td data-label="Ejemplo"><span class="hl-pink">Me parece fatal que cierren el hotel.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rules-grid">
+      <div class="rule-card">
+        <div class="m-kicker">Cuidado · «me parece»</div>
+        <h3 style="margin:0 0 6px;font-size:var(--fs-md);">«Me parece que» + indicativo</h3>
+        <p style="margin:0 0 6px;font-size:var(--fs-sm);"><span class="hl-mint">Me parece que tienes razón.</span> (opinión) · <span class="hl-pink">Me parece fatal que llegues tarde.</span> (valoración)</p>
+        <p class="tr tr-en gloss" style="margin:0;">“Me parece que” + indicative gives an opinion; “me parece fatal que” + subjunctive gives a reaction.</p>
+      </div>
+      <div class="rule-card">
+        <div class="m-kicker">Varias reacciones, un patrón</div>
+        <h3 style="margin:0 0 6px;font-size:var(--fs-md);">bien · pena · faena · rollo · fatal</h3>
+        <p style="margin:0 0 6px;font-size:var(--fs-sm);">Cambia el sentimiento (alegría, tristeza, fastidio, rechazo), pero el verbo siempre va en <span class="hl-pink">subjuntivo</span>.</p>
+        <p class="tr tr-en gloss" style="margin:0;">The feeling changes (joy, sadness, annoyance, rejection), but the verb is always subjunctive.</p>
+      </div>
+    </div>
+
+    <div class="table-card ref-blur" role="region" tabindex="0" aria-labelledby="tc2">
+      <div class="table-card-head" id="tc2">Cuadro comparativo · subjuntivo o indicativo / infinitivo</div>
+      <table class="cmp">
+        <thead><tr><th scope="col">Criterio</th><th scope="col">Subjuntivo</th><th scope="col">Indicativo / infinitivo</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Criterio"><strong>Según la expresión</strong></td><td data-label="Subjuntivo">Reacción: <span class="hl-pink">¡Qué bien que suban los mercados!</span></td><td data-label="Indicativo / infinitivo">Opinión: <span class="hl-mint">Me parece que suben los mercados.</span></td></tr>
+          <tr><td data-label="Criterio"><strong>Según «me parece»</strong></td><td data-label="Subjuntivo"><span class="hl-pink">Me parece fatal que llegues tarde.</span></td><td data-label="Indicativo / infinitivo"><span class="hl-mint">Me parece que tienes razón.</span></td></tr>
+          <tr><td data-label="Criterio"><strong>Según el sujeto</strong></td><td data-label="Subjuntivo">otro sujeto → <span class="hl-pink">¡Qué bien que puedas ir!</span></td><td data-label="Indicativo / infinitivo">mismo sujeto → <span class="hl-mint">¡Qué bien poder ir!</span></td></tr>
+          <tr><td data-label="Criterio"><strong>Según la realidad</strong></td><td data-label="Subjuntivo">noticia real: <span class="hl-pink">¡Qué pena que cancelen el vuelo!</span></td><td data-label="Indicativo / infinitivo">aun así no cambia: se mantiene el subjuntivo</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="motion-box ref-blur">
+      <div class="motion-head">
+        <div><div class="m-kicker" style="margin-bottom:2px;">Gramática en movimiento</div><strong id="motionTitle" style="font-size:var(--fs-md);">Subjuntivo vs. indicativo</strong></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn" id="mDiffBtn" aria-pressed="true">Reacción a una noticia</button>
+          <button type="button" class="btn" id="mSameBtn" aria-pressed="false">«Me parece que»</button>
+          <button type="button" class="btn" id="mReplayBtn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4.2h4.2"/></svg> <span>Ver otra vez</span></button>
+        </div>
+      </div>
+      <div class="motion-stage" id="motionStage" aria-live="polite"></div>
+    </div>
+
+    <div class="conj-box ref-blur">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <div><div class="m-kicker" style="margin-bottom:2px;">Formas verbales</div><strong>Presente de subjuntivo (-ar → -e / -er, -ir → -a)</strong></div>
+        <button type="button" class="btn" id="resetVerbBtn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4.2h4.2"/></svg> <span>Ver otra vez</span></button>
+      </div>
+      <div class="verb-tabs" id="verbTabs"></div>
+      <div class="conj-grid" id="conjGrid"></div>
+    </div>
+
+    <div class="chips-row fx-row">
+      <div class="fx-pair" style="--i:0;"><span class="chip bad"><span class="sr-only">Incorrecto: </span>✗ <span class="fx-txt">¡Qué bien que suben los mercados!</span></span><svg class="fx-arrow" aria-hidden="true" focusable="false" viewBox="0 0 30 12" width="30" height="12"><path d="M2 6.5C9 5 18 8 26 6"/><path d="M21 2 26.5 6 21 10"/></svg><span class="chip good"><span class="sr-only">Correcto: </span>✓ ¡Qué bien que suban los mercados!</span></div><div class="fx-pair" style="--i:1;"><span class="chip bad"><span class="sr-only">Incorrecto: </span>✗ <span class="fx-txt">¡Qué pena que llegas tarde!</span></span><svg class="fx-arrow" aria-hidden="true" focusable="false" viewBox="0 0 30 12" width="30" height="12"><path d="M2 6.5C9 5 18 8 26 6"/><path d="M21 2 26.5 6 21 10"/></svg><span class="chip good"><span class="sr-only">Correcto: </span>✓ ¡Qué pena que llegues tarde!</span></div><div class="fx-pair" style="--i:2;"><span class="chip bad"><span class="sr-only">Incorrecto: </span>✗ <span class="fx-txt">Me parece fatal que cierran el hotel</span></span><svg class="fx-arrow" aria-hidden="true" focusable="false" viewBox="0 0 30 12" width="30" height="12"><path d="M2 6.5C9 5 18 8 26 6"/><path d="M21 2 26.5 6 21 10"/></svg><span class="chip good"><span class="sr-only">Correcto: </span>✓ Me parece fatal que cierren el hotel</span></div>
+    </div>
+
+    <div class="flip-grid">
+      <button type="button" class="flip-card" data-open="0" aria-expanded="false"><strong>¡Qué bien que + subjuntivo!</strong><span style="font-size:var(--fs-sm);color:var(--ink-muted);">Alegría · pulsa para ver</span><span class="fc-back">«¡Qué bien que <strong>vengas</strong>!»</span></button><button type="button" class="flip-card" data-open="0" aria-expanded="false"><strong>¡Qué pena que + subjuntivo!</strong><span style="font-size:var(--fs-sm);color:var(--ink-muted);">Tristeza · pulsa para ver</span><span class="fc-back">«¡Qué pena que <strong>cancelen</strong> el vuelo!»</span></button><button type="button" class="flip-card" data-open="0" aria-expanded="false"><strong>¡Qué faena que + subjuntivo!</strong><span style="font-size:var(--fs-sm);color:var(--ink-muted);">Fastidio · pulsa para ver</span><span class="fc-back">«¡Qué faena que el vuelo <strong>salga</strong> tarde!»</span></button><button type="button" class="flip-card" data-open="0" aria-expanded="false"><strong>Me parece fatal que + subjuntivo</strong><span style="font-size:var(--fs-sm);color:var(--ink-muted);">Rechazo · pulsa para ver</span><span class="fc-back">«Me parece fatal que <strong>cierren</strong> el hotel.»</span></button>
+    </div>
+
+    <aside class="cultura-card" aria-label="Lectura cultural">
+      <p class="cc-label">Lectura cultural</p>
+      <h3 class="cc-title">Reaccionar con <em><span class="cc-es">exclamaciones cortas</span><span class="tr tr-en">short exclamations</span></em>.</h3>
+      <p class="cc-body">En España reaccionamos a las noticias con exclamaciones cortas: «¡Qué bien!», «¡Qué pena!», «¡Qué faena!». Después añadimos «que» y el subjuntivo para decir qué noticia nos alegra o nos fastidia.</p>
+      <p class="cc-tr tr tr-en">In Spain we react to news with short exclamations: “¡Qué bien!”, “¡Qué pena!”, “¡Qué faena!”. Then we add “que” and the subjunctive to say which piece of news pleases or annoys us.</p>
+    </aside>
+    </section>
+
+  <!-- 6. 03 · ELIGE -->
+  <section class="card-sec" id="s3">
+    
+    <div class="sec-title-row">
+      <svg aria-hidden="true" focusable="false" class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <h2 class="sec-h2">Elige y escribe</h2>
+      <span class="sec-sub-it tr tr-en">Choose &amp; write</span>
+      <span class="sec-sub-it tr tr-fr">Pratique avec autocorrection immédiate</span>
+    <span class="sec-time">18 min</span></div>
+    <p class="sec-lead">Elige la forma correcta, escribe el subjuntivo, ordena, empareja y detecta errores: cada ejercicio se corrige al instante.</p>
+    <hr class="sec-div">
+
+<!-- EJERCICIO A -->
+    <div class="ex-block">
+      <div class="ex-head"><strong>A · Elige la forma correcta</strong><button type="button" class="btn" id="resetABtn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4.2h4.2"/></svg> <span>Reiniciar</span></button></div>
+      <div class="ex-item" data-ex="a1" data-ans="suban" role="group" aria-label="Frase 1"><div>1. ¡Qué bien que los mercados <span aria-hidden="true">_________</span><span class="sr-only"> (espacio en blanco) </span> hoy!</div><div class="opt-row"><button type="button" class="opt-btn" data-val="suban">suban</button><button type="button" class="opt-btn" data-val="suben">suben</button><button type="button" class="opt-btn" data-val="subir">subir</button></div></div>
+      <div class="ex-item" data-ex="a2" data-ans="poder" role="group" aria-label="Frase 2"><div>2. ¡Qué bien <span aria-hidden="true">_________</span><span class="sr-only"> (espacio en blanco) </span> ir juntos! (nosotros)</div><div class="opt-row"><button type="button" class="opt-btn" data-val="podamos">podamos</button><button type="button" class="opt-btn" data-val="poder">poder</button><button type="button" class="opt-btn" data-val="podemos">podemos</button></div></div>
+      <div class="ex-item" data-ex="a3" data-ans="cancelen" role="group" aria-label="Frase 3"><div>3. ¡Qué pena que (ellos) <span aria-hidden="true">_________</span><span class="sr-only"> (espacio en blanco) </span> el vuelo!</div><div class="opt-row"><button type="button" class="opt-btn" data-val="cancelan">cancelan</button><button type="button" class="opt-btn" data-val="cancelar">cancelar</button><button type="button" class="opt-btn" data-val="cancelen">cancelen</button></div></div>
+      <div class="ex-item" data-ex="a4" data-ans="salga" role="group" aria-label="Frase 4"><div>4. ¡Qué faena que el vuelo <span aria-hidden="true">_________</span><span class="sr-only"> (espacio en blanco) </span> tarde!</div><div class="opt-row"><button type="button" class="opt-btn" data-val="salga">salga</button><button type="button" class="opt-btn" data-val="sale">sale</button><button type="button" class="opt-btn" data-val="salir">salir</button></div></div>
+      <div class="ex-item" data-ex="a5" data-ans="cierren" role="group" aria-label="Frase 5"><div>5. Me parece fatal que ellos <span aria-hidden="true">_________</span><span class="sr-only"> (espacio en blanco) </span> el hotel.</div><div class="opt-row"><button type="button" class="opt-btn" data-val="cierran">cierran</button><button type="button" class="opt-btn" data-val="cierren">cierren</button><button type="button" class="opt-btn" data-val="cerrar">cerrar</button></div></div>
+      <div class="ex-item" data-ex="a6" data-ans="tienes" role="group" aria-label="Frase 6"><div>6. Me parece que tú <span aria-hidden="true">_________</span><span class="sr-only"> (espacio en blanco) </span> razón. (opinión)</div><div class="opt-row"><button type="button" class="opt-btn" data-val="tengas">tengas</button><button type="button" class="opt-btn" data-val="tener">tener</button><button type="button" class="opt-btn" data-val="tienes">tienes</button></div></div>
+      <div class="ex-item" data-ex="a7" data-ans="vengas" role="group" aria-label="Frase 7"><div>7. ¡Qué bien que (tú) <span aria-hidden="true">_________</span><span class="sr-only"> (espacio en blanco) </span> a la fiesta!</div><div class="opt-row"><button type="button" class="opt-btn" data-val="vengas">vengas</button><button type="button" class="opt-btn" data-val="vienes">vienes</button><button type="button" class="opt-btn" data-val="venir">venir</button></div></div>
+      <div class="ex-item" data-ex="a8" data-ans="puedas" role="group" aria-label="Frase 8"><div>8. ¡Qué pena que (tú) no <span aria-hidden="true">_________</span><span class="sr-only"> (espacio en blanco) </span> venir!</div><div class="opt-row"><button type="button" class="opt-btn" data-val="puedes">puedes</button><button type="button" class="opt-btn" data-val="puedas">puedas</button><button type="button" class="opt-btn" data-val="poder">poder</button></div></div>
+      <div class="ex-item" data-ex="a9" data-ans="suben" role="group" aria-label="Frase 9"><div>9. Me parece que los mercados <span aria-hidden="true">_________</span><span class="sr-only"> (espacio en blanco) </span> mañana. (opinión)</div><div class="opt-row"><button type="button" class="opt-btn" data-val="suban">suban</button><button type="button" class="opt-btn" data-val="subir">subir</button><button type="button" class="opt-btn" data-val="suben">suben</button></div></div>
+      <div class="ex-item" data-ex="a10" data-ans="tenga" role="group" aria-label="Frase 10"><div>10. ¡Qué faena que (yo) <span aria-hidden="true">_________</span><span class="sr-only"> (espacio en blanco) </span> que trabajar el sábado!</div><div class="opt-row"><button type="button" class="opt-btn" data-val="tenga">tenga</button><button type="button" class="opt-btn" data-val="tengo">tengo</button><button type="button" class="opt-btn" data-val="tener">tener</button></div></div>
+      <div class="ex-item" data-ex="a11" data-ans="suba" role="group" aria-label="Frase 11"><div>11. Me parece fatal que el precio <span aria-hidden="true">_________</span><span class="sr-only"> (espacio en blanco) </span> tanto.</div><div class="opt-row"><button type="button" class="opt-btn" data-val="sube">sube</button><button type="button" class="opt-btn" data-val="suba">suba</button><button type="button" class="opt-btn" data-val="subir">subir</button></div></div>
+      <div class="ex-item" data-ex="a12" data-ans="llegar" role="group" aria-label="Frase 12"><div>12. ¡Qué pena <span aria-hidden="true">_________</span><span class="sr-only"> (espacio en blanco) </span> tarde! (yo)</div><div class="opt-row"><button type="button" class="opt-btn" data-val="llegue">llegue</button><button type="button" class="opt-btn" data-val="llego">llego</button><button type="button" class="opt-btn" data-val="llegar">llegar</button></div></div>
+      <div class="ex-item" data-ex="a13" data-ans="abran" role="group" aria-label="Frase 13"><div>13. ¡Qué bien que ellos <span aria-hidden="true">_________</span><span class="sr-only"> (espacio en blanco) </span> el hotel!</div><div class="opt-row"><button type="button" class="opt-btn" data-val="abran">abran</button><button type="button" class="opt-btn" data-val="abren">abren</button><button type="button" class="opt-btn" data-val="abrir">abrir</button></div></div>
+      <div class="ex-item" data-ex="a14" data-ans="sale" role="group" aria-label="Frase 14"><div>14. Me parece que el vuelo <span aria-hidden="true">_________</span><span class="sr-only"> (espacio en blanco) </span> a las ocho. (opinión)</div><div class="opt-row"><button type="button" class="opt-btn" data-val="salga">salga</button><button type="button" class="opt-btn" data-val="sale">sale</button><button type="button" class="opt-btn" data-val="salir">salir</button></div></div>
+      <div class="ex-item" data-ex="a15" data-ans="tengamos" role="group" aria-label="Frase 15"><div>15. ¡Qué rollo que (nosotros) <span aria-hidden="true">_________</span><span class="sr-only"> (espacio en blanco) </span> que esperar tanto!</div><div class="opt-row"><button type="button" class="opt-btn" data-val="tenemos">tenemos</button><button type="button" class="opt-btn" data-val="tener">tener</button><button type="button" class="opt-btn" data-val="tengamos">tengamos</button></div></div>
+    </div>
+    <div class="ex-block">
+      <div class="ex-head"><strong>B · Completa escribiendo (se corrige al escribir)</strong><button type="button" class="btn" id="resetBBtn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4.2h4.2"/></svg> <span>Reiniciar</span></button></div>
+      <div class="ex-item">1. ¡Qué bien que tú <input type="text" class="auto-inp" data-ex="b1" data-ans="vengas" aria-label="Completa con el verbo venir" autocomplete="off" autocapitalize="none" spellcheck="false"> <span class="inf-hint">(venir)</span> a la fiesta! <span class="fb-msg" role="status" id="fb-b1"></span></div>
+      <div class="ex-item">2. Me parece fatal que ellos <input type="text" class="auto-inp" data-ex="b2" data-ans="cierren" aria-label="Completa con el verbo cerrar" autocomplete="off" autocapitalize="none" spellcheck="false"> <span class="inf-hint">(cerrar)</span> el hotel. <span class="fb-msg" role="status" id="fb-b2"></span></div>
+      <div class="ex-item">3. ¡Qué pena que el vuelo <input type="text" class="auto-inp" data-ex="b3" data-ans="salga" aria-label="Completa con el verbo salir" autocomplete="off" autocapitalize="none" spellcheck="false"> <span class="inf-hint">(salir)</span> con retraso! <span class="fb-msg" role="status" id="fb-b3"></span></div>
+      <div class="ex-item">4. ¡Qué bien que los mercados <input type="text" class="auto-inp" data-ex="b4" data-ans="suban" aria-label="Completa con el verbo subir" autocomplete="off" autocapitalize="none" spellcheck="false"> <span class="inf-hint">(subir)</span> otra vez! <span class="fb-msg" role="status" id="fb-b4"></span></div>
+      <div class="ex-item">5. ¡Qué faena que nosotros <input type="text" class="auto-inp" data-ex="b5" data-ans="tengamos" aria-label="Completa con el verbo tener" autocomplete="off" autocapitalize="none" spellcheck="false"> <span class="inf-hint">(tener)</span> que esperar! <span class="fb-msg" role="status" id="fb-b5"></span></div>
+      <div class="ex-item">6. Me parece fatal que tú <input type="text" class="auto-inp" data-ex="b6" data-ans="llegues" aria-label="Completa con el verbo llegar" autocomplete="off" autocapitalize="none" spellcheck="false"> <span class="inf-hint">(llegar)</span> tarde. <span class="fb-msg" role="status" id="fb-b6"></span></div>
+      <div class="ex-item">7. ¡Qué pena que Ana no <input type="text" class="auto-inp" data-ex="b7" data-ans="pueda" aria-label="Completa con el verbo poder" autocomplete="off" autocapitalize="none" spellcheck="false"> <span class="inf-hint">(poder)</span> venir! <span class="fb-msg" role="status" id="fb-b7"></span></div>
+      <div class="ex-item">8. ¡Qué bien que vosotros <input type="text" class="auto-inp" data-ex="b8" data-ans="estéis" aria-label="Completa con el verbo estar" autocomplete="off" autocapitalize="none" spellcheck="false"> <span class="inf-hint">(estar)</span> aquí! <span class="fb-msg" role="status" id="fb-b8"></span></div>
+      <div class="ex-item">9. Me parece fatal que el hotel <input type="text" class="auto-inp" data-ex="b9" data-ans="cancele" aria-label="Completa con el verbo cancelar" autocomplete="off" autocapitalize="none" spellcheck="false"> <span class="inf-hint">(cancelar)</span> mi reserva. <span class="fb-msg" role="status" id="fb-b9"></span></div>
+      <div class="ex-item">10. ¡Qué rollo que <input type="text" class="auto-inp" data-ex="b10" data-ans="haya" aria-label="Completa con el verbo haber" autocomplete="off" autocapitalize="none" spellcheck="false"> <span class="inf-hint">(haber)</span> tanta cola! <span class="fb-msg" role="status" id="fb-b10"></span></div>
+      <div class="ex-item">11. ¡Qué bien que tú <input type="text" class="auto-inp" data-ex="b11" data-ans="sepas" aria-label="Completa con el verbo saber" autocomplete="off" autocapitalize="none" spellcheck="false"> <span class="inf-hint">(saber)</span> la noticia! <span class="fb-msg" role="status" id="fb-b11"></span></div>
+      <div class="ex-item">12. Me parece fatal que los precios <input type="text" class="auto-inp" data-ex="b12" data-ans="aumenten" aria-label="Completa con el verbo aumentar" autocomplete="off" autocapitalize="none" spellcheck="false"> <span class="inf-hint">(aumentar)</span> tanto. <span class="fb-msg" role="status" id="fb-b12"></span></div>
+      <div class="ex-item">13. ¡Qué pena que la tienda <input type="text" class="auto-inp" data-ex="b13" data-ans="cierre" aria-label="Completa con el verbo cerrar" autocomplete="off" autocapitalize="none" spellcheck="false"> <span class="inf-hint">(cerrar)</span> tan pronto! <span class="fb-msg" role="status" id="fb-b13"></span></div>
+      <div class="ex-item">14. ¡Qué bien que tú <input type="text" class="auto-inp" data-ex="b14" data-ans="duermas" aria-label="Completa con el verbo dormir" autocomplete="off" autocapitalize="none" spellcheck="false"> <span class="inf-hint">(dormir)</span> por fin! <span class="fb-msg" role="status" id="fb-b14"></span></div>
+      <div class="ex-item">15. ¡Qué faena que yo <input type="text" class="auto-inp" data-ex="b15" data-ans="pierda" aria-label="Completa con el verbo perder" autocomplete="off" autocapitalize="none" spellcheck="false"> <span class="inf-hint">(perder)</span> el tren! <span class="fb-msg" role="status" id="fb-b15"></span></div>
+    </div>
+    <div class="ex-block">
+      <div class="ex-head"><strong>C · Ordena la frase (auto-corrección al completarla)</strong><button type="button" class="btn" id="resetCBtn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4.2h4.2"/></svg> <span>Reiniciar</span></button></div>
+      <div id="orderList"></div>
+    </div>
+    </div>
+    <div class="ex-block">
+      <div class="ex-head"><strong>D · Empareja inicio y final</strong><button type="button" class="btn" id="resetDBtn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4.2h4.2"/></svg> <span>Reiniciar</span></button></div>
+      <div class="match-grid" id="matchGrid"><div class="match-col" id="matchLeft"></div><div class="match-col" id="matchRight"></div></div>
+    </div>
+    <div class="ex-block">
+      <div class="ex-head"><div><strong>E · Detecta los errores en el texto</strong><div class="tr tr-en gloss">Spot the mistakes in the text</div></div><button type="button" class="btn" id="resetEBtn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4.2h4.2"/></svg> <span>Reiniciar</span></button></div>
+      <p class="dlg-note">Este correo tiene <strong>15 errores</strong> (uno por frase): seis verbos (subjuntivo), dos estructuras (mismo sujeto: infinitivo), tres conectores, dos palabras que no encajan con el contexto y dos preposiciones. Pulsa la palabra que falla y se corrige al instante.</p>
+      <p class="tr tr-en gloss" style="margin:-6px 0 12px;">This email has 15 mistakes (one per sentence): six verbs (subjunctive), two structures (same subject: infinitive), three connectors, two words that don’t fit the context and two prepositions. Tap the faulty word and it is corrected instantly.</p>
+      <div class="err-text" id="eText"></div>
+      <div class="fb-msg" role="status" id="fb-e1" style="margin:10px 0 0;"></div>
+      <ul class="err-found" id="eFound"></ul>
+    </div>
+    </section>
+
+  <!-- 7. 04 · SIN MIRAR Y DIÁLOGO -->
+  <section class="card-sec" id="s4">
+    
+    <div class="sec-title-row">
+      <svg aria-hidden="true" focusable="false" class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      <h2 class="sec-h2">Tu semana y sin mirar</h2>
+      <span class="sec-sub-it tr tr-en">Your week &amp; without looking</span>
+      <span class="sec-sub-it tr tr-fr">Sans regarder &amp; jeu de rôle</span>
+    <span class="sec-time">10 min</span></div>
+    <p class="sec-lead">Tu semana: elige una opción, di la frase en voz alta y explica por qué (¡qué bien / qué pena que … porque …). Sin mirar: lee lo que dice la profesora y escribe la frase que pide cada situación.</p>
+    <hr class="sec-div">
+
+    <!-- DIÁLOGO 1: RAMIFICADO CON OPCIONES (VARIOS FINALES POSIBLES) -->
+    <div class="ex-block">
+      <div class="ex-head">
+        <div>
+          <strong>Diálogo 1 · Ramificado con opciones (varios finales posibles)</strong>
+          <div class="tr tr-en gloss">Branching dialogue with pre-made choices and multiple possible endings</div>
+          <div class="tr tr-fr gloss">Dialogue à embranchements avec des choix prédéfinis et plusieurs fins possibles</div>
+        </div>
+        <button type="button" class="btn" id="resetDlg1Btn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4.2h4.2"/></svg> <span>Reiniciar</span></button>
+      </div>
+      <div id="dlg1Log" class="dlg-thread"></div>
+      <div class="ex-item dlg-line dlg-tu dlg-pick" id="dlg1Pick">
+        <strong class="dlg-who spk spk-tu">Tú</strong>
+        <span class="dlg-pick-hint">Elige qué respondes.<span class="js-tr tr tr-en">Choose your reply.</span><span class="js-tr tr tr-fr">Choisis ta réponse.</span></span>
+        <div class="opt-row" id="dlg1Opts"></div>
+      </div>
+      <div id="dlg1End" class="dlg-end" role="status"></div>
+    </div>
+
+    <!-- DIÁLOGO 2: ESCRIBE TU FRASE SEGÚN LO QUE DICE EL INTERLOCUTOR (CON COMPROBACIÓN) -->
+    <div class="ex-block" style="margin-bottom:0;">
+      <div class="ex-head">
+        <div>
+          <strong>Diálogo 2 · Responde según lo que dice (escribe la frase que pide cada situación)</strong>
+          <div class="tr tr-en gloss">Read what your partner says and write the sentence that situation calls for</div>
+          <div class="tr tr-fr gloss">Lis ce que dit ton interlocutrice et écris la phrase que la situation demande</div>
+        </div>
+        <button type="button" class="btn" id="resetDlg3Btn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4.2h4.2"/></svg> <span>Reiniciar</span></button>
+      </div>
+      <p class="dlg-note">Fíjate en qué haces con la noticia: ¿reaccionas a ella o das una opinión con «me parece que»? De eso depende si usas subjuntivo o indicativo.</p>
+      <div id="dlg3Turns" class="dlg-thread"></div>
+    </div>
+  </section>
+
+  <!-- 8. 05 · ANTES DE TERMINAR (BANCO DE ERRORES + NOTAS + CIERRE) -->
+    <!-- DATOS · BLOQUE EXTRA -->
+  <section class="card-sec" id="datos">
+    <div class="sec-title-row">
+      <svg aria-hidden="true" focusable="false" class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <h2 class="sec-h2">Los datos hablan</h2>
+      <span class="sec-sub-it tr tr-en gl">Reading data with exclamations</span>
+      <span class="sec-time">Extra</span>
+    </div>
+    <hr class="sec-div">
+    <p class="sec-lead">Encuesta ficticia a 200 personas sobre noticias económicas y laborales. Lee cada gráfico y reacciona con <strong>¡qué bien que…! / ¡qué pena que…! / me parece fatal que + subjuntivo</strong>.</p>
+    <p class="sec-lead-tr tr tr-en gl">Fictional survey of 200 people on economic and job news. React with exclamations and value judgments.</p>
+    <p class="dv-q" style="margin:8px 0 0;font-size:var(--fs-sm);color:var(--ink-muted)">Pasa el ratón (o toca) sobre cualquier barra, punto o celda para ver el dato. Cambia los filtros y parámetros: todos los gráficos se actualizan.</p>
+    <div class="dv-examples" aria-label="Ejemplos modelo">
+      <p class="dv-examples-title">Ejemplos concretos para practicar</p>
+      <div class="dv-examples-grid">
+        <div class="dv-ex-item"><span class="hl-pink">¡Qué bien que</span> <span class="hl-mint">suban</span> los salarios este año!<span class="dv-ex-note">Alegría por un dato positivo → subjuntivo.</span></div>
+        <div class="dv-ex-item"><span class="hl-pink">¡Qué pena que</span> los alquileres <span class="hl-mint">sigan</span> tan altos!<span class="dv-ex-note">Lástima por un dato negativo → subjuntivo.</span></div>
+        <div class="dv-ex-item"><span class="hl-pink">Me parece fatal que</span> <span class="hl-mint">haya</span> tanta precariedad.<span class="dv-ex-note">Rechazo fuerte → subjuntivo.</span></div>
+        <div class="dv-ex-item"><span class="hl-pink">¡Qué suerte que</span> <span class="hl-mint">tengas</span> un contrato estable!<span class="dv-ex-note">Celebración con sujeto distinto → subjuntivo.</span></div>
+      </div>
+    </div>
+    <div class="dv-ctrl" role="group" aria-label="Filtros y parámetros">
+      <label>Grupo<select id="fZona"><option value="both">Ambos</option><option value="jovenes">Jóvenes</option><option value="mayores">Mayores</option></select></label>
+      <label>Unidad<select id="pUnit"><option value="pct">Porcentaje</option><option value="n">Personas</option></select></label>
+      <label>Orden de barras<select id="pOrden"><option value="desc">Mayor a menor</option><option value="asc">Menor a mayor</option><option value="alf">Alfabético</option></select></label>
+      <label>Periodo (líneas)<select id="pPer"><option value="0,12">Año completo</option><option value="0,6">1.er semestre</option><option value="6,12">2.º semestre</option><option value="5,9">Verano (J–S)</option></select></label>
+      <label>Umbral: resaltar ≥ <output id="oU">0</output><input type="range" id="pU" min="0" max="80" step="5" value="0"></label>
+      <label class="row"><input type="checkbox" id="pSuav"> Suavizar líneas</label>
+      <button type="button" class="btn" id="dvReset">Restablecer</button>
+      <div class="dv-chips" id="fTemas" role="group" aria-label="Temas"></div>
+    </div>
+    <div class="dv-kpis" id="dvKpis"></div>
+    <div class="dv-grid">
+      <div class="dv-card wide"><h3>Tabla ordenable con barras y mapa de calor <span class="tr tr-en gl" style="display:inline">· sortable table</span></h3><div class="dv-wrap"><table class="dv-t" id="dvTable"></table></div><p class="dv-q">Pulsa una cabecera para ordenar. «¡Qué pena que el alquiler preocupe tanto…!»</p></div>
+      <div class="dv-card"><h3>Barras horizontales</h3><div id="cBar"></div><p class="dv-q">¿Qué noticia te alegra o enfada más? «Me parece fatal que…»</p></div>
+      <div class="dv-card"><h3>Columnas agrupadas</h3><div id="cGroup"></div><div class="dv-leg" id="lGroup"></div><p class="dv-q">Compara jóvenes y mayores: «¡Qué bien que los jóvenes valoren…!»</p></div>
+      <div class="dv-card"><h3>Líneas (12 meses)</h3><div id="cLine"></div><div class="dv-leg" id="lLine"></div><p class="dv-q">«¡Qué pena que en verano suban los precios…!»</p></div>
+      <div class="dv-card"><h3>Anillo (donut)</h3><div id="cDonut"></div><div class="dv-leg" id="lDonut"></div><p class="dv-q">¿Qué reacción domina? «¡Qué suerte que…!»</p></div>
+      <div class="dv-card"><h3>Barra apilada al 100 %</h3><div id="cStack"></div><div class="dv-leg" id="lStack"></div><p class="dv-q">«Me parece fatal que tantos estén insatisfechos.»</p></div>
+      <div class="dv-card"><h3>Dispersión (scatter)</h3><div id="cScatter"></div><p class="dv-q">Sueldo y tranquilidad. «¡Qué bien que ganar más dé calma!»</p></div>
+      <div class="dv-card"><h3>Mapa de calor</h3><div id="cHeat"></div><p class="dv-q">¿Cuándo preocupa más el dinero? «Me parece mal que a fin de mes…»</p></div>
+      <div class="dv-card"><h3>Radar</h3><div id="cRadar"></div><div class="dv-leg" id="lRadar"></div><p class="dv-q">«¡Qué pena que el ahorro sea tan bajo!»</p></div>
+      <div class="dv-card"><h3>Histograma</h3><div id="cHist"></div><p class="dv-q">Edad de los encuestados. «¡Qué bien que participen todas las edades!»</p></div>
+      <div class="dv-card"><h3>Waffle (100 cuadros)</h3><div id="cWaffle"></div><div class="dv-leg" id="lWaffle"></div><p class="dv-q">1 cuadro = 1 %. «¡Qué bien que 4 de cada 10 mejoren su sueldo!»</p></div>
+    </div>
+  </section>
+
+  <section class="card-sec" id="s5">
+    <div class="sec-title-row">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sec-ico"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <h2 class="sec-h2">Antes de terminar</h2>
+      <span class="sec-sub-it tr tr-en">Before we finish</span>
+    <span class="sec-time">5 min</span></div>
+    <hr class="sec-div">
+
+    <div class="ex-block">
+      <div class="ex-head">
+        <strong>Banco de errores (automático) <span class="badge-count" id="errCount" title="Errores registrados">0</span></strong>
+        <button type="button" class="btn" id="clearErrBtn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4.2h4.2"/></svg> <span>Reiniciar</span></button>
+      </div>
+      <ul id="errList" style="margin:0;padding-left:18px;font-size:var(--fs-sm);color:var(--ink-muted);">
+        <li>Aún no hay errores registrados. ¡Buen trabajo!</li>
+      </ul>
+    </div>
+
+    <div class="ex-block" id="notasBox">
+      <div class="ex-head">
+        <strong>Notas de la clase</strong>
+      </div>
+      <textarea class="notes-area" id="notesArea" aria-label="Notas de la clase" placeholder="Apunta aquí frases nuevas, dudas o titulares que te hayan llamado la atención..."></textarea>
+    </div>
+
+    <div class="closing-card">
+      <p style="font-size:var(--fs-lg);font-weight:700;">¡Qué bien que…! + subjuntivo</p>
+      <p class="tr tr-en">¡Qué bien que…! + subjunctive</p>
+      <ul style="text-align:left;margin:10px auto 0;padding-left:18px;max-width:560px;display:grid;gap:6px;">
+        <li>reacción a una noticia → que + subjuntivo · «me parece que» → indicativo</li>
+        <li>Has reaccionado con «¡qué bien que…!», «¡qué pena que…!» y «me parece fatal que…».</li>
+        <li>Has distinguido «me parece que tienes razón» de «me parece fatal que llegues».</li>
+        <li>Has comentado titulares de noticias con tus propias palabras.</li>
+        <li>Has aprendido «¡qué faena!».</li>
+      </ul>
+      <p class="tr tr-en" style="margin-top:10px;">You reacted with “¡qué bien que…!”, “¡qué pena que…!” and “me parece fatal que…”, told “me parece que tienes razón” from “me parece fatal que llegues”, commented on news headlines in your own words, and learned “¡qué faena!”.</p>
+    </div>
+  </section>
+
+</main>
+<div id="liveMsg" class="sr-only" role="status"></div>
+
+<script>
+(function(){
+  const state = { solved: new Set(), errors: [] };
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function say(msg){ const l = document.getElementById('liveMsg'); l.textContent = ''; setTimeout(() => { l.textContent = msg; }, 50); }
+  const TOTAL_EX = 75; // 15 A + 15 B + 15 C + 15 D + 15 E
+
+  function updateProgress(){
+    const pct = Math.round((state.solved.size / TOTAL_EX) * 100);
+    document.getElementById('progText').textContent = state.solved.size + '/' + TOTAL_EX;
+    document.getElementById('progFill').style.width = pct + '%';
+    const pb = document.getElementById('progBar'); pb.setAttribute('aria-valuenow', state.solved.size); pb.setAttribute('aria-valuetext', state.solved.size + ' de ' + TOTAL_EX + ' ejercicios resueltos');
+  }
+  function logError(label, wrong, right){
+    if (!state.errors.some(e => e.label === label && e.wrong === wrong)) {
+      state.errors.push({ label, wrong, right });
+    }
+    document.getElementById('errCount').textContent = state.errors.length;
+    const ul = document.getElementById('errList');
+    ul.innerHTML = state.errors.length
+      ? state.errors.map(e => '<li><strong>' + esc(e.label) + ':</strong> <span style="text-decoration:line-through">' + esc(e.wrong) + '</span> → <strong>' + esc(e.right) + '</strong></li>').join('')
+      : '<li>Aún no hay errores registrados. ¡Buen trabajo!</li>';
+  }
+  function speak(text){
+    if (document.getElementById('soundBtn').getAttribute('aria-pressed') !== 'true') return;
+    try {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'es-ES'; u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    } catch(e){}
+  }
+
+  // Menú lateral (diálogo modal accesible)
+  const menuBg = document.getElementById('menuBackdrop');
+  const openBtn = document.getElementById('openMenuBtn');
+  const mainEl = document.querySelector('main');
+  function openMenu(){
+    menuBg.classList.add('open'); mainEl.inert = true;
+    openBtn.setAttribute('aria-expanded', 'true');
+    document.getElementById('closeMenuBtn').focus();
+  }
+  function closeMenu(returnFocus){
+    menuBg.classList.remove('open'); mainEl.inert = false;
+    openBtn.setAttribute('aria-expanded', 'false');
+    if (returnFocus) openBtn.focus();
+  }
+  openBtn.onclick = openMenu;
+  document.getElementById('closeMenuBtn').onclick = () => closeMenu(true);
+  menuBg.onclick = (e) => { if (e.target === menuBg) closeMenu(true); };
+  menuBg.querySelectorAll('a').forEach(a => a.onclick = () => closeMenu(false));
+  menuBg.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeMenu(true); return; }
+    if (e.key !== 'Tab') return;
+    const f = menuBg.querySelectorAll('button, a[href]');
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  // Idioma
+  document.querySelectorAll('.seg-lang button').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.seg-lang button').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+      btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true');
+      document.body.classList.remove('lang-es', 'lang-en', 'lang-fr');
+      document.body.classList.add('lang-' + btn.dataset.lang);
+    };
+  });
+
+  // Sonido, Oscuro, Sin mirar
+  document.getElementById('soundBtn').onclick = function(){
+    const next = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', next);
+  };
+  document.getElementById('darkBtn').onclick = function(){
+    const next = !document.documentElement.classList.contains('dark');
+    document.documentElement.classList.toggle('dark', next);
+    this.setAttribute('aria-pressed', next);
+  };
+  document.getElementById('sinMirarBtn').onclick = function(){
+    const next = !document.body.classList.contains('sin-mirar');
+    document.body.classList.toggle('sin-mirar', next);
+    document.querySelectorAll('.ref-blur > table, .ref-blur > .conj-grid, .ref-blur > .motion-stage').forEach(e => { e.inert = next; if (next) e.setAttribute('aria-hidden', 'true'); else e.removeAttribute('aria-hidden'); });
+    this.setAttribute('aria-pressed', next);
+  };
+
+  // Hablamos
+  document.getElementById('modismoCard').onclick = function(){
+    const card = this; card.classList.remove('md-boil'); void card.offsetWidth;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { card.classList.add('md-boil'); setTimeout(function(){ card.classList.remove('md-boil'); }, 600); }
+    const on = this.getAttribute('data-flipped') !== '1'; this.setAttribute('data-flipped', on ? '1' : '0'); this.setAttribute('aria-expanded', on);
+  };
+  document.querySelectorAll('[data-say]').forEach(el => {
+    el.onclick = () => {
+      if (el.classList.contains('chunk')) { el.classList.toggle('is-active'); el.setAttribute('aria-pressed', el.classList.contains('is-active')); }
+      speak(el.dataset.say);
+    };
+  });
+  document.getElementById('qToggleBtn').onclick = function(){
+    const p = document.getElementById('qPanel');
+    const open = p.hidden;
+    p.hidden = !open;
+    this.setAttribute('aria-expanded', open);
+  };
+
+  // Gramática en movimiento: la frase se monta paso a paso (stop-motion)
+  const stage = document.getElementById('motionStage');
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MS_ARROW = c => '<svg class="ms-arrow ' + c + '" aria-hidden="true" focusable="false" viewBox="0 0 44 16"><path d="M2 8.5C14 6 28 11 40 8"/><path d="M33 2.5 40.5 8 33 13.5"/></svg>';
+  const MOTION = {
+    diff: {
+      vis: '<div class="m-node steel ms-n1">¡qué bien!<small>reacciono</small></div>' + MS_ARROW('ms-a1') +
+           '<div class="m-node bridge ms-n2">que<small>puente</small></div>' + MS_ARROW('ms-a2') +
+           '<div class="m-node pink ms-n3"><span class="ms-badge">noticia</span><span class="ms-word">sub<span class="ms-end"><span class="ms-old">en</span><span class="ms-new">an</span></span> hoy</span><small>reacción (subj.)</small></div>',
+      cap: 'reacción a una noticia → «que» + subjuntivo · sub<b>en</b> → sub<b>an</b>',
+      sr: 'Reacción: «¡Qué bien que suban los mercados!» Al reaccionar a una noticia, el verbo pasa de indicativo a subjuntivo: suben, suban.'
+    },
+    same: {
+      vis: '<div class="m-node steel ms-n1">me parece<small>opino</small></div>' + MS_ARROW('ms-a1') +
+           '<div class="m-node bridge ms-n2">que<small>puente</small></div>' + MS_ARROW('ms-a2') +
+           '<div class="m-node pink ms-n3"><span class="ms-badge mint">opinión</span>tienes razón<small>indicativo</small></div>',
+      cap: 'con «me parece que» → indicativo · el verbo no cambia',
+      sr: 'Opinión: «Me parece que tienes razón.» Con «me parece que» el verbo se queda en indicativo.'
+    }
+  };
+  let msMode = 'diff';
+  function renderMotion(mode, state){
+    msMode = mode;
+    const m = MOTION[mode];
+    document.getElementById('mDiffBtn').setAttribute('aria-pressed', mode === 'diff');
+    document.getElementById('mSameBtn').setAttribute('aria-pressed', mode === 'same');
+    stage.innerHTML = '<div class="ms-vis ms-' + mode + (state ? ' ' + state : '') + '" aria-hidden="true"><div class="ms-row">' + m.vis + '</div><div class="ms-cap">' + m.cap + '</div></div><p class="sr-only">' + m.sr + '</p>';
+  }
+  document.getElementById('mDiffBtn').onclick = () => renderMotion('diff', RM ? '' : 'ms-go');
+  document.getElementById('mSameBtn').onclick = () => renderMotion('same', RM ? '' : 'ms-go');
+  document.getElementById('mReplayBtn').onclick = () => renderMotion(msMode, RM ? '' : 'ms-go');
+  const msLazy = !RM && 'IntersectionObserver' in window;
+  renderMotion('diff', msLazy ? 'ms-wait' : '');
+  if (msLazy) {
+    const msIo = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return;
+      const v = stage.querySelector('.ms-vis.ms-wait');
+      if (v) { v.classList.remove('ms-wait'); v.classList.add('ms-go'); }
+      msIo.disconnect();
+    }, { threshold: 0.6 });
+    msIo.observe(stage);
+  }
+
+  // Traducciones EN/FR de los textos generados por JS (se ven según el modo de idioma)
+  const trSpan = (en, fr, inl) => { const c = 'js-tr' + (inl ? ' js-tr-in' : '') + ' tr '; return '<span class="' + c + 'tr-en" lang="en">' + en + '</span><span class="' + c + 'tr-fr" lang="fr">' + fr + '</span>'; };
+  const TRX = {};
+  const T = (es, en) => { TRX[es] = [en, en]; return es; };
+  const trx = es => TRX[es] ? trSpan(TRX[es][0], TRX[es][1]) : '';
+  const VGLOSS = { subir: ['to rise', ''], llegar: ['to arrive', ''], cerrar: ['to close', ''], salir: ['to leave', ''], venir: ['to come', ''] };
+  const PGLOSS = [['I', 'je'], ['you', 'tu'], ['he / she', 'il / elle'], ['we', 'nous'], ['you (pl.)', 'vous'], ['they', 'ils']];
+
+  // Conjugador
+  const VERBS = {
+    subir: ['suba','subas','suba','subamos','subáis','suban'],
+    llegar: ['llegue','llegues','llegue','lleguemos','lleguéis','lleguen'],
+    cerrar: ['cierre','cierres','cierre','cerremos','cerréis','cierren'],
+    salir: ['salga','salgas','salga','salgamos','salgáis','salgan'],
+    venir: ['venga','vengas','venga','vengamos','vengáis','vengan']
+  };
+  const PERS = ['yo','tú','él / ella','nosotros','vosotros','ellos'];
+  const lcp = arr => { let p = arr[0]; arr.forEach(w => { while (!w.startsWith(p)) p = p.slice(0, -1); }); return p; };
+  function renderVerb(v, animate){
+    document.querySelectorAll('#verbTabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+    const forms = VERBS[v], root = lcp(forms), cls = v.endsWith('ar') ? 'hl-pink' : 'hl-mint', go = animate && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('conjGrid').innerHTML = forms.map((f,i) => '<div class="conj-cell"><small>' + PERS[i] + trSpan('· ' + PGLOSS[i][0], '· ' + PGLOSS[i][1], true) + '</small><strong>' + root + '<span class="cj-end ' + cls + (go ? ' hl-go" style="animation-delay:' + (i * 140) + 'ms' : '') + '">' + f.slice(root.length) + '</span></strong></div>').join('');
+  }
+  document.getElementById('verbTabs').innerHTML = Object.keys(VERBS).map(v => '<button type="button" class="btn" data-v="' + v + '">' + v + trSpan('· ' + VGLOSS[v][0], '· ' + VGLOSS[v][1], true) + '</button>').join('');
+  document.querySelectorAll('#verbTabs button').forEach(b => b.onclick = () => renderVerb(b.dataset.v, true));
+  document.getElementById('resetVerbBtn').onclick = () => renderVerb('subir', true);
+  renderVerb('subir');
+
+  // Tarjetas ejemplo
+  document.querySelectorAll('.flip-card').forEach(c => c.onclick = () => { const on = c.getAttribute('data-open') !== '1'; c.setAttribute('data-open', on ? '1' : '0'); c.setAttribute('aria-expanded', on); });
+
+  // Ejercicio A (auto-corrección)
+  document.querySelectorAll('.ex-item[data-ans] .opt-btn').forEach(btn => {
+    btn.onclick = () => {
+      const box = btn.closest('.ex-item');
+      const ok = btn.dataset.val === box.dataset.ans;
+      box.querySelectorAll('.opt-btn').forEach(b => { b.classList.remove('is-ok','is-bad'); b.removeAttribute('aria-label'); });
+      btn.classList.add(ok ? 'is-ok' : 'is-bad');
+      btn.setAttribute('aria-label', btn.dataset.val + (ok ? ' (correcto)' : ' (incorrecto)'));
+      say(ok ? 'Correcto' : 'Incorrecto');
+      if (ok) state.solved.add(box.dataset.ex);
+      else { state.solved.delete(box.dataset.ex); logError('Elige', btn.dataset.val, box.dataset.ans); }
+      updateProgress();
+    };
+  });
+  document.getElementById('resetABtn').onclick = () => {
+    document.querySelectorAll('.ex-item[data-ans]').forEach(box => {
+      state.solved.delete(box.dataset.ex);
+      box.querySelectorAll('.opt-btn').forEach(b => { b.classList.remove('is-ok','is-bad'); b.removeAttribute('aria-label'); });
+    });
+    updateProgress();
+  };
+
+  // Ejercicio B (auto-corrección al escribir)
+  document.querySelectorAll('.auto-inp').forEach(inp => {
+    // final=true al salir de la caja (blur): cualquier respuesta distinta se marca como errónea,
+    // aunque sea más corta que la solución. Mientras se escribe, solo se corrige al alcanzar su longitud.
+    function checkB(final){
+      const val = inp.value.trim().toLowerCase();
+      const ans = inp.dataset.ans;
+      const fb = document.getElementById('fb-' + inp.dataset.ex);
+      if (!val) { inp.classList.remove('is-ok','is-bad'); fb.className = 'fb-msg'; fb.textContent=''; state.solved.delete(inp.dataset.ex); updateProgress(); return; }
+      if (val === ans) {
+        inp.classList.remove('is-bad'); inp.classList.add('is-ok');
+        fb.className = 'fb-msg ok'; if (fb.textContent !== '✓ Correcto') fb.textContent = '✓ Correcto';
+        state.solved.add(inp.dataset.ex);
+      } else if (final === true || val.length >= ans.length) {
+        inp.classList.remove('is-ok'); inp.classList.add('is-bad');
+        fb.className = 'fb-msg bad'; const bm = '✗ Revisa (' + ans + ')'; if (fb.textContent !== bm) fb.textContent = bm;
+        state.solved.delete(inp.dataset.ex);
+        logError('Escribe', val, ans);
+      } else {
+        // aún escribiendo y todavía corto: quita el aviso anterior sin juzgar
+        inp.classList.remove('is-ok','is-bad'); fb.className = 'fb-msg'; fb.textContent = '';
+        state.solved.delete(inp.dataset.ex);
+      }
+      updateProgress();
+    }
+    inp.addEventListener('input', function(){ checkB(false); });
+    inp.addEventListener('blur', function(){ checkB(true); });
+    inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); checkB(true); } });
+  });
+  document.getElementById('resetBBtn').onclick = () => {
+    document.querySelectorAll('.auto-inp').forEach(inp => {
+      inp.value = ''; inp.classList.remove('is-ok','is-bad');
+      document.getElementById('fb-' + inp.dataset.ex).textContent = '';
+      state.solved.delete(inp.dataset.ex);
+    });
+    updateProgress();
+  };
+
+  // Ejercicio C (Ordena la frase): 2 frases
+  const ORDER_ITEMS = [
+    ['¡Qué bien que suban los mercados', 'How great that the markets are rising'],
+    ['Me parece fatal que cierren el hotel', 'I think it is awful that they are closing the hotel'],
+    ['¡Qué pena que cancelen el vuelo', 'What a shame that they cancel the flight'],
+    ['¡Qué faena que el vuelo salga tarde', 'What a pain that the flight leaves late'],
+    ['¡Qué bien que vengas a la fiesta', 'How great that you are coming to the party'],
+    ['Me parece que tienes razón', 'I think you are right'],
+    ['¡Qué bien poder ir juntos', 'How great to be able to go together'],
+    ['¡Qué rollo que haya tanta cola', 'What a drag that there is such a long queue'],
+    ['Me parece fatal que lleguen tarde', 'I think it is awful that they arrive late'],
+    ['¡Qué pena que no puedas venir', 'What a shame that you can’t come'],
+    ['Me parece que los mercados suben mañana', 'I think the markets rise tomorrow'],
+    ['¡Qué faena tener que esperar tanto', 'What a pain to have to wait so long'],
+    ['¡Qué bien que estéis aquí', 'How great that you are here'],
+    ['¡Qué pena que cierre la tienda', 'What a shame that the shop is closing'],
+    ['Me parece fatal que el precio suba tanto', 'I think it is awful that the price rises so much']
+  ];
+  const ORDER_WORDS = ORDER_ITEMS.map(it => it[0].split(' '));
+  function shuffleWords(words, seed){
+    const a = words.slice(); let s = seed * 7919 + 13;
+    for (let i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+    if (a.join(' ') === words.join(' ')) a.reverse();
+    return a;
+  }
+  const ORDER_POOL = ORDER_WORDS.map((w, k) => shuffleWords(w, k + 1));
+  let orderPicked = ORDER_WORDS.map(() => []);
+  document.getElementById('orderList').innerHTML = ORDER_ITEMS.map((it, k) =>
+    '<div class="ex-item"><div style="font-size:var(--fs-sm);color:var(--ink-muted);">' + (k + 1) + '. Pulsa las palabras en orden: <em lang="en">' + esc(it[1]) + '</em></div>' +
+    '<div class="tile-zone" id="orderTarget' + k + '" role="group" aria-label="Tu frase ' + (k + 1) + '"></div>' +
+    '<div id="orderPool' + k + '" role="group" aria-label="Palabras disponibles ' + (k + 1) + '" style="display:flex;flex-wrap:wrap;gap:6px;"></div>' +
+    '<div class="fb-msg" role="status" id="fb-c' + (k + 1) + '" style="margin:6px 0 0;"></div></div>').join('');
+  function renderOrder(k, focus){
+    const ans = ORDER_WORDS[k], picked = orderPicked[k], id = 'c' + (k + 1);
+    const pool = document.getElementById('orderPool' + k);
+    const tgt = document.getElementById('orderTarget' + k);
+    const fb = document.getElementById('fb-' + id);
+    tgt.innerHTML = picked.map((w, i) => '<button type="button" class="tile-btn" data-rm="' + i + '" aria-label="Quitar: ' + esc(w) + '">' + esc(w) + '</button>').join('');
+    const rem = ORDER_POOL[k].slice();
+    picked.forEach(w => { const i = rem.indexOf(w); if (i > -1) rem.splice(i, 1); });
+    pool.innerHTML = rem.map(w => '<button type="button" class="tile-btn" data-add="' + esc(w) + '">' + esc(w) + '</button>').join('');
+    tgt.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { picked.splice(+b.dataset.rm, 1); renderOrder(k, { z: 'tgt', i: +b.dataset.rm }); });
+    pool.querySelectorAll('[data-add]').forEach((b, idx) => b.onclick = () => { picked.push(b.dataset.add); renderOrder(k, { z: 'pool', i: idx }); });
+    if (picked.length === ans.length) {
+      const ok = picked.join(' ') === ans.join(' ');
+      fb.className = 'fb-msg ' + (ok ? 'ok' : 'bad');
+      fb.textContent = ok ? '✓ Correcto' : '✗ Casi: prueba otro orden';
+      tgt.querySelectorAll('.tile-btn').forEach(b => b.classList.toggle('is-ok', ok));
+      if (ok) state.solved.add(id); else { state.solved.delete(id); logError('Ordena', picked.join(' '), ans.join(' ')); }
+      updateProgress();
+    } else { fb.className = 'fb-msg'; fb.textContent = ''; state.solved.delete(id); updateProgress(); }
+    if (focus) {
+      let list = (focus.z === 'pool' ? pool : tgt).querySelectorAll('button');
+      if (!list.length) list = (focus.z === 'pool' ? tgt : pool).querySelectorAll('button');
+      const t = list[Math.min(focus.i, list.length - 1)];
+      if (t) t.focus();
+    }
+  }
+  document.getElementById('resetCBtn').onclick = () => { orderPicked = ORDER_WORDS.map(() => []); ORDER_ITEMS.forEach((_, k) => renderOrder(k)); };
+  ORDER_ITEMS.forEach((_, k) => renderOrder(k));
+
+  // Ejercicio D (Une pronombre y forma): 2 parejas
+  const PAIRS = [
+    ['¡Qué bien que tú', 'vengas a la fiesta!'],
+    ['Me parece fatal que ellos', 'cierren el hotel.'],
+    ['¡Qué pena que', 'cancelen el vuelo!'],
+    ['¡Qué faena que el vuelo', 'salga tarde!'],
+    ['¡Qué bien que los mercados', 'suban hoy!'],
+    ['Me parece que tú', 'tienes razón.'],
+    ['¡Qué bien', 'poder ir juntos!'],
+    ['¡Qué rollo que', 'haya tanta cola!'],
+    ['Me parece fatal que tú', 'llegues tarde.'],
+    ['¡Qué pena que Ana', 'no pueda venir!'],
+    ['Me parece que los mercados', 'suben mañana.'],
+    ['¡Qué faena', 'tener que esperar tanto!'],
+    ['¡Qué bien que vosotros', 'estéis aquí!'],
+    ['¡Qué pena que la tienda', 'cierre tan pronto!'],
+    ['Me parece fatal que el precio', 'suba tanto.']
+  ];
+  const PAIR_RIGHT = PAIRS.map((_, i) => PAIRS[(i * 7 + 4) % PAIRS.length][1]);
+  let selL = null;
+  function renderMatch(){
+    const lCol = document.getElementById('matchLeft');
+    const rCol = document.getElementById('matchRight');
+    lCol.innerHTML = PAIRS.map((p,i) => '<button type="button" class="match-btn" aria-pressed="false" data-l="' + i + '">' + esc(p[0]) + '</button>').join('');
+    rCol.innerHTML = PAIR_RIGHT.map(txt => '<button type="button" class="match-btn" data-r="' + esc(txt) + '">' + esc(txt) + '</button>').join('');
+    lCol.querySelectorAll('.match-btn').forEach(b => b.onclick = () => {
+      if (b.classList.contains('done')) return;
+      lCol.querySelectorAll('.match-btn').forEach(x => { x.classList.remove('sel'); x.setAttribute('aria-pressed', 'false'); });
+      b.classList.add('sel'); b.setAttribute('aria-pressed', 'true'); selL = +b.dataset.l;
+    });
+    rCol.querySelectorAll('.match-btn').forEach(b => b.onclick = () => {
+      if (selL === null || b.classList.contains('done')) return;
+      const ok = b.dataset.r === PAIRS[selL][1];
+      const lBtn = lCol.querySelector('[data-l="' + selL + '"]');
+      if (ok) {
+        lBtn.classList.remove('sel'); lBtn.classList.add('done'); b.classList.add('done'); lBtn.setAttribute('aria-pressed', 'false');
+        [lBtn, b].forEach(x => { x.setAttribute('aria-disabled', 'true'); x.setAttribute('aria-label', x.textContent + ' (emparejado)'); });
+        say('Pareja correcta');
+        state.solved.add('d' + selL); selL = null; updateProgress();
+      } else {
+        b.classList.add('err'); setTimeout(() => b.classList.remove('err'), 600); say('Incorrecto, prueba otra');
+        logError('Empareja', PAIRS[selL][0] + ' + ' + b.dataset.r, PAIRS[selL][0] + ' ' + PAIRS[selL][1]);
+      }
+    });
+  }
+  document.getElementById('resetDBtn').onclick = () => { selL = null; PAIRS.forEach((_, i) => state.solved.delete('d' + i)); renderMatch(); updateProgress(); };
+  renderMatch();
+
+  // Ejercicio E (Detecta los errores en un texto): 2 frases, 2 errores. «palabra*n» marca un error, «a~b» une varias palabras en un solo botón
+  const E_TEXT = [
+    'Hola, Stefan:',
+    '¡Qué bien que suben*1 los mercados! Me parece fatal que cierran*2 el hotel. ¡Qué bien que*3 poder ir a Sevilla! Es una faena que el vuelo salga tarde, aunque*4 tengo una reunión.',
+    '¡Qué pena que no puedes*5 venir a la fiesta! El vuelo sale con retraso: ¡qué pena que no llegue a tiempo a la estación*6! Me parece fatal que cierren el hotel a*7 la plaza mayor. Me parece fatal que llegas*8 tarde otra vez.',
+    'Quiero ir a la fiesta, por~eso*9 no puedo. ¡Qué pena que*10 llegar tarde! Los mercados suben y los inversores están muy tristes*11. Es una faena que el vuelo salga tarde: llegaré a Sevilla en*12 las diez.',
+    'Llevo una hora esperando, aunque*13 me parece fatal que no haya información. Me parece que los mercados suban*14 mañana. ¡Qué bien que tú duermes*15 por fin!',
+    'Un abrazo,',
+    'Profe'
+  ];
+  const E_ERR = {
+    1: { fix: 'suban', cat: 'Verbo', why: 'Al reaccionar con «¡qué bien que…!» el verbo va en subjuntivo: suban.', en: 'When reacting with “¡qué bien que…!”, the verb is subjunctive: suban.', fr: '' },
+    2: { fix: 'cierren', cat: 'Verbo', why: '«Me parece fatal que» lleva subjuntivo, aunque la noticia sea real: cierren.', en: '“Me parece fatal que” takes the subjunctive, even if the news is real: cierren.', fr: '' },
+    3: { fix: '(sin «que»)', cat: 'Estructura', why: 'Mismo sujeto (tú alegras y tú puedes): sin «que», con infinitivo → «¡Qué bien poder ir!».', en: 'Same subject: no “que”, use the infinitive → “¡Qué bien poder ir!”.', fr: '' },
+    4: { fix: 'porque', cat: 'Conector', why: 'Tener una reunión es la causa de la faena: hace falta «porque», no «aunque».', en: 'Having a meeting is the cause of the trouble: you need “porque”, not “aunque”.', fr: '' },
+    5: { fix: 'puedas', cat: 'Verbo', why: '«¡Qué pena que…!» lleva subjuntivo: puedas.', en: '“¡Qué pena que…!” takes the subjunctive: puedas.', fr: '' },
+    6: { fix: 'aeropuerto', cat: 'Vocabulario', why: 'No encaja con el contexto: un vuelo llega al aeropuerto, no a la estación.', en: 'It doesn’t fit the context: a flight arrives at the airport, not the station.', fr: '' },
+    7: { fix: 'en', cat: 'Preposición', why: 'Se dice «en la plaza mayor», no «a la plaza mayor», para situar el hotel.', en: 'You say “en la plaza mayor” to place the hotel, not “a la plaza mayor”.', fr: '' },
+    8: { fix: 'llegues', cat: 'Verbo', why: '«Me parece fatal que» lleva subjuntivo: llegues.', en: '“Me parece fatal que” takes the subjunctive: llegues.', fr: '' },
+    9: { fix: 'pero', cat: 'Conector', why: 'Hay contraste: quiero ir, pero no puedo. «Por eso» expresa consecuencia.', en: 'There is contrast: I want to go, but I can’t. “Por eso” expresses consequence.', fr: '' },
+    10: { fix: '(sin «que»)', cat: 'Estructura', why: 'Mismo sujeto (tú lamentas y tú llegas): sin «que», con infinitivo → «¡Qué pena llegar tarde!».', en: 'Same subject: no “que”, use the infinitive → “¡Qué pena llegar tarde!”.', fr: '' },
+    11: { fix: 'contentos', cat: 'Vocabulario', why: 'No encaja con el contexto: si los mercados suben, los inversores están contentos.', en: 'It doesn’t fit the context: if markets rise, investors are happy.', fr: '' },
+    12: { fix: 'a', cat: 'Preposición', why: 'Se dice «a las diez», no «en las diez».', en: 'You say “a las diez”, not “en las diez”.', fr: '' },
+    13: { fix: 'por eso', cat: 'Conector', why: 'Esperar una hora es la causa del enfado: «por eso», no «aunque».', en: 'Waiting an hour is the cause of the annoyance: “por eso”, not “aunque”.', fr: '' },
+    14: { fix: 'suben', cat: 'Verbo', why: 'Con «me parece que» (opinión) el verbo va en indicativo: suben.', en: 'With “me parece que” (opinion), the verb is indicative: suben.', fr: '' },
+    15: { fix: 'duermas', cat: 'Verbo', why: '«¡Qué bien que…!» lleva subjuntivo: duermas.', en: '“¡Qué bien que…!” takes the subjunctive: duermas.', fr: '' }
+  };
+  const E_COUNT = Object.keys(E_ERR).length;
+  const eFound = new Set();
+  function eRenderStatus(){
+    const fb = document.getElementById('fb-e1');
+    const done = eFound.size === E_COUNT;
+    fb.className = 'fb-msg' + (done ? ' ok' : '');
+    fb.textContent = done ? '✓ Correcto: has corregido los ' + E_COUNT + ' errores' : 'Errores encontrados: ' + eFound.size + '/' + E_COUNT;
+    document.getElementById('eFound').innerHTML = Object.keys(E_ERR).filter(id => eFound.has(+id)).map(id => {
+      const e = E_ERR[id];
+      return '<li><span class="err-cat">' + e.cat + ':</span> ' + e.why + trSpan(e.en, e.fr) + '</li>';
+    }).join('');
+  }
+  function eBuild(){
+    const box = document.getElementById('eText');
+    box.innerHTML = E_TEXT.map(p => '<p class="err-p">' + p.split(' ').map(tok => {
+      const m = tok.match(/^([¡¿«"]*)(.*?)(?:\*(\d+))?([.,;:!?»"]*)$/);
+      return esc(m[1]) + '<button type="button" class="err-w" aria-pressed="false" data-id="' + (m[3] || 0) + '">' + esc(m[2]).replace(/~/g, ' ') + '</button>' + esc(m[4]);
+    }).join(' ') + '</p>').join('');
+    eRenderStatus();
+  }
+  document.getElementById('eText').addEventListener('click', e => {
+    const b = e.target.closest('.err-w');
+    if (!b || b.classList.contains('is-found')) return;
+    const id = +b.dataset.id, orig = b.textContent;
+    if (id && E_ERR[id]) {
+      const fix = E_ERR[id].fix;
+      b.classList.remove('is-bad'); b.classList.add('is-found'); b.setAttribute('aria-pressed', 'true');
+      b.setAttribute('aria-label', orig + ' (error) → ' + fix);
+      b.innerHTML = '<s>' + esc(orig) + '</s> <ins class="err-fix">' + esc(fix) + '</ins>';
+      eFound.add(id);
+      state.solved.add('e' + id);
+      say('Correcto: ' + orig + ' era un error');
+      eRenderStatus(); updateProgress();
+    } else {
+      b.classList.add('is-bad'); say('Esa palabra está bien');
+      setTimeout(() => b.classList.remove('is-bad'), 800);
+      logError('Detecta', orig, '(estaba bien)');
+    }
+  });
+  document.getElementById('resetEBtn').onclick = () => { eFound.forEach(id => state.solved.delete('e' + id)); eFound.clear(); eBuild(); updateProgress(); };
+  eBuild();
+
+  // Diálogo 1: Ramificado con opciones y varios finales posibles
+  const END = (es, en) => T(es, en);
+  const DLG1_TREE = {
+    start: { npc: T('Profe: «Esta semana hay dos noticias, Stefan: los mercados suben y el vuelo a Sevilla sale con retraso. ¿Cómo reaccionas?»', 'Teacher: “This week there are two pieces of news, Stefan: the markets are rising and the flight to Seville leaves late. How do you react?”'),
+      opts: [ { label: T('¡Qué bien que suban los mercados!', 'How great that the markets are rising!'), next: 'a2' },
+              { label: T('Me parece fatal que el vuelo salga con retraso.', 'I think it is awful that the flight leaves late.'), next: 'b2' } ] },
+    a2: { npc: T('Profe: «¡Muy bien! ¿Y qué opinas de la economía?»', 'Teacher: “Very good! And what do you think about the economy?”'),
+      opts: [ { label: T('Me parece que la economía mejora.', 'I think the economy is improving.'), next: 'a3' },
+              { label: T('Me parece que hay buenas noticias.', 'I think there is good news.'), next: 'a3' } ] },
+    a3: { npc: T('Profe: «Un amigo te dice que ha empezado a ahorrar. ¿Qué le dices?»', 'Teacher: “A friend tells you he has started saving. What do you say?”'),
+      opts: [ { label: T('¡Qué bien que ahorres!', 'How great that you are saving!'), end: END('Final A · Optimista: la noticia te alegra.', 'Ending A · Optimist: the news pleases you.'), bye: T('Profe: «¡Muy bien! Y del vuelo, ¿qué dices? ¡Qué faena que salga tarde!»', 'Teacher: “Very good! And the flight, what do you say? What a pain that it leaves late!”') },
+              { label: T('¡Qué bien que ganes dinero!', 'How great that you earn money!'), end: END('Final B · Aplauso: celebras el éxito de tu amigo.', 'Ending B · Applause: you celebrate your friend’s success.'), bye: T('Profe: «¡Qué generoso! Hasta la próxima.»', 'Teacher: “How generous! See you next time.”') } ] },
+    b2: { npc: T('Profe: «¡Qué faena! ¿Y qué le dices al amigo que te espera en Sevilla?»', 'Teacher: “What a pain! And what do you tell the friend who is waiting for you in Seville?”'),
+      opts: [ { label: T('¡Qué pena que llegue tarde!', 'What a shame that I arrive late!'), next: 'b3' },
+              { label: T('¡Qué rollo que el vuelo salga tarde!', 'What a drag that the flight leaves late!'), next: 'b3' } ] },
+    b3: { npc: T('Profe: «Y el hotel de Sevilla cierra mañana. ¿Qué te parece?»', 'Teacher: “And the hotel in Seville closes tomorrow. What do you think?”'),
+      opts: [ { label: T('Me parece fatal que cierren el hotel.', 'I think it is awful that they are closing the hotel.'), end: END('Final C · Crítico: la noticia te fastidia.', 'Ending C · Critical: the news annoys you.'), bye: T('Profe: «¡Qué faena! Y los mercados: ¡qué bien que suban!»', 'Teacher: “What a pain! And the markets: how great that they are rising!”') },
+              { label: T('¡Qué pena que cancelen mi reserva!', 'What a shame that they cancel my reservation!'), end: END('Final D · Reserva en peligro: buscas otro hotel.', 'Ending D · Reservation at risk: you look for another hotel.'), bye: T('Profe: «Seguro que encuentras otro. ¡Hasta la próxima!»', 'Teacher: “I’m sure you’ll find another. See you next time!”') } ] }
+  };
+  // Turno de diálogo común a D1 y D2: tarjeta con hablante + frase (+ glosa) (+ contenido extra)
+  const dlgText = s => s.replace(/^[^:«]+:\s*/, '');
+  const dlgLine = (role, name, text, key, cls, extra) =>
+    '<div class="ex-item dlg-line dlg-' + role + (cls ? ' ' + cls : '') + '">' +
+      '<strong class="dlg-who spk spk-' + role + '">' + name + '</strong>' +
+      (text ? '<span class="dlg-txt">' + text + '</span>' : '') + (key ? trx(key) : '') + (extra || '') +
+    '</div>';
+  let dlg1History = [];
+  let dlg1Node = 'start';
+  function renderDlg1(){
+    const log = document.getElementById('dlg1Log');
+    const pick = document.getElementById('dlg1Pick');
+    const opts = document.getElementById('dlg1Opts');
+    const endBox = document.getElementById('dlg1End');
+    const cur = DLG1_TREE[dlg1Node];
+    const lines = dlg1History.map(h => dlgLine(h.role, h.name, h.txt, h.key));
+    if (cur) lines.push(dlgLine('npc', 'Profe', dlgText(cur.npc), cur.npc));
+    log.innerHTML = lines.join('');
+    if (cur && dlg1History.length) say(cur.npc);
+    pick.hidden = !cur;
+    if (cur) {
+      endBox.innerHTML = '';
+      opts.innerHTML = cur.opts.map((o,i) => '<button type="button" class="opt-btn" data-d1="' + i + '">' + o.label + trx(o.label) + '</button>').join('');
+      opts.querySelectorAll('button').forEach(b => b.onclick = () => {
+        const chosen = cur.opts[+b.dataset.d1];
+        dlg1History.push({ role: 'npc', name: 'Profe', txt: dlgText(cur.npc), key: cur.npc });
+        dlg1History.push({ role: 'tu', name: 'Tú', txt: '«' + chosen.label + '»', key: chosen.label });
+        if (chosen.end) {
+          dlg1History.push({ role: 'npc', name: 'Profe', txt: dlgText(chosen.bye), key: chosen.bye });
+          dlg1Node = null;
+          renderDlg1();
+          say(chosen.bye);
+          endBox.innerHTML = '<div class="chip good">✓ <span>' + chosen.end + trx(chosen.end) + '</span></div>';
+          document.getElementById('resetDlg1Btn').focus();
+        } else {
+          dlg1Node = chosen.next;
+          renderDlg1();
+          const nf = document.querySelector('#dlg1Opts button'); if (nf) nf.focus();
+        }
+      });
+    } else {
+      opts.innerHTML = '';
+    }
+  }
+  document.getElementById('resetDlg1Btn').onclick = () => { dlg1History = []; dlg1Node = 'start'; renderDlg1(); };
+  renderDlg1();
+
+  // Diálogo 2: el alumno escribe la frase que pide lo que dice el interlocutor (con comprobación de estructura)
+  const IND3 = ['suben','sube','llegas','llega','llegan','cierran','cierra','sale','salen','vienes','viene','tienes','tiene','estas','eres','hay','son','cancelan','cancela','bajan','hace','haces','puedes','vas','voy','vamos','van','ahorras','ganas','pierdes','duermes','sabes','mejora','abren','abre','esperas'];
+  const norm3 = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[«»¡!¿?.,;:"“”]/g, ' ').replace(/\s+/g, ' ').trim();
+  function afterQue3(t, starter){
+    const m = t.match(new RegExp('\\b(?:' + starter + ')\\s+que\\s+(.+)'));
+    if (!m) return null;
+    return m[1].split(' ').slice(0, 3).some(w => IND3.includes(w)) ? 'ind' : 'ok';
+  }
+  const DLG3_SCRIPT = [
+    { npc: T('Profe: «Titular: “Los mercados suben un 2 %”. ¿Cómo reaccionas?»', 'Teacher: “Headline: ‘Markets rise 2%’. How do you react?”'),
+      model: T('¡Qué bien que suban los mercados!', 'How great that the markets are rising!'),
+      hint: 'Reaccionas a una noticia buena: «¡Qué bien que + subjuntivo!» (suban, bajen…).',
+      check: t => { const r = afterQue3(t, 'que bien'); if (r === 'ok') return null; if (r === 'ind') return 'Después de «¡qué bien que…!» el verbo va en subjuntivo (no «suben»).'; return 'Empieza con «¡Qué bien que…!» y añade un verbo en subjuntivo.'; } },
+    { npc: T('Profe: «Titular: “El vuelo a Sevilla sale con retraso”. ¿Qué dices?»', 'Teacher: “Headline: ‘The flight to Seville leaves late’. What do you say?”'),
+      model: T('¡Qué pena que el vuelo salga tarde!', 'What a shame that the flight leaves late!'),
+      hint: 'Reaccionas a una mala noticia: «¡Qué pena que + subjuntivo!» o «¡Qué faena que + subjuntivo!».',
+      check: t => { const r = afterQue3(t, 'que pena|que faena'); if (r === 'ok') return null; if (r === 'ind') return 'Después de «¡qué pena que…!» el verbo va en subjuntivo (no «sale»).'; return 'Empieza con «¡Qué pena que…!» o «¡Qué faena que…!» y añade un verbo en subjuntivo.'; } },
+    { npc: T('Profe: «Han anunciado que cierran un hotel muy bonito. ¿Qué te parece?»', 'Teacher: “They have announced that a very nice hotel is closing. What do you think?”'),
+      model: T('Me parece fatal que cierren el hotel.', 'I think it is awful that they are closing the hotel.'),
+      hint: 'Valoras la noticia: «Me parece fatal que + subjuntivo» (cierren, cancelen…).',
+      check: t => { const r = afterQue3(t, 'me parece fatal'); if (r === 'ok') return null; if (r === 'ind') return 'Después de «me parece fatal que» el verbo va en subjuntivo (no «cierran»).'; return 'Empieza con «Me parece fatal que» y añade un verbo en subjuntivo.'; } },
+    { npc: T('Profe: «Un amigo dice que la economía mejora y tú estás de acuerdo, sin reaccionar a la noticia. ¿Qué dices?»', 'Teacher: “A friend says the economy is improving and you agree, without reacting to the news. What do you say?”'),
+      model: T('Me parece que tienes razón.', 'I think you are right.'),
+      hint: 'Das una opinión, no una reacción: «Me parece que + indicativo» (tienes, mejora, suben…).',
+      check: t => { const m = t.match(/\bme parece que\s+(.+)/); if (!m) return 'Empieza con «Me parece que» y añade un verbo en indicativo.'; const SUBJ4 = ['tengas','suban','cierren','llegues','vengas','puedas','salga','haya','sea','este','estes','mejore']; return m[1].split(' ').slice(0, 3).some(w => SUBJ4.includes(w)) ? 'Con «me parece que» (opinión) el verbo va en indicativo (tienes, mejora…), no en subjuntivo.' : null; } }
+  ];
+  let dlg3Replies = DLG3_SCRIPT.map(() => '');
+  let dlg3Step = 0;
+  function renderDlg3(){
+    const box = document.getElementById('dlg3Turns');
+    let html = '';
+    for (let i = 0; i <= Math.min(dlg3Step, DLG3_SCRIPT.length - 1); i++) {
+      const t = DLG3_SCRIPT[i];
+      const locked = i < dlg3Step;
+      const answer = locked
+        ? dlgLine('tu', 'Tú', '«' + dlg3Replies[i].replace(/</g,'&lt;') + '»', '', 'ans-ok',
+            '<div class="fb-msg ok dlg-fb" role="status">✓ Correcto</div>')
+        : dlgLine('tu', 'Tú', '', '', 'dlg-answer',
+            '<div class="dlg-field">' +
+              '<input type="text" class="auto-inp" id="dlg3Inp" aria-label="Tu respuesta" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Escribe tu frase aquí...">' +
+              '<button type="button" class="btn" id="dlg3SendBtn"><span>Comprobar</span></button>' +
+            '</div>' +
+            '<div class="opt-row">' +
+              '<button type="button" class="opt-btn" id="dlg3HintBtn" aria-expanded="false" aria-controls="dlg3Hint">Pista</button>' +
+              '<button type="button" class="opt-btn" id="dlg3ModelBtn" aria-expanded="false" aria-controls="dlg3Model">Ver modelo</button>' +
+            '</div>' +
+            '<div id="dlg3Fb" class="fb-msg dlg-fb" role="status"></div>' +
+            '<div id="dlg3Hint" class="dlg-aid" hidden>Pista: ' + t.hint + '</div>' +
+            '<div id="dlg3Model" class="dlg-aid model" hidden>Modelo: «' + t.model + '»' + trx(t.model) + '</div>');
+      html += '<div class="dlg-turn">' + dlgLine('npc', 'Profe', dlgText(t.npc), t.npc) + answer + '</div>';
+    }
+    if (dlg3Step >= DLG3_SCRIPT.length) {
+      html += '<div class="dlg-end"><div class="chip good">✓ Diálogo completado: has usado la estructura correcta en cada turno.</div></div>';
+    }
+    box.innerHTML = html;
+    const inp = document.getElementById('dlg3Inp');
+    if (!inp) return;
+    const send = document.getElementById('dlg3SendBtn');
+    const fb = document.getElementById('dlg3Fb');
+    const t = DLG3_SCRIPT[dlg3Step];
+    const toggle = (btnId, boxId) => {
+      const b = document.getElementById(btnId), m = document.getElementById(boxId);
+      b.onclick = () => { m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden)); };
+    };
+    toggle('dlg3HintBtn', 'dlg3Hint');
+    toggle('dlg3ModelBtn', 'dlg3Model');
+    const submitTurn = () => {
+      const raw = inp.value.trim();
+      if (!raw) { inp.focus(); return; }
+      const msg = t.check(norm3(raw));
+      if (msg) {
+        inp.classList.add('is-bad'); fb.className = 'fb-msg dlg-fb bad'; fb.textContent = '✗ ' + msg;
+        logError('Diálogo 2', raw, t.model);
+        say('Incorrecto');
+        return;
+      }
+      dlg3Replies[dlg3Step] = raw;
+      dlg3Step++;
+      renderDlg3();
+      (document.getElementById('dlg3Inp') || document.getElementById('resetDlg3Btn')).focus();
+      if (dlg3Step < DLG3_SCRIPT.length) say(DLG3_SCRIPT[dlg3Step].npc);
+    };
+    send.onclick = submitTurn;
+    inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); submitTurn(); } };
+    inp.addEventListener('input', () => { inp.classList.remove('is-bad'); fb.className = 'fb-msg dlg-fb'; fb.textContent = ''; });
+  }
+  document.getElementById('resetDlg3Btn').onclick = () => { dlg3Replies = DLG3_SCRIPT.map(() => ''); dlg3Step = 0; renderDlg3(); };
+  renderDlg3();
+
+  // Banco de errores
+  document.getElementById('clearErrBtn').onclick = () => {
+    state.errors = [];
+    document.getElementById('errCount').textContent = '0';
+    document.getElementById('errList').innerHTML = '<li>Aún no hay errores registrados. ¡Buen trabajo!</li>';
+  };
+  // Idioma de las partes (WCAG 3.1.2)
+  document.querySelectorAll('.tr-en').forEach(e => e.lang = 'en');
+  document.querySelectorAll('.tr-fr').forEach(e => e.lang = 'fr');
+})();
+
+
+/* Iconos: los de título se animan al entrar en pantalla; los de botón, al activarlo */
+(function () {
+  var SEL = 'svg[aria-hidden="true"][viewBox="0 0 24 24"]';
+  function play(el) {
+    el.classList.remove('ico-go');
+    void el.getBoundingClientRect();
+    el.classList.add('ico-go');
+  }
+  document.addEventListener('animationend', function (e) {
+    if (e.target.matches && e.target.matches(SEL)) e.target.classList.remove('ico-go');
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button, a');
+    if (b) b.querySelectorAll(SEL).forEach(play);
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) play(x.target); });
+    }, { threshold: 0.6 });
+    document.querySelectorAll(SEL).forEach(function (el) {
+      if (!el.closest('button, a')) io.observe(el);
+    });
+  }
+})();
+
+
+/* Resaltados: se «dibujan» en stop-motion al entrar en pantalla */
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = document.querySelectorAll('.hl-pink, .hl-orange, .hl-mint, .hero-hl');
+  els.forEach(function (el) { el.classList.add('hl-wait'); });
+  var io = new IntersectionObserver(function (es) {
+    var n = 0;
+    es.forEach(function (x) {
+      if (!x.isIntersecting) return;
+      var el = x.target;
+      if (!el.classList.contains('hero-hl')) el.style.animationDelay = (n++ * 120) + 'ms';
+      el.classList.remove('hl-wait');
+      el.classList.add('hl-go');
+      io.unobserve(el);
+    });
+  }, { threshold: 0.9, rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
+
+
+/* Cabecera, modismo, cuadro final y nota cultural: aparecen en stop-motion al entrar en pantalla */
+(function () {
+  var els = document.querySelectorAll('.hero, .modismo-card, .closing-card, .cultura-card');
+  if (!els.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  els.forEach(function (el) { el.classList.add('cc-wait'); });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (x) {
+      if (!x.isIntersecting) return;
+      x.target.classList.remove('cc-wait'); x.target.classList.add('cc-go'); io.unobserve(x.target);
+    });
+  }, { threshold: 0.5 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+
+
+/* Timeline «Plan de hoy»: se dibuja en stop-motion al entrar en pantalla */
+(function () {
+  var bar = document.querySelector('.plan-bar');
+  if (!bar || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  bar.classList.add('tl-wait');
+  var io = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return;
+    bar.classList.remove('tl-wait'); bar.classList.add('tl-go'); io.disconnect();
+    setTimeout(function () { bar.classList.remove('tl-go'); }, 4600);
+  }, { threshold: 0.6 });
+  io.observe(bar);
+})();
+
+
+/* Diagrama de decisión y errores/correcciones: se dibujan en stop-motion al entrar en pantalla */
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  [['.decide', 'dc', 6500], ['.chips-row.fx-row', 'fx', 4500]].forEach(function (c) {
+    var el = document.querySelector(c[0]);
+    if (!el) return;
+    el.classList.add(c[1] + '-wait');
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      el.classList.remove(c[1] + '-wait'); el.classList.add(c[1] + '-go'); io.disconnect();
+      setTimeout(function () { el.classList.remove(c[1] + '-go'); }, c[2]);
+    }, { threshold: 0.5 });
+    io.observe(el);
+  });
+})();
+
+/* v2: preferencias (modo oscuro, idioma, sonido), ajustes en móvil e impresión */
+(function () {
+  var K = 'plantillaELE:', html = document.documentElement;
+  function get(k) { try { return localStorage.getItem(K + k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(K + k, v); } catch (e) {} }
+  var darkBtn = document.getElementById('darkBtn'), soundBtn = document.getElementById('soundBtn');
+  var d = get('dark');
+  if (d === null && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) d = '1';
+  if (d === '1' && darkBtn && !html.classList.contains('dark')) darkBtn.click();
+  var l = get('lang');
+  if (l) { var lb = document.querySelector('.seg-lang button[data-lang="' + l + '"]'); if (lb && !lb.classList.contains('active')) lb.click(); }
+  if (get('sound') === '0' && soundBtn && soundBtn.getAttribute('aria-pressed') === 'true') soundBtn.click();
+  if (darkBtn) darkBtn.addEventListener('click', function () { set('dark', html.classList.contains('dark') ? '1' : '0'); });
+  document.querySelectorAll('.seg-lang button').forEach(function (b) { b.addEventListener('click', function () { set('lang', b.dataset.lang); }); });
+  if (soundBtn) soundBtn.addEventListener('click', function () { set('sound', soundBtn.getAttribute('aria-pressed') === 'true' ? '1' : '0'); });
+
+  var sb = document.getElementById('settingsBtn'), tb = document.getElementById('topbar');
+  function closeSettings(focus) { tb.classList.remove('settings-open'); sb.setAttribute('aria-expanded', 'false'); if (focus) sb.focus(); }
+  if (sb && tb) {
+    sb.addEventListener('click', function () { var o = tb.classList.toggle('settings-open'); sb.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tb.classList.contains('settings-open')) closeSettings(true); });
+  }
+  var wasDark = false;
+  window.addEventListener('beforeprint', function () {
+    wasDark = html.classList.contains('dark'); html.classList.remove('dark');
+    document.querySelectorAll('[class*="-wait"]').forEach(function (el) { el.className = el.className.replace(/\b[a-z]+-wait\b/g, '').trim(); });
+  });
+  window.addEventListener('afterprint', function () { if (wasDark) html.classList.add('dark'); });
+})();
+</script>
+<script>
+/* ── DATOS: visualizaciones interactivas (SVG puro) ── */
+(function(){
+  var C=['var(--action)','var(--accent-terra)','var(--prog)','#C9930A','#8A5FB0'],Z=[["J\u00f3venes",0],["Mayores",2]];
+  var O1="jovenes",O2="mayores";
+  var $=function(i){return document.getElementById(i)};
+  var TEMAS=[["Alquiler caro", 84, 56], ["Subida de sueldos", 72, 64], ["Empleo estable", 68, 75], ["Coste de la cesta", 76, 82], ["Becas y ayudas", 63, 34], ["Pensión futura", 41, 85], ["Impuestos locales", 49, 67]];
+  var MES='E F M A M J J A S O N D'.split(' '),L=[[58, 56, 54, 55, 58, 64, 70, 74, 68, 62, 60, 65], [50, 49, 51, 52, 55, 58, 62, 64, 59, 56, 55, 60]];
+  var HM=[[5, 5, 5, 6, 6, 4, 4], [6, 6, 6, 6, 7, 5, 4], [6, 6, 7, 7, 7, 5, 4], [7, 7, 7, 8, 8, 6, 5], [8, 8, 8, 8, 9, 6, 5]],DIAS='L M X J V S D'.split(' '),HRS=['8h','12h','16h','20h','0h'];
+  var AX=["Sueldo", "Vivienda", "Ahorro", "Empleo", "Precios", "Estabilidad"],RC=[[5, 3, 4, 5, 4, 4], [7, 6, 7, 7, 5, 7]];
+  var HIST=[[16, 32, 26, 14, 7, 3, 2, 0], [2, 6, 14, 22, 26, 18, 8, 4]],EMO=[[24, 38, 26, 12], [30, 32, 24, 14]],EN=["¡Qué bien que…!", "¡Qué pena que…!", "Me parece fatal que", "¡Qué suerte que…!"];
+  var STK=[["Jóvenes", [34, 28, 38], 0], ["Mayores", [48, 30, 22], 1], ["Autónomos", [39, 27, 34], 0]],WF={"both": [42, 36, 22], "jovenes": [36, 41, 23], "mayores": [48, 31, 21]};
+  var WFL=["Optimista", "Preocupado/a", "Neutro/a"];
+  var K4T="es optimista este año",SX="Nivel de ingresos",SY="Tranquilidad",HTIP="preocupación económica";
+  var seed=7;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+  var PTS=[];for(var i=0;i<50;i++){var z=i<25?0:1,x=z?rnd()*60:40+rnd()*60;PTS.push({z:z,x:Math.round(x),y:Math.round(Math.max(5,Math.min(100,92-x*.7+(rnd()-.5)*30)))})}
+  var DEF={zona:'both',unit:'pct',orden:'desc',per:'0,12',u:0,suav:false};
+  var S=Object.assign({temas:TEMAS.map(function(t){return t[0]}),sk:-1,sd:1},DEF);
+  function T(t){return ' data-tip="'+t+'" aria-label="'+t+'" tabindex="0"'}
+  function svg(w,h,x,l){return '<svg viewBox="0 0 '+w+' '+h+'" role="group" aria-label="'+l+'">'+x+'</svg>'}
+  function leg(id,n,cs){$(id).innerHTML=n.map(function(a,i){return '<span><i style="background:'+(cs?cs[i]:C[i%5])+'"></i>'+a+'</span>'}).join('')}
+  function ser(){return S.zona==='both'?Z:S.zona===O1?[Z[0]]:[Z[1]]}
+  function zi(){return S.zona===O1?[0]:S.zona===O2?[1]:[0,1]}
+  function nz(){return S.zona==='both'?200:100}
+  function fmt(v,n){return S.unit==='pct'?Math.round(v)+'%':Math.round(v*(n||nz())/100)+' pers.'}
+  function dm(v){return v<S.u?' opacity=".2"':''}
+  function avg(a,b){return a.map(function(v,i){return Math.round((v+b[i])/2)})}
+  function pick(A){var z=zi();return z.length==2?avg(A[0],A[1]):A[z[0]]}
+  function temas(){return TEMAS.filter(function(t){return S.temas.indexOf(t[0])>-1})}
+  function val(t){return S.zona==='both'?(t[1]+t[2])/2:S.zona===O1?t[1]:t[2]}
+  function render(){
+    var tm=temas(),sr=ser(),s,i;
+    var top=tm.slice().sort(function(a,b){return val(b)-val(a)})[0],mean=tm.reduce(function(a,t){return a+val(t)},0)/tm.length,pc=WF[S.zona][0];
+    var K=[
+      {v:nz(),big:String(nz()),f:nz()/200,tg:1,txt:'personas en la selección',obj:'Referencia: muestra completa (200)',mode:'ge',tip:'Personas en la selección: '+nz()+' de 200'},
+      {v:val(top),big:top[0],f:val(top)/100,tg:.5,txt:'tema con más peso ('+fmt(val(top))+')',obj:'Referencia: 50 %',mode:'le',tip:top[0]+': '+Math.round(val(top))+'%'},
+      {v:mean,big:fmt(mean),f:mean/100,tg:.5,txt:'media de los temas elegidos',obj:'Referencia: 50 %',mode:'le',tip:'Media de los temas: '+Math.round(mean)+'%'},
+      {v:pc,big:pc+' %',f:pc/100,tg:.5,txt:K4T,obj:'Referencia neutra: 50 %',mode:'ref',tip:K4T+': '+pc+'% · referencia 50%'}];
+    var G=function(f,r){return [60-r*Math.cos(Math.PI*f),60-r*Math.sin(Math.PI*f)]};
+    $('dvKpis').innerHTML=K.map(function(x){
+      var f=Math.max(0,Math.min(1,x.f)),ok=x.mode==='le'?x.f<=x.tg:x.mode==='ge'?x.f>=x.tg:null,col=ok===null?'var(--action)':ok?'var(--prog)':'var(--accent-terra)',
+          e=G(f,46),t0=G(x.tg,38),t1=G(x.tg,54),nd=G(f,34),a='<path d="M14 60 A46 46 0 0 1 106 60" fill="none" stroke="var(--line)" stroke-width="9" stroke-linecap="round"/>';
+      if(f>0)a+='<path d="M14 60 A46 46 0 0 1 '+e[0]+' '+e[1]+'" fill="none" stroke="'+col+'" stroke-width="9" stroke-linecap="round"/>';
+      a+='<line x1="'+t0[0]+'" y1="'+t0[1]+'" x2="'+t1[0]+'" y2="'+t1[1]+'" stroke="var(--ink)" stroke-width="2.5"/><line x1="60" y1="60" x2="'+nd[0]+'" y2="'+nd[1]+'" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/><circle cx="60" cy="60" r="4" fill="var(--ink)"/>';
+      return '<div class="dv-kpi"'+T(x.tip)+'><svg viewBox="0 0 120 68" style="width:100%;max-width:150px;margin:0 auto;display:block" role="img" aria-label="'+x.tip+'">'+a+'</svg><b style="font-size:'+(String(x.big).length>9?18:28)+'px">'+x.big+'</b><span>'+x.txt+'</span><span style="display:block;margin-top:4px;font-weight:600;color:'+(ok===false?'var(--accent-terra)':'var(--ink-muted)')+'">'+x.obj+(ok===null?'':ok?' ✓':' ✗')+'</span></div>'}).join('');
+    var cols=['Tema'].concat(sr.map(function(z){return z[0]}),sr.length==2?['Diferencia']:[]),rows=tm.map(function(t){return sr.length==2?[t[0],t[1],t[2],t[1]-t[2]]:[t[0],val(t)]});
+    if(S.sk>-1&&S.sk<cols.length)rows.sort(function(a,b){return (typeof a[S.sk]==='string'?a[S.sk].localeCompare(b[S.sk]):a[S.sk]-b[S.sk])*S.sd});
+    var hc=function(v){var a=Math.min(1,Math.abs(v)/50)*.45;return v>=0?'rgba(157,67,36,'+a+')':'rgba(20,108,56,'+a+')'};
+    $('dvTable').innerHTML='<thead><tr>'+cols.map(function(c,j){return '<th data-i="'+j+'" tabindex="0">'+c+(j===S.sk?(S.sd>0?' ▲':' ▼'):'')+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td>'+r.slice(1).map(function(v,j){var d=sr.length==2&&j==2;return d?'<td'+T('Diferencia en '+r[0]+': '+(v>0?'+':'')+v+' puntos')+' style="background:'+hc(v)+';font-weight:700">'+(v>0?'+':'')+v+'</td>':'<td'+T(r[0]+' · '+cols[j+1]+': '+fmt(v,100))+(v<S.u?' style="opacity:.3"':'')+'>'+fmt(v,100)+' <span class="dv-bar" style="width:'+v*.9+'%;background:'+C[sr[j][1]]+'"></span></td>'}).join('')+'</tr>'}).join('')+'</tbody>';
+    $('dvTable').querySelectorAll('th').forEach(function(th){th.onclick=th.onkeydown=function(e){if(e.type==='keydown'&&e.key!=='Enter')return;var j=+th.dataset.i;S.sd=S.sk===j?-S.sd:1;S.sk=j;render()}});
+    var b=tm.slice().sort(function(x,y){return S.orden==='alf'?x[0].localeCompare(y[0]):S.orden==='asc'?val(x)-val(y):val(y)-val(x)});s='';
+    b.forEach(function(t,j){var y=j*28,v=val(t);s+='<text x="0" y="'+(y+14)+'">'+t[0].slice(0,22)+'</text><rect x="150" y="'+(y+3)+'" width="'+v*2.2+'" height="16" rx="4" fill="var(--accent-terra)"'+dm(v)+T(t[0]+': '+fmt(v))+'/><text x="'+(156+v*2.2)+'" y="'+(y+15)+'">'+fmt(v)+'</text>'});
+    $('cBar').innerHTML=svg(400,b.length*28,s,'Barras horizontales');
+    var W=380/tm.length,bw=Math.min(26,W/(sr.length+.8));s='<line class="ax" x1="20" y1="150" x2="400" y2="150"/>';
+    tm.forEach(function(t,j){var x0=30+j*W+(W-bw*sr.length)/2;sr.forEach(function(z,k){var v=t[z[1]===0?1:2];s+='<rect x="'+(x0+k*bw)+'" y="'+(150-v*1.55)+'" width="'+(bw-2)+'" height="'+v*1.55+'" rx="3" fill="'+C[z[1]]+'"'+dm(v)+T(t[0]+' · '+z[0]+': '+fmt(v,100))+'/>'});s+='<text x="'+(30+j*W+W/2)+'" y="166" text-anchor="middle">'+t[0].split(' ')[0].slice(0,9)+'</text>'});
+    $('cGroup').innerHTML=svg(400,175,s,'Columnas agrupadas');leg('lGroup',sr.map(function(z){return z[0]}),sr.map(function(z){return C[z[1]]}));
+    var pr=S.per.split(',').map(Number),n=pr[1]-pr[0],st=n>1?360/(n-1):0;s='<line class="ax" x1="20" y1="140" x2="400" y2="140"/>';
+    sr.forEach(function(z){var k=z[1]?1:0,d=L[k].map(function(v,j,a){return S.suav?Math.round(((a[j-1]||v)+v+(a[j+1]||v))/3):v}).slice(pr[0],pr[1]);
+      s+='<polyline fill="none" stroke="'+C[z[1]]+'" stroke-width="2.5" points="'+d.map(function(v,j){return (30+j*st)+','+(140-v*1.45)}).join(' ')+'"/>'+d.map(function(v,j){return '<circle cx="'+(30+j*st)+'" cy="'+(140-v*1.45)+'" r="'+(v<S.u?3:5)+'" fill="'+C[z[1]]+'"'+dm(v)+T(z[0]+' · '+MES[pr[0]+j]+': '+fmt(v,100))+'/>'}).join('')});
+    for(i=0;i<n;i++)s+='<text x="'+(30+i*st)+'" y="156" text-anchor="middle">'+MES[pr[0]+i]+'</text>';
+    $('cLine').innerHTML=svg(400,165,s,'Líneas');leg('lLine',sr.map(function(z){return z[0]}),sr.map(function(z){return C[z[1]]}));
+    var em=pick(EMO),a0=-Math.PI/2;s='';
+    em.forEach(function(v,j){var a1=a0+v/100*2*Math.PI,r=70;s+='<path d="M'+(100+r*Math.cos(a0))+' '+(100+r*Math.sin(a0))+' A'+r+' '+r+' 0 '+(v>50?1:0)+' 1 '+(100+r*Math.cos(a1))+' '+(100+r*Math.sin(a1))+'" fill="none" stroke="'+C[j]+'" stroke-width="28"'+dm(v)+T(EN[j]+': '+fmt(v))+'/>';a0=a1});
+    s+='<text x="100" y="106" text-anchor="middle" style="font:700 22px Newsreader,serif;fill:var(--ink)">'+nz()+'</text>';
+    $('cDonut').innerHTML=svg(200,200,s,'Anillo');leg('lDonut',EN.map(function(a,j){return a+' '+em[j]+'%'}));
+    var rs=STK.filter(function(r){return S.zona==='both'||(S.zona===O1?r[2]==0:r[2]==1)});s='';
+    rs.forEach(function(r,j){var x=95,y=j*40,N=['Satisfecho','Neutral','Insatisfecho'];s+='<text x="0" y="'+(y+19)+'">'+r[0]+'</text>';r[1].forEach(function(v,k){s+='<rect x="'+x+'" y="'+y+'" width="'+v*2.9+'" height="26" fill="'+C[[2,3,1][k]]+'"'+dm(v)+T(r[0]+' · '+N[k]+': '+fmt(v,100))+'/><text x="'+(x+v*1.45)+'" y="'+(y+17)+'" text-anchor="middle" style="fill:#fff;font-weight:700;pointer-events:none">'+v+'</text>';x+=v*2.9})});
+    $('cStack').innerHTML=svg(400,rs.length*40,s,'Barras apiladas');leg('lStack',['Satisfecho','Neutral','Insatisfecho'],[C[2],C[3],C[1]]);
+    var pv=PTS.filter(function(p){return zi().indexOf(p.z)>-1});s='<line class="ax" x1="30" y1="150" x2="400" y2="150"/><line class="ax" x1="30" y1="10" x2="30" y2="150"/>';
+    pv.forEach(function(p){s+='<circle cx="'+(30+p.x*3.5)+'" cy="'+(150-p.y*1.35)+'" r="'+(p.x>=S.u?5:3.5)+'" fill="'+C[p.z?2:0]+'" opacity="'+(p.x>=S.u?.8:.2)+'"'+T((p.z?Z[1][0]:Z[0][0])+' · '+SX+' '+p.x+', '+SY+' '+p.y)+'/>'});
+    var N=pv.length,mx=pv.reduce(function(a,p){return a+p.x},0)/N,my=pv.reduce(function(a,p){return a+p.y},0)/N,sxy=0,sxx=0,syy=0;pv.forEach(function(p){sxy+=(p.x-mx)*(p.y-my);sxx+=(p.x-mx)*(p.x-mx);syy+=(p.y-my)*(p.y-my)});
+    var sl=sxy/sxx,ic=my-sl*mx,rr=sxy/Math.sqrt(sxx*syy);s+='<line x1="30" y1="'+(150-ic*1.35)+'" x2="380" y2="'+(150-(ic+sl*100)*1.35)+'" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"'+T('Tendencia: r = '+rr.toFixed(2)+', n = '+N)+'/><text x="215" y="166" text-anchor="middle">'+SX+' → (r = '+rr.toFixed(2)+')</text><text x="4" y="12">'+SY.slice(0,8)+'</text>';
+    $('cScatter').innerHTML=svg(400,172,s,'Dispersión');
+    var hm=HM.map(function(r){var f=function(v){return S.zona==='both'?Math.round(v*.85):S.zona===O2?Math.round(v*.7):v};return r.map(f)});s='';
+    hm.forEach(function(r,j){s+='<text x="0" y="'+(j*30+20)+'">'+HRS[j]+'</text>';r.forEach(function(v,k){s+='<rect x="'+(34+k*52)+'" y="'+(j*30)+'" width="48" height="26" rx="4" fill="var(--accent-terra)" opacity="'+(v*10>=S.u?Math.max(.1,v/10):.06)+'"'+T(DIAS[k]+' '+HRS[j]+': '+HTIP+' '+v+' sobre 10')+'/><text x="'+(58+k*52)+'" y="'+(j*30+18)+'" text-anchor="middle" style="fill:var(--ink);pointer-events:none">'+v+'</text>'})});
+    DIAS.forEach(function(d,k){s+='<text x="'+(58+k*52)+'" y="166" text-anchor="middle">'+d+'</text>'});
+    $('cHeat').innerHTML=svg(400,172,s,'Mapa de calor');
+    var pt=function(j,v){var a=-Math.PI/2+j*Math.PI/3;return (150+v*10*Math.cos(a))+','+(110+v*10*Math.sin(a))};
+    s=[3,6,9].map(function(r){return '<polygon fill="none" stroke="var(--line)" points="'+AX.map(function(_,j){return pt(j,r)}).join(' ')+'"/>'}).join('');
+    AX.forEach(function(a,j){var p=pt(j,11.2).split(',');s+='<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle">'+a+'</text>'});
+    sr.forEach(function(z){var k=z[1]?1:0;s+='<polygon fill="'+C[z[1]]+'" fill-opacity=".22" stroke="'+C[z[1]]+'" stroke-width="2" points="'+RC[k].map(function(v,j){return pt(j,v)}).join(' ')+'"/>'+RC[k].map(function(v,j){var p=pt(j,v).split(',');return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="'+C[z[1]]+'"'+dm(v*10)+T(z[0]+' · '+AX[j]+': '+v+' sobre 10')+'/>'}).join('')});
+    $('cRadar').innerHTML=svg(300,225,s,'Radar');leg('lRadar',sr.map(function(z){return z[0]}),sr.map(function(z){return C[z[1]]}));
+    var hv=zi().length==2?HIST[0].map(function(v,j){return v+HIST[1][j]}):HIST[zi()[0]],mh=Math.max.apply(0,hv);s='<line class="ax" x1="20" y1="150" x2="400" y2="150"/>';
+    hv.forEach(function(v,j){var h=v/mh*115,lo=20+j*5;s+='<rect x="'+(24+j*47)+'" y="'+(150-h)+'" width="45" height="'+h+'" fill="var(--action)"'+(v<S.u/4?' opacity=".2"':' opacity=".85"')+T(lo+'–'+(lo+4)+' años: '+v+' personas')+'/><text x="'+(46+j*47)+'" y="165" text-anchor="middle">'+lo+'</text><text x="'+(46+j*47)+'" y="'+(146-h)+'" text-anchor="middle">'+v+'</text>'});
+    $('cHist').innerHTML=svg(400,172,s,'Histograma');
+    var w=WF[S.zona],cs=[C[2],C[3],C[1]];s='';
+    for(i=0;i<100;i++){var g=i<w[0]?0:i<w[0]+w[1]?1:2;s+='<rect x="'+(i%10)*21+'" y="'+Math.floor(i/10)*21+'" width="18" height="18" rx="3" fill="'+cs[g]+'"'+dm(w[g])+T(WFL[g]+': '+w[g]+' de cada 100')+'/>'}
+    $('cWaffle').innerHTML='<div style="max-width:240px;margin:0 auto">'+svg(208,208,s,'Waffle')+'</div>';leg('lWaffle',WFL.map(function(a,j){return a+' '+w[j]+'%'}),cs);
+  }
+  $('fTemas').innerHTML=TEMAS.map(function(t){return '<button type="button" aria-pressed="true" data-t="'+t[0]+'">'+t[0].split(' (')[0]+'</button>'}).join('');
+  $('fTemas').onclick=function(e){var b=e.target.closest('button');if(!b)return;var t=b.dataset.t,k=S.temas.indexOf(t);if(k>-1&&S.temas.length>1)S.temas.splice(k,1);else if(k<0)S.temas.push(t);document.querySelectorAll('#fTemas button').forEach(function(x){x.setAttribute('aria-pressed',S.temas.indexOf(x.dataset.t)>-1)});render()};
+  var bind={fZona:'zona',pUnit:'unit',pOrden:'orden',pPer:'per'};
+  Object.keys(bind).forEach(function(id){$(id).onchange=function(){S[bind[id]]=this.value;render()}});
+  $('pU').oninput=function(){S.u=+this.value;$('oU').textContent=this.value;render()};
+  $('pSuav').onchange=function(){S.suav=this.checked;render()};
+  $('dvReset').onclick=function(){Object.assign(S,DEF,{temas:TEMAS.map(function(t){return t[0]}),sk:-1,sd:1});$('fZona').value='both';$('pUnit').value='pct';$('pOrden').value='desc';$('pPer').value='0,12';$('pU').value=0;$('oU').textContent=0;$('pSuav').checked=false;document.querySelectorAll('#fTemas button').forEach(function(x){x.setAttribute('aria-pressed','true')});render()};
+  var tp=document.createElement('div');tp.className='dv-tip';tp.setAttribute('role','tooltip');document.body.appendChild(tp);
+  function place(x,y){tp.style.display='block';var w=tp.offsetWidth,h=tp.offsetHeight;tp.style.left=Math.max(6,Math.min(x+14,innerWidth-w-6))+'px';tp.style.top=(y+h+26>innerHeight?y-h-12:y+16)+'px'}
+  function hide(){tp.style.display='none'}
+  function at(e){var el=e.target.closest&&e.target.closest('#datos [data-tip]');if(!el){hide();return}tp.textContent=el.getAttribute('data-tip');place(e.clientX,e.clientY)}
+  document.addEventListener('pointermove',at);document.addEventListener('pointerdown',at);
+  document.addEventListener('focusin',function(e){var el=e.target.closest&&e.target.closest('#datos [data-tip]');if(!el)return;tp.textContent=el.getAttribute('data-tip');var r=el.getBoundingClientRect();place(r.left+r.width/2,r.bottom-8)});
+  document.addEventListener('focusout',hide);document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});window.addEventListener('scroll',hide,{passive:true});
+  render();
+})();
+</script>
+</body>
+</html>
