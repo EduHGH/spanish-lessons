@@ -810,14 +810,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           };
 
           const positionBar = el => {
-            const r = el.getBoundingClientRect();
-            const topAbove = r.top + (win.scrollY || 0) - 44;
-            const topBelow = r.bottom + (win.scrollY || 0) + 6;
-            const top = topAbove > 8 ? topAbove : topBelow;
-            const maxLeft = Math.max(8, (doc.documentElement.clientWidth || 360) - 370);
-            const left = Math.min(Math.max(8, r.left + (win.scrollX || 0)), maxLeft);
-            bar.style.top = top + 'px';
-            bar.style.left = left + 'px';
+            const place = () => {
+              if (!el || !bar.classList.contains('open')) return;
+              const row = el.closest('li, .item, .q, .row, .ex');
+              const anchor = (row && row.getBoundingClientRect().height < 180) ? row : el;
+              const r = anchor.getBoundingClientRect();
+              const cb = (win.getComputedStyle(doc.body).position !== 'static') ? doc.body : doc.documentElement;
+              const cbr = cb.getBoundingClientRect();
+              const topBelow = (r.bottom - cbr.top) + 6;
+              const maxLeft = Math.max(8, (doc.documentElement.clientWidth || 360) - 370);
+              const left = Math.min(Math.max(8, r.left - cbr.left), maxLeft);
+              bar.style.top = topBelow + 'px';
+              bar.style.left = left + 'px';
+            };
+            place();
+            win.requestAnimationFrame(place);
           };
 
           renderBar();
