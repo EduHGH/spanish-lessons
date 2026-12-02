@@ -823,6 +823,21 @@ html[data-theme="dark"],[data-theme="dark"]{
 
 <main id="main">
 
+  <section id="s-prev" class="block" aria-labelledby="s-prev-t">
+    <div class="block-head"><span class="block-num">↺</span><h2 id="s-prev-t">Repaso de clases anteriores<span class="en"> · Previous classes review</span></h2><span class="time-tag">5 min</span></div>
+    <div class="panel">
+      <p class="vocab-hint" style="margin-top:0;">Calentamiento rápido con cosas de las clases 12 a 17: <em>ser / estar</em>, <em>ir a + infinitivo</em>, verbos en <em>-er / -ir</em>, <em>gustar</em> y <em>estar + gerundio</em>. Elige la opción correcta en cada frase.<span class="en b">Quick warm-up from classes 12–17: ser / estar, ir a + infinitive, -er / -ir verbs, gustar, and estar + gerund. Pick the right option in each sentence.</span></p>
+      <div id="prev-exercises"></div>
+      <div class="check-bar">
+        <div style="display:flex; gap:10px;">
+          <button class="btn-primary" id="prev-check-btn">Comprobar repaso</button>
+          <button class="btn-ghost" id="prev-reset-btn">Reiniciar</button>
+        </div>
+        <span id="prev-score-text" style="font-family:var(--f-data);font-size:14px;color:var(--ink-faint);">6 frases de repaso</span>
+      </div>
+    </div>
+  </section>
+
   <section id="s0" class="block">
     <div class="block-head"><span class="block-num">1</span><h2>El mapa de la línea L3</h2><span class="time-tag">10 min</span></div>
     <div class="panel">
@@ -1328,5 +1343,57 @@ document.querySelectorAll('h2,h3,p,div.note,div.pron-note,div.compare-warning,.r
 </script>
 
 
+
+<script>
+(function(){
+  const PREV_EX = [
+    {s: "El bar del barrio <span class=\"gap\">___</span> muy cerca de la estación.", o: ["está", "es", "hay"], a: "está", en: "The neighbourhood bar is very close to the station."},
+    {s: "Mañana nosotros <span class=\"gap\">___</span> cenar tapas en Lavapiés.", o: ["vamos a", "estamos", "gustamos"], a: "vamos a", en: "Tomorrow we are going to eat tapas in Lavapiés."},
+    {s: "A mis amigos <span class=\"gap\">___</span> las películas de acción.", o: ["les gustan", "les gusta", "gustan"], a: "les gustan", en: "My friends like action movies."},
+    {s: "Ahora mismo Iker <span class=\"gap\">___</span> un café en la terraza.", o: ["está tomando", "toma", "va a tomar"], a: "está tomando", en: "Right now Iker is having a coffee on the terrace."},
+    {s: "Todos los domingos tú <span class=\"gap\">___</span> pronto de casa para correr.", o: ["sales", "salís", "estás saliendo"], a: "sales", en: "Every Sunday you leave home early to run."},
+    {s: "—No me gusta nada madrugar. —A mí <span class=\"gap\">___</span>.", o: ["tampoco", "también", "sí"], a: "tampoco", en: "—I don't like getting up early at all. —Me neither."}
+  ];
+  const wrap = document.getElementById('prev-exercises');
+  const score = document.getElementById('prev-score-text');
+  if(!wrap) return;
+  const picks = new Array(PREV_EX.length).fill(null);
+  function render(){
+    wrap.innerHTML = PREV_EX.map((ex, idx) => {
+      const opts = [...ex.o].sort(() => Math.random() - 0.5);
+      return `<div class="exercise" data-pidx="${idx}">
+        <div class="ex-sentence">${idx+1}. ${ex.s}<span class="en">${ex.en}</span></div>
+        <div class="ex-options">${opts.map(o => `<button type="button" class="opt-btn" data-val="${o}">${o}</button>`).join('')}</div>
+      </div>`;
+    }).join('');
+    picks.fill(null);
+    score.textContent = `${PREV_EX.length} frases de repaso`;
+  }
+  wrap.addEventListener('click', e => {
+    const b = e.target.closest('.opt-btn');
+    if(!b || b.disabled) return;
+    const row = b.closest('.exercise');
+    const idx = +row.dataset.pidx;
+    row.querySelectorAll('.opt-btn').forEach(x => x.classList.remove('picked'));
+    b.classList.add('picked');
+    picks[idx] = b.dataset.val;
+  });
+  document.getElementById('prev-check-btn').onclick = () => {
+    let ok = 0;
+    wrap.querySelectorAll('.exercise').forEach((row, idx) => {
+      const ans = PREV_EX[idx].a;
+      row.querySelectorAll('.opt-btn').forEach(b => {
+        b.disabled = true;
+        if(b.dataset.val === ans) b.classList.add('correct');
+        else if(b.classList.contains('picked')) b.classList.add('wrong');
+      });
+      if(picks[idx] === ans) ok++;
+    });
+    score.textContent = `${ok} / ${PREV_EX.length} correctas`;
+  };
+  document.getElementById('prev-reset-btn').onclick = render;
+  render();
+})();
+</script>
 
 </body></html>
