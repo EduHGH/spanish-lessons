@@ -287,9 +287,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div id="moduleTabs" role="tablist" aria-label="Clases del módulo activo" class="flex flex-wrap items-center gap-gutter-xs">
           <!-- Populated by JS -->
         </div>
-        <!-- Quick section jump pills inside active lesson -->
-        <div id="sectionPills" class="flex items-center gap-gutter-xs overflow-x-auto mc-scroll pb-0.5">
-          <!-- Populated dynamically from iframe sections -->
+        <!-- Quick section jump pills inside active lesson + Contextual Menu Trigger -->
+        <div class="flex items-center gap-gutter-xs">
+          <button id="btnLessonCtx" type="button" onclick="toggleCtxMenu()" aria-expanded="false" aria-controls="lessonCtxMenu" title="Abrir menú contextual de secciones y ejercicios (clic derecho en la clase)" class="shrink-0 inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full border border-light-primary/30 dark:border-dark-primary/40 bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-label text-[12px] font-semibold hover:bg-light-primary/20 dark:hover:bg-dark-primary/25 transition-colors">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">toc</span>
+            <span>Índice</span>
+            <span id="ctxActiveBadge" class="hidden sm:inline font-mono text-[11px] opacity-80"></span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="sectionPills" class="flex-1 flex items-center gap-gutter-xs overflow-x-auto mc-scroll pb-0.5">
+            <!-- Populated dynamically from iframe sections -->
+          </div>
         </div>
       </div>
 
@@ -316,6 +324,44 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div id="stageWrap" class="flex-1 w-full bg-light-surface dark:bg-dark-surface">
         <iframe id="lessonStage" title="Contenido interactivo de la clase" class="w-full min-h-[calc(1024px-140px)] border-0 block" sandbox="allow-scripts allow-same-origin allow-modals" data-stitch-vh="min-h-[calc(1024px-140px)]===min-h-[calc(100vh-140px)]"></iframe>
       </div>
+
+      <!-- Contextual Menu Backdrop -->
+      <div id="ctxBackdrop" class="fixed inset-0 z-40 hidden" onclick="toggleCtxMenu(false)"></div>
+
+      <!-- Contextual Navigation Menu (Sections & Exercises) -->
+      <aside id="lessonCtxMenu" role="dialog" aria-label="Menú contextual de navegación por secciones y ejercicios" class="hidden fixed z-50 w-[360px] max-w-[calc(100vw-24px)] max-h-[737px] rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-2xl flex flex-col overflow-hidden" data-stitch-vh="max-h-[737px]===max-h-[72vh]">
+        <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <div id="ctxMenuLessonLabel" class="font-label text-label-sm text-light-secondary dark:text-dark-secondary truncate">Navegación de la clase</div>
+            <div id="ctxMenuStats" class="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">Secciones y ejercicios</div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="stepSection(-1)" title="Sección anterior" aria-label="Sección anterior" class="inline-flex items-center justify-center w-7 h-7 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span class="material-symbols-outlined text-[16px]">keyboard_arrow_up</span>
+            </button>
+            <button type="button" onclick="stepSection(1)" title="Siguiente sección" aria-label="Siguiente sección" class="inline-flex items-center justify-center w-7 h-7 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span class="material-symbols-outlined text-[16px]">keyboard_arrow_down</span>
+            </button>
+            <button type="button" onclick="toggleCtxMenu(false)" aria-label="Cerrar menú contextual" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span class="material-symbols-outlined text-[17px]">close</span>
+            </button>
+          </div>
+        </div>
+        <nav id="ctxMenuList" class="flex-1 overflow-y-auto mc-scroll p-gutter-sm flex flex-col gap-1.5">
+          <!-- Populated dynamically -->
+        </nav>
+        <div class="px-gutter-md py-1.5 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-surface-container-low/70 dark:bg-dark-surface-container/70 flex items-center justify-between gap-2 text-[11px] font-label text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span>Clic derecho en la clase para abrir</span>
+          <span class="font-mono opacity-80">Esc</span>
+        </div>
+      </aside>
+
+      <!-- Floating Quick-Nav Pill -->
+      <button id="btnFloatingCtx" type="button" onclick="toggleCtxMenu(true, this)" title="Navegar por secciones y ejercicios" class="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest/95 dark:bg-dark-surface-container/95 text-light-on-surface dark:text-dark-on-surface shadow-lg backdrop-blur-sm hover:border-light-primary dark:hover:border-dark-primary transition-all">
+        <span class="material-symbols-outlined text-[17px] text-light-primary dark:text-dark-primary" aria-hidden="true">toc</span>
+        <span id="floatingCtxLabel" class="font-label text-label-sm max-w-[180px] truncate">Secciones</span>
+        <span class="material-symbols-outlined text-[16px] opacity-70" aria-hidden="true">unfold_more</span>
+      </button>
 
     </div>
   </div>
@@ -696,6 +742,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     outline: 2px solid var(--accent) !important;
     outline-offset: 2px !important;
   }
+  @keyframes ctxFlashPulse {
+    0% { box-shadow: 0 0 0 0 var(--accent-line); background-color: var(--accent-soft); }
+    45% { box-shadow: 0 0 0 6px var(--accent-soft); background-color: var(--accent-soft); }
+    100% { box-shadow: 0 0 0 0 transparent; }
+  }
+  .ctx-flash {
+    animation: ctxFlashPulse 1.3s ease-out !important;
+    border-radius: 10px;
+  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
@@ -945,23 +1000,93 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           });
         })();
 
-        // Populate quick section jump pills
+        // Build section & exercise navigation index + quick section jump pills
         const pills = document.getElementById('sectionPills');
         pills.innerHTML = '';
-        const secs = doc.querySelectorAll('main section[id]');
-        secs.forEach(sec => {
+        const secs = Array.from(doc.querySelectorAll('main section[id]'));
+        window._ctxSections = [];
+        window._ctxExpanded = new Set();
+
+        const cleanEsText = (el) => {
+          if (!el) return '';
+          const clone = el.cloneNode(true);
+          clone.querySelectorAll('.en, .num, .cue, .timer').forEach(n => n.remove());
+          return clone.textContent.replace(/⏱.*$/, '').replace(/\s+/g, ' ').trim();
+        };
+
+        secs.forEach((sec, secIdx) => {
           const h2 = sec.querySelector('h2');
           if (!h2) return;
-          // Clean label: take first line/span without timer
-          let label = h2.textContent.replace(/⏱.*$/, '').trim();
-          if (label.length > 28) label = label.slice(0, 26) + '…';
+          const numEl = h2.querySelector('.num');
+          const numTxt = numEl ? numEl.textContent.trim() : String(secIdx);
+          const timerMatch = h2.textContent.match(/⏱\s*([^\n]+)/);
+          const timerTxt = timerMatch ? timerMatch[1].trim() : '';
+          let title = cleanEsText(h2);
+          if (!title) title = h2.textContent.replace(/⏱.*$/, '').trim();
+
+          let shortLabel = (numEl ? numTxt + ' · ' : '') + title;
+          if (shortLabel.length > 28) shortLabel = shortLabel.slice(0, 26) + '…';
+
           const p = document.createElement('button');
           p.type = 'button';
+          p.dataset.secId = sec.id;
           p.className = 'shrink-0 px-gutter-sm py-0.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-[12px] hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors';
-          p.textContent = label;
-          p.onclick = () => sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          p.textContent = shortLabel;
+          p.onclick = () => scrollToLessonTarget(sec);
+          p.oncontextmenu = (ev) => {
+            ev.preventDefault();
+            toggleCtxMenu(true, null, { x: ev.clientX, y: ev.clientY }, sec.id);
+          };
           pills.appendChild(p);
+
+          const subheadings = Array.from(sec.querySelectorAll('h3')).map(h3 => ({
+            el: h3,
+            title: cleanEsText(h3) || h3.textContent.trim()
+          })).filter(s => s.title);
+
+          const exItems = Array.from(sec.querySelectorAll('ol.ex > li')).map((li, i) => ({
+            el: li,
+            num: i + 1,
+            preview: cleanEsText(li).slice(0, 72)
+          }));
+
+          window._ctxSections.push({
+            id: sec.id,
+            el: sec,
+            num: numTxt,
+            title,
+            timer: timerTxt,
+            subheadings,
+            exItems,
+            pillEl: p
+          });
         });
+
+        if (window._ctxSections.length > 0) {
+          window._ctxExpanded.add(window._ctxSections[0].id);
+        }
+
+        // Right-click contextual menu inside the active lesson
+        doc.addEventListener('contextmenu', e => {
+          if (e.shiftKey) return;
+          if (e.target && e.target.closest('input, textarea, select')) return;
+          e.preventDefault();
+          const stageRect = stage.getBoundingClientRect();
+          const x = stageRect.left + e.clientX;
+          const y = stageRect.top + e.clientY;
+          const secEl = e.target.closest('section[id]');
+          const exEl = e.target.closest('ol.ex > li');
+          toggleCtxMenu(true, null, { x, y }, secEl ? secEl.id : null, exEl);
+        });
+
+        // Escape inside iframe closes contextual menu
+        doc.addEventListener('keydown', e => {
+          if (e.key === 'Escape' && ctxMenuOpen) {
+            toggleCtxMenu(false);
+          }
+        });
+
+        updateScrollSpy();
 
         // Poll progress & resize iframe smoothly
         const syncProg = () => {
@@ -976,6 +1101,277 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (window._progTimer) clearInterval(window._progTimer);
         window._progTimer = setInterval(syncProg, 800);
       } catch (e) {}
+    });
+
+    // Contextual Navigation Menu State & Helpers
+    let ctxMenuOpen = false;
+    window._ctxSections = [];
+    window._ctxExpanded = new Set();
+    window._activeSecId = null;
+
+    function scrollToLessonTarget(el, focusInput) {
+      if (!el) return;
+      const stageRect = stage.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      const headerEl = document.querySelector('header');
+      const subBarEl = headerEl ? headerEl.nextElementSibling : null;
+      const stickyOffset = (headerEl ? headerEl.offsetHeight : 56) + (subBarEl ? subBarEl.offsetHeight : 64) + 16;
+      const targetY = window.scrollY + stageRect.top + elRect.top - stickyOffset;
+      window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+      el.classList.remove('ctx-flash');
+      void el.offsetWidth;
+      el.classList.add('ctx-flash');
+      setTimeout(() => el.classList.remove('ctx-flash'), 1400);
+      if (focusInput) {
+        const inp = el.querySelector('input:not([type="hidden"]), textarea, button');
+        if (inp) setTimeout(() => inp.focus({ preventScroll: true }), 320);
+      }
+    }
+
+    function getExStatus(li) {
+      if (!li) return 'pending';
+      if (li.querySelector('.ok, input.ok, textarea.ok, .auto-sol.ok')) return 'ok';
+      if (li.querySelector('.bad, input.bad, textarea.bad, .auto-sol.bad')) return 'bad';
+      return 'pending';
+    }
+
+    function getSectionProgress(secObj) {
+      if (!secObj.exItems.length) return null;
+      let ok = 0;
+      secObj.exItems.forEach(item => {
+        if (getExStatus(item.el) === 'ok') ok++;
+      });
+      return { ok, total: secObj.exItems.length };
+    }
+
+    function updateScrollSpy() {
+      const secs = window._ctxSections || [];
+      if (!secs.length) return;
+      const stageTop = stage.getBoundingClientRect().top;
+      const anchorY = 170;
+      let active = secs[0];
+      for (const s of secs) {
+        const top = stageTop + s.el.getBoundingClientRect().top;
+        if (top <= anchorY) active = s;
+        else break;
+      }
+      window._activeSecId = active.id;
+
+      secs.forEach(s => {
+        const isAct = s.id === active.id;
+        s.pillEl.className = 'shrink-0 px-gutter-sm py-0.5 rounded-full border font-label text-[12px] transition-colors ' + (isAct
+          ? 'border-light-primary dark:border-dark-primary bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-semibold'
+          : 'border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high');
+      });
+
+      const badge = document.getElementById('ctxActiveBadge');
+      if (badge) badge.textContent = `${active.num} · ${secs.length}`;
+      const flt = document.getElementById('floatingCtxLabel');
+      if (flt) {
+        const shortT = active.title.length > 22 ? active.title.slice(0, 20) + '…' : active.title;
+        flt.textContent = `${active.num} · ${shortT}`;
+      }
+    }
+
+    let _spyRaf = null;
+    window.addEventListener('scroll', () => {
+      if (_spyRaf) return;
+      _spyRaf = requestAnimationFrame(() => {
+        _spyRaf = null;
+        updateScrollSpy();
+      });
+    }, { passive: true });
+
+    function stepSection(delta) {
+      const secs = window._ctxSections || [];
+      if (!secs.length) return;
+      const idx = Math.max(0, secs.findIndex(s => s.id === window._activeSecId));
+      const next = Math.min(secs.length - 1, Math.max(0, idx + delta));
+      scrollToLessonTarget(secs[next].el);
+      window._activeSecId = secs[next].id;
+      window._ctxExpanded.add(secs[next].id);
+      if (ctxMenuOpen) renderCtxMenu(secs[next].id);
+    }
+
+    function renderCtxMenu(focusSecId, focusExEl) {
+      const list = document.getElementById('ctxMenuList');
+      const current = ALL_LESSONS.find(l => l.code === activeCode);
+      const secs = window._ctxSections || [];
+      const totalEx = secs.reduce((acc, s) => acc + s.exItems.length, 0);
+
+      document.getElementById('ctxMenuLessonLabel').textContent = current ? `${current.code} · ${current.title}` : 'Navegación de la clase';
+      document.getElementById('ctxMenuStats').textContent = `${secs.length} secciones · ${totalEx} ejercicios`;
+
+      list.innerHTML = '';
+      if (!secs.length) {
+        list.innerHTML = '<div class="p-gutter-md text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Cargando secciones…</div>';
+        return;
+      }
+
+      const targetSecId = focusSecId || window._activeSecId || secs[0].id;
+      if (targetSecId) window._ctxExpanded.add(targetSecId);
+
+      secs.forEach(s => {
+        const isAct = s.id === targetSecId;
+        const hasChildren = s.subheadings.length > 0 || s.exItems.length > 0;
+        const isExpanded = window._ctxExpanded.has(s.id);
+        const prog = getSectionProgress(s);
+
+        const card = document.createElement('div');
+        card.className = 'rounded-md border transition-colors ' + (isAct
+          ? 'border-light-primary/50 dark:border-dark-primary/50 bg-light-surface-container-low dark:bg-dark-surface-container'
+          : 'border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-surface-container-lowest dark:bg-dark-surface-container-low');
+
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-1.5 px-2 py-1.5';
+
+        const jumpBtn = document.createElement('button');
+        jumpBtn.type = 'button';
+        jumpBtn.className = 'flex-1 min-w-0 flex items-center gap-2 text-left rounded px-1 py-0.5 hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors';
+        jumpBtn.onclick = () => {
+          scrollToLessonTarget(s.el);
+          toggleCtxMenu(false);
+        };
+        jumpBtn.innerHTML = `
+          <span class="shrink-0 w-6 h-6 rounded-full flex items-center justify-center font-mono text-[11px] font-bold ${isAct ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary' : 'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface'}">${s.num}</span>
+          <span class="min-w-0 flex-1">
+            <span class="block font-label text-[13px] font-semibold text-light-on-surface dark:text-dark-on-surface truncate">${s.title}</span>
+          </span>
+          ${prog ? `<span class="shrink-0 font-mono text-[11px] px-1.5 py-0.5 rounded-full ${prog.ok === prog.total ? 'bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container' : 'bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant'}">${prog.ok}/${prog.total}</span>` : (s.timer ? `<span class="shrink-0 font-mono text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant">${s.timer}</span>` : '')}
+        `;
+        row.appendChild(jumpBtn);
+
+        if (hasChildren) {
+          const expBtn = document.createElement('button');
+          expBtn.type = 'button';
+          expBtn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+          expBtn.setAttribute('aria-label', isExpanded ? `Contraer ${s.title}` : `Mostrar ejercicios de ${s.title}`);
+          expBtn.className = 'shrink-0 w-7 h-7 rounded flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-transform';
+          expBtn.innerHTML = `<span class="material-symbols-outlined text-[17px] transition-transform" style="transform: rotate(${isExpanded ? 180 : 0}deg)">expand_more</span>`;
+          expBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            if (window._ctxExpanded.has(s.id)) window._ctxExpanded.delete(s.id);
+            else window._ctxExpanded.add(s.id);
+            renderCtxMenu(targetSecId, focusExEl);
+          };
+          row.appendChild(expBtn);
+        }
+
+        card.appendChild(row);
+
+        if (hasChildren && isExpanded) {
+          const body = document.createElement('div');
+          body.className = 'px-2.5 pb-2.5 pt-1 border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-2';
+
+          if (s.subheadings.length > 0) {
+            const subWrap = document.createElement('div');
+            subWrap.className = 'flex flex-col gap-0.5';
+            s.subheadings.forEach(sh => {
+              const sb = document.createElement('button');
+              sb.type = 'button';
+              sb.className = 'w-full text-left px-2 py-1 rounded text-[12px] font-label text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface flex items-center gap-1.5 transition-colors';
+              sb.innerHTML = `<span class="material-symbols-outlined text-[14px] opacity-70 shrink-0" aria-hidden="true">subdirectory_arrow_right</span><span class="truncate">${sh.title}</span>`;
+              sb.onclick = () => {
+                scrollToLessonTarget(sh.el);
+                toggleCtxMenu(false);
+              };
+              subWrap.appendChild(sb);
+            });
+            body.appendChild(subWrap);
+          }
+
+          if (s.exItems.length > 0) {
+            const exWrap = document.createElement('div');
+            exWrap.className = 'flex flex-wrap gap-1';
+            s.exItems.forEach(item => {
+              const st = getExStatus(item.el);
+              const isFocusedEx = focusExEl && item.el === focusExEl;
+              const eb = document.createElement('button');
+              eb.type = 'button';
+              eb.title = `Ejercicio ${item.num}${item.preview ? ': ' + item.preview : ''}`;
+              let cls = 'min-w-[28px] h-7 px-1.5 rounded font-mono text-[11px] font-semibold border transition-colors ';
+              if (st === 'ok') {
+                cls += 'bg-light-tertiary-container dark:bg-dark-tertiary-container border-light-tertiary/40 dark:border-dark-tertiary/40 text-light-on-tertiary-container dark:text-dark-on-tertiary-container';
+              } else if (st === 'bad') {
+                cls += 'bg-light-error-container dark:bg-dark-error-container border-light-error/40 dark:border-dark-error/40 text-light-on-error-container dark:text-dark-on-error-container';
+              } else {
+                cls += 'bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-primary/10 dark:hover:bg-dark-primary/15';
+              }
+              if (isFocusedEx) cls += ' ring-2 ring-light-primary dark:ring-dark-primary';
+              eb.className = cls;
+              eb.textContent = st === 'ok' ? `${item.num}✓` : String(item.num);
+              eb.onclick = () => {
+                scrollToLessonTarget(item.el, true);
+                toggleCtxMenu(false);
+              };
+              exWrap.appendChild(eb);
+            });
+            body.appendChild(exWrap);
+          }
+
+          card.appendChild(body);
+        }
+
+        if (isAct) card.dataset.activeCard = 'true';
+        list.appendChild(card);
+      });
+
+      const activeCard = list.querySelector('[data-active-card="true"]');
+      if (activeCard) {
+        setTimeout(() => activeCard.scrollIntoView({ block: 'nearest' }), 10);
+      }
+    }
+
+    function toggleCtxMenu(force, anchorEl, coords, focusSecId, focusExEl) {
+      const menu = document.getElementById('lessonCtxMenu');
+      const bd = document.getElementById('ctxBackdrop');
+      const btn = document.getElementById('btnLessonCtx');
+      ctxMenuOpen = typeof force === 'boolean' ? force : !ctxMenuOpen;
+
+      if (ctxMenuOpen && menuOpen) toggleMenu(false);
+
+      menu.classList.toggle('hidden', !ctxMenuOpen);
+      bd.classList.toggle('hidden', !ctxMenuOpen);
+      if (btn) btn.setAttribute('aria-expanded', ctxMenuOpen ? 'true' : 'false');
+
+      if (!ctxMenuOpen) return;
+
+      renderCtxMenu(focusSecId, focusExEl);
+
+      // Position menu cleanly inside viewport
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const mw = Math.min(360, vw - 24);
+      const mh = Math.min(vh * 0.72, 540);
+      let left = 16;
+      let top = 110;
+
+      if (coords) {
+        left = Math.min(Math.max(12, coords.x), vw - mw - 12);
+        top = Math.min(Math.max(12, coords.y), vh - mh - 12);
+      } else {
+        const targetBtn = anchorEl || btn;
+        if (targetBtn) {
+          const r = targetBtn.getBoundingClientRect();
+          if (targetBtn.id === 'btnFloatingCtx') {
+            left = Math.min(Math.max(12, r.right - mw), vw - mw - 12);
+            top = Math.max(12, r.top - mh - 8);
+          } else {
+            left = Math.min(Math.max(12, r.left), vw - mw - 12);
+            top = Math.min(r.bottom + 8, vh - mh - 12);
+          }
+        }
+      }
+      menu.style.left = left + 'px';
+      menu.style.top = top + 'px';
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && ctxMenuOpen) {
+        toggleCtxMenu(false);
+        const btn = document.getElementById('btnLessonCtx');
+        if (btn) btn.focus();
+      }
     });
 
     function toggleLang() {
