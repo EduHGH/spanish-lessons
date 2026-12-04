@@ -1000,25 +1000,32 @@ function fin(g,ok){if(ok)S.done[g.dataset.u]=1;else delete S.done[g.dataset.u];s
 function addSol(el,t,c,it){const s=document.createElement('span');s.className='sol '+c;s.textContent=t;
  if(it){const x=document.createElement('span');x.className='en';x.textContent=' · '+it;s.append(x)}(el.closest('li')||el.parentNode).append(s)}
 function tally(g,n,t){const fb=g.querySelector('.fb');if(fb)fe(fb,n+' de '+t,n+' su '+t)}
-/* huecos y cambio de tiempo: Comprobar. Lo correcto solo se pone en verde. */
-function chk(g){
- g.querySelectorAll('.sol').forEach(x=>x.remove());
- const all=[...g.querySelectorAll('input[data-a]')];let ok=0,tried=0;
- all.forEach(i=>{i.classList.remove('ok','bad');const v=i.value.trim();
-  if(!v){addSol(i,'Escribe algo, aunque dudes','tip');return}
-  tried++;const A=i.dataset.a.split('|');
-  const m=AC(v,A);if(m.ok){if(!m.exact){i.value=m.val;addSol(i,'Corregido: «'+m.val+'»','tip','Corretto: «'+m.val+'»')}i.classList.add('ok');ok++;return}
-  i.classList.add('bad');const n=(+i.dataset.t||0)+1;i.dataset.t=n;
+/* huecos y cambio de tiempo: auto-corrección instantánea sin botón Comprobar */
+document.querySelectorAll('[data-check]').forEach(b=>b.remove());
+document.querySelectorAll('.grp[data-k=gap]').forEach(g=>{
+ const all=[...g.querySelectorAll('input[data-a]')];
+ const upd=()=>{const ok=all.filter(x=>x.classList.contains('ok')).length;
+  if(ok||all.some(x=>x.classList.contains('bad')))tally(g,ok,all.length);else{const fb=g.querySelector('.fb');if(fb)fb.textContent=''}
+  fin(g,ok===all.length)};
+ const chkOne=i=>{clearTimeout(i._dt);const host=i.closest('li')||i.parentNode;host.querySelectorAll('.sol').forEach(x=>x.remove());
+  i.classList.remove('ok','bad','fx-ok','fx-bad');const v=i.value.trim();if(!v){upd();return}
+  const A=i.dataset.a.split('|'),m=AC(v,A);
+  if(m.ok){if(!m.exact){i.value=m.val;addSol(i,'Corregido: «'+m.val+'»','tip','Corretto: «'+m.val+'»')}
+   i.classList.add('ok','fx-ok');upd();i.dispatchEvent(new CustomEvent('ex-res',{bubbles:true,detail:{ok:true,all:all.every(x=>x.classList.contains('ok'))}}));return}
+  i.classList.add('bad','fx-bad');const n=(+i.dataset.t||0)+1;i.dataset.t=n;
   if(A.some(a=>F(a)===F(v)))addSol(i,'Revisa la tilde: '+A[0],'','Controlla l’accento: '+A[0]);
   else if(n<2)addSol(i,'Pista: empieza con «'+A[0][0]+'» ('+A[0].length+' letras)','tip');
-  else addSol(i,'→ '+A[0],'')});
- const fb=g.querySelector('.fb');
- if(!tried)fe(fb,'Escribe primero.','Scrivi prima.');
- else if(tried<all.length)fe(fb,'Faltan '+(all.length-tried)+'. Escribe algo en todas.',(all.length-tried)+' mancano. Scrivi qualcosa in tutte.');
- else tally(g,ok,all.length);
- if(tried===all.length)fin(g,ok===all.length)}
-document.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>chk(b.closest('.grp')));
-document.querySelectorAll('.grp[data-k=gap] input,.grp[data-k=gap] input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();i.closest('.grp').querySelector('[data-check]').click()}}));
+  else addSol(i,'→ '+A[0],'');
+  upd();i.dispatchEvent(new CustomEvent('ex-res',{bubbles:true,detail:{ok:false}}))};
+ all.forEach((i,idx)=>{
+  i.addEventListener('input',()=>{clearTimeout(i._dt);const host=i.closest('li')||i.parentNode;host.querySelectorAll('.sol').forEach(x=>x.remove());
+   i.classList.remove('ok','bad','fx-ok','fx-bad');const v=i.value.trim();if(!v){upd();return}
+   const A=i.dataset.a.split('|'),m=AC(v,A);
+   if(m.ok&&m.exact){chkOne(i);return}
+   const minL=Math.min(...A.map(a=>N(a).length));
+   if(N(v).length>=minL)i._dt=setTimeout(()=>chkOne(i),1100);else upd()});
+  i.addEventListener('blur',()=>{clearTimeout(i._dt);if(i.value.trim()&&!i.classList.contains('ok'))chkOne(i)});
+  i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();chkOne(i);if(i.classList.contains('ok')){const nx=all.slice(idx+1).find(x=>!x.classList.contains('ok'));if(nx)nx.focus()}}})})});
 /* opción múltiple: orden barajado; la opción correcta se pone en verde */
 document.querySelectorAll('.grp[data-k=mcq]').forEach(g=>{
  const lis=[...g.querySelectorAll('li')];
@@ -1029,36 +1036,40 @@ document.querySelectorAll('.grp[data-k=mcq]').forEach(g=>{
    else{b.classList.add('bad','fx-bad');b.disabled=true;li.querySelectorAll('.sol').forEach(x=>x.remove());
     addSol(b,li.dataset.x||'Prueba otra opción.','',li.dataset.xi)}})})});
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||!['1','2','3'].includes(e.key))return;const ae=document.activeElement;if(ae&&(/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)||ae.isContentEditable))return;const pend=[...document.querySelectorAll('.grp[data-k=mcq] li:not([data-d])')];const li=(ae&&ae.closest('.grp[data-k=mcq] li:not([data-d])'))||pend.find(l=>{const r=l.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight})||pend[0];if(!li)return;const b=li.querySelectorAll('.opt')[+e.key-1];if(b&&!b.disabled){e.preventDefault();b.click()}});
-/* encuentra el error: primero la forma correcta, luego valida la palabra elegida */
+/* encuentra el error: auto-corrección instantánea al elegir palabra y escribir la forma correcta */
 document.querySelectorAll('.grp[data-k=sp]').forEach(g=>{
  const lis=[...g.querySelectorAll('li')];
- lis.forEach(li=>{const fix=li.querySelector('.fix'),inp=li.querySelector('input');
-  fix.hidden=false;
-  const cb=document.createElement('button');cb.type='button';cb.className='btn alt sp-chk';cb.innerHTML='Comprobar<span class="en"> · Verifica</span>';fix.append(cb);
-  let selW=null;
+ const checkDone=li=>{if(li.dataset.wOk&&li.dataset.iOk&&!li.dataset.d){li.dataset.d=1;li.querySelectorAll('.sol').forEach(x=>x.remove());
+  const n=lis.filter(l=>l.dataset.d).length;tally(g,n,lis.length);if(n===lis.length)fin(g,true)}};
+ lis.forEach(li=>{const fix=li.querySelector('.fix'),inp=li.querySelector('input');fix.hidden=false;
   li.querySelectorAll('.wd').forEach(x=>x.setAttribute('aria-pressed','false'));
-  li.querySelector('.words').addEventListener('click',e=>{const b=e.target.closest('.wd');if(!b||b.disabled||li.dataset.d)return;
-   li.querySelectorAll('.wd').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-pressed','false')});
-   b.classList.add('sel');b.setAttribute('aria-pressed','true');selW=b;
-   if(!inp.value.trim())inp.focus()});
-  const evalItem=()=>{if(li.dataset.d)return;
+  li.querySelector('.words').addEventListener('click',e=>{const b=e.target.closest('.wd');if(!b||b.disabled||li.dataset.d||li.dataset.wOk)return;
    li.querySelectorAll('.sol').forEach(x=>x.remove());
-   const v=inp.value.trim();
-   if(!v){addSol(inp,'Escribe primero la forma correcta.','tip','Scrivi prima la forma corretta.');inp.focus();return}
-   const A=inp.dataset.a.split('|');inp.classList.remove('ok','bad');
-   const m=AC(v,A);
-   if(!m.ok){inp.classList.add('bad','fx-bad');const n=(+inp.dataset.t||0)+1;inp.dataset.t=n;
-    addSol(inp,A.some(a=>F(a)===F(v))?'Revisa la tilde: '+A[0]:n<2?'Pista: empieza con «'+A[0][0]+'»':'→ '+A[0],'');return}
-   if(!m.exact){inp.value=m.val;addSol(inp,'Corregido: «'+m.val+'»','tip','Corretto: «'+m.val+'»')}
-   inp.classList.add('ok','fx-ok');inp.readOnly=true;
-   if(!selW){addSol(inp,'Ahora elige en la frase la palabra que estaba mal.','tip','Ora scegli nella frase la parola sbagliata.');return}
-   const wi=li.dataset.wi,isW=wi!==undefined?[...li.querySelectorAll('.wd')].indexOf(selW)===+wi:N(selW.textContent)===N(li.dataset.w);
-   selW.classList.remove('sel');selW.setAttribute('aria-pressed','false');
-   if(isW){selW.classList.add('ok');li.dataset.d=1;li.querySelectorAll('.wd').forEach(x=>x.disabled=true);cb.disabled=true;
-    const n=lis.filter(l=>l.dataset.d).length;tally(g,n,lis.length);if(n===lis.length)fin(g,true)}
-   else{selW.classList.add('bad','fx-bad');selW.disabled=true;selW=null;addSol(inp,'La palabra elegida es correcta; busca otra en la frase.','','La parola scelta è corretta; cercane un’altra.')}};
-  cb.addEventListener('click',evalItem);
-  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();evalItem()}})})});
+   const wi=li.dataset.wi,isW=wi!==undefined?[...li.querySelectorAll('.wd')].indexOf(b)===+wi:N(b.textContent)===N(li.dataset.w);
+   if(isW){li.querySelectorAll('.wd').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-pressed','false');x.disabled=true});
+    b.classList.add('ok','fx-ok');b.setAttribute('aria-pressed','true');li.dataset.wOk=1;
+    b.dispatchEvent(new CustomEvent('ex-res',{bubbles:true,detail:{ok:true}}));
+    checkDone(li);if(!li.dataset.iOk)inp.focus()}
+   else{b.classList.add('bad','fx-bad');b.disabled=true;b.dispatchEvent(new CustomEvent('ex-res',{bubbles:true,detail:{ok:false}}));
+    addSol(inp,'Esa palabra es correcta; busca otra en la frase.','','Questa parola è corretta; cercane un’altra.')}});
+  const evalInp=onlyExact=>{if(li.dataset.iOk)return;clearTimeout(inp._dt);li.querySelectorAll('.sol').forEach(x=>x.remove());
+   inp.classList.remove('ok','bad','fx-ok','fx-bad');const v=inp.value.trim();if(!v)return;
+   const A=inp.dataset.a.split('|'),m=AC(v,A);
+   if(m.ok&&(!onlyExact||m.exact)){if(!m.exact){inp.value=m.val;addSol(inp,'Corregido: «'+m.val+'»','tip','Corretto: «'+m.val+'»')}
+    inp.classList.add('ok','fx-ok');inp.readOnly=true;li.dataset.iOk=1;
+    inp.dispatchEvent(new CustomEvent('ex-res',{bubbles:true,detail:{ok:true}}));
+    checkDone(li);return}
+   if(onlyExact)return;
+   inp.classList.add('bad','fx-bad');const n=(+inp.dataset.t||0)+1;inp.dataset.t=n;
+   addSol(inp,A.some(a=>F(a)===F(v))?'Revisa la tilde: '+A[0]:n<2?'Pista: empieza con «'+A[0][0]+'»':'→ '+A[0],'');
+   inp.dispatchEvent(new CustomEvent('ex-res',{bubbles:true,detail:{ok:false}}))};
+  inp.addEventListener('input',()=>{clearTimeout(inp._dt);if(li.dataset.iOk)return;
+   const v=inp.value.trim();if(!v)return;const A=inp.dataset.a.split('|');
+   evalInp(true);if(li.dataset.iOk)return;
+   const minL=Math.min(...A.map(a=>N(a).length));
+   if(N(v).length>=minL)inp._dt=setTimeout(()=>evalInp(false),1100)});
+  inp.addEventListener('blur',()=>{clearTimeout(inp._dt);if(inp.value.trim()&&!li.dataset.iOk)evalInp(false)});
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();evalInp(false)}})})});
 /* emparejar columnas */
 document.querySelectorAll('.grp[data-k=mp]').forEach(g=>{
  const m=g.querySelector('.mt'),R=m.querySelector('.mr'),tot=m.querySelectorAll('.ml .mb').length;let sel=null,n=0;
@@ -1231,6 +1242,7 @@ const fxCheck=b=>{
  if(!ok&&!bad)list.push([0,'nope']);
  else if(!bad&&perfect===ins.length){list.push([ins.length*.1+.1,'fan']);confetti(b)}
  fire(list)};
+document.addEventListener('ex-res',e=>{const d=e.detail||{};if(d.ok){fire(d.all?[[0,'note',784],[.1,'fan']]:[[0,'note',784]]);if(d.all)confetti(e.target)}else fire([[0,'buzz']])});
 
 /* ---- progreso de la clase ---- */
 const PNe=$('progN'),PGe=$('prog');
