@@ -1,0 +1,2481 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Clase 21 · Condicionales reales: Si + presente + futuro · Janique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style data-stitch-css-vh="ecb0ddce36f99bca===
+    :root {
+      --bg-canvas: #F6F5F0;
+      --bg-surface: #FFFFFF;
+      --bg-card-inner: #ECE9DF;
+      --bg-cover: #361B21;
+      --text-primary: #191919;
+      --text-secondary: #46443F;
+      --text-muted: #57554F;
+      --border-stone: #D8D3C6;
+      --border-subtle: #B8B4A9;
+      --border-strong: #6B675F;
+
+      --terra: #963C22;
+      --terra-soft: #F4E2DC;
+      --terra-text: #78301B;
+
+      --forest: #0B4646;
+      --forest-soft: #E3EEEC;
+      --forest-text: #0B4646;
+
+      --burgundy: #361B21;
+      --burgundy-soft: #F3E5E7;
+      --burgundy-text: #702420;
+
+      --amber: #7A5212;
+      --amber-soft: #F7EAD1;
+      --amber-border: #8A5A14;
+
+      --ok-bg: #D8EFE0;
+      --ok-text: #14532D;
+      --ok-border: #14532D;
+      --bad-bg: #F8DADA;
+      --bad-text: #8A1C1C;
+      --bad-border: #8A1C1C;
+      --focus: #191919;
+
+      --f-display: &#34;Newsreader&#34;, Georgia, serif;
+      --f-body: &#34;Plus Jakarta Sans&#34;, system-ui, -apple-system, sans-serif;
+      --f-mono: &#34;JetBrains Mono&#34;, ui-monospace, monospace;
+    }
+
+    :root.dark {
+      --bg-canvas: #161513;
+      --bg-surface: #201F1C;
+      --bg-card-inner: #2A2824;
+      --bg-cover: #261216;
+      --text-primary: #F6F5F0;
+      --text-secondary: #D2CEC4;
+      --text-muted: #B4AFA4;
+      --border-stone: #38352F;
+      --border-subtle: #4A463F;
+      --border-strong: #837D75;
+
+      --terra: #E58A68;
+      --terra-soft: rgba(229, 138, 104, 0.16);
+      --terra-text: #F1BCA9;
+
+      --forest: #88D5D0;
+      --forest-soft: rgba(136, 213, 208, 0.14);
+      --forest-text: #88D5D0;
+
+      --burgundy: #F0BAB7;
+      --burgundy-soft: rgba(240, 186, 183, 0.15);
+      --burgundy-text: #F0BAB7;
+
+      --amber: #E9C380;
+      --amber-soft: rgba(233, 195, 128, 0.16);
+      --amber-border: #E9C380;
+
+      --ok-bg: rgba(76, 194, 127, 0.18);
+      --ok-text: #7BE0A4;
+      --ok-border: #4CC27F;
+      --bad-bg: rgba(255, 138, 128, 0.18);
+      --bad-text: #FFA69E;
+      --bad-border: #FF8A80;
+      --focus: #F6F5F0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--f-body);
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body[data-lang=&#34;es&#34;] .en { display: none !important; }
+    .en {
+      font-family: var(--f-display);
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      font-weight: 400;
+    }
+    .en.block-en { display: block; margin-top: 3px; }
+
+    button, input, summary { font: inherit; }
+    button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible {
+      outline: 3px solid var(--focus) !important;
+      outline-offset: 2px !important;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-stone);
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex: none;
+    }
+    .icon-btn:hover { border-color: var(--terra); color: var(--terra-text); }
+    .brand-mini {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-right: auto;
+    }
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--forest-soft);
+      color: var(--forest-text);
+      border: 1.5px solid var(--forest);
+      font-family: var(--f-mono);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .seg-group {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-card-inner);
+      gap: 2px;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      min-height: 36px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn[aria-pressed=&#34;true&#34;] {
+      background: var(--terra);
+      color: #fff;
+    }
+    .pill-btn {
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn:hover { border-color: var(--terra); color: var(--terra-text); }
+    .pill-btn[aria-pressed=&#34;true&#34;] {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    /* TOC Dropdown */
+    .toc-wrap { position: relative; }
+    .toc-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: min(360px, calc(100vw - 32px));
+      max-height: 70vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.16);
+      z-index: 50;
+    }
+    .toc-menu[hidden] { display: none; }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .toc-link:hover { background: var(--bg-card-inner); }
+    .toc-num {
+      font-family: var(--f-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--terra-soft);
+      color: var(--terra-text);
+    }
+
+    /* Main Layout */
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      border-radius: 28px;
+      padding: clamp(24px, 4vw, 42px);
+      background-color: #261216;
+      background-image:
+        radial-gradient(ellipse 60% 55% at 15% 30%, rgba(201, 100, 66, 0.32), transparent 75%),
+        radial-gradient(ellipse 55% 60% at 85% 50%, rgba(11, 70, 70, 0.45), transparent 80%);
+      color: #F6F5F0;
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #E58A68;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .eyebrow::before {
+      content: &#34;&#34;;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #E58A68;
+      display: inline-block;
+    }
+    .hero h1 {
+      font-family: var(--f-display);
+      font-size: clamp(30px, 5vw, 46px);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.1;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: #F1BCA9;
+      text-decoration: underline;
+      text-decoration-color: rgba(229, 138, 104, 0.55);
+      text-underline-offset: 6px;
+    }
+    .hero .lede {
+      color: #D9CFD1;
+      max-width: 62ch;
+      margin: 0;
+      font-size: 15.5px;
+    }
+    .hero .en { color: #D9CFD1; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(246, 245, 240, 0.18);
+      font-size: 13px;
+      color: #D9CFD1;
+    }
+    .hero-meta strong { color: #F6F5F0; display: block; font-size: 14.5px; }
+
+    /* Sections */
+    section.panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-stone);
+      border-radius: 28px;
+      padding: clamp(20px, 3.2vw, 32px);
+      margin-top: 20px;
+      scroll-margin-top: 84px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .sec-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sec-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: var(--f-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--terra);
+      flex: none;
+    }
+    .sec-badge.forest { background: var(--forest); color: #fff; }
+    :root.dark .sec-badge.forest { color: #161513; }
+    .sec-badge.burgundy { background: #361B21; color: #fff; }
+    .sec-head h2 {
+      font-family: var(--f-display);
+      font-size: clamp(22px, 3vw, 27px);
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0;
+    }
+    .cue-pill {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--bg-card-inner);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+    .sub {
+      color: var(--text-secondary);
+      margin: 0 0 16px;
+    }
+
+    /* Timeline Bar */
+    .timebar {
+      display: flex;
+      height: 32px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0 10px;
+      border: 1px solid var(--border-stone);
+    }
+    .timebar a {
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      border-right: 1px solid rgba(255,255,255,0.28);
+      transition: filter .15s;
+    }
+    .timebar a:last-child { border-right: 0; }
+    .timebar a:hover { filter: brightness(1.12); }
+    .c-terra { background: #963C22; }
+    .c-forest { background: #0B4646; }
+    .c-burg { background: #361B21; }
+
+    /* Cards &amp; Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 720px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+    .inner-card {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+    .inner-card.accent-terra { border-left: 4px solid var(--terra); }
+    .inner-card.accent-forest { border-left: 4px solid var(--forest); }
+    .inner-card.accent-amber { border-left: 4px solid var(--amber-border); }
+    .inner-card h3 {
+      margin: 0 0 6px;
+      font-family: var(--f-display);
+      font-size: 19px;
+      font-weight: 600;
+    }
+    .tag {
+      display: inline-block;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .tag.terra { background: var(--terra-soft); color: var(--terra-text); }
+    .tag.forest { background: var(--forest-soft); color: var(--forest-text); }
+    .tag.amber { background: var(--amber-soft); color: var(--amber); }
+
+    .callout {
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-top: 14px;
+      border: 1.5px dashed var(--terra);
+      background: var(--terra-soft);
+    }
+    .callout.forest {
+      border-color: var(--forest);
+      background: var(--forest-soft);
+    }
+    .callout.dark-burg {
+      border: 0;
+      background: linear-gradient(135deg, #361B21, #4B232B);
+      color: #F6F5F0;
+    }
+    .callout.dark-burg .en { color: #D9CFD1; }
+
+    /* Interactive Question / Choice Cards */
+    .q-card {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .q-prompt {
+      font-weight: 600;
+      font-size: 16px;
+      margin: 0 0 10px;
+    }
+    .opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .opt-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: transform .1s, border-color .15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--terra); transform: translateY(-1px); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.fx-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+    .opt-btn.fx-ok::after { content: &#34; ✓&#34;; }
+    .opt-btn.fx-bad {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+      color: var(--bad-text);
+    }
+    .opt-btn.fx-bad::after { content: &#34; ✗&#34;; }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 10px;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+    .feedback.bad { background: var(--bad-bg); color: var(--bad-text); border: 1px solid var(--bad-border); }
+
+    /* Tables */
+    .tbl-wrap { overflow-x: auto; margin: 12px 0; }
+    table.conj {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 14.5px;
+    }
+    table.conj th, table.conj td {
+      border: 1px solid var(--border-subtle);
+      padding: 9px 12px;
+      text-align: left;
+    }
+    table.conj th {
+      background: var(--bg-card-inner);
+      font-family: var(--f-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    /* Fill-in inputs */
+    .gap-input {
+      width: 130px;
+      max-width: 100%;
+      border: 0;
+      border-bottom: 3px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px 6px 0 0;
+      text-align: center;
+      margin: 0 4px;
+    }
+    .gap-input.fx-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .gap-input.fx-bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--terra);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-secondary {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--terra); }
+
+    /* Audio / Chunks */
+    .chunk-box {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .chunk-text {
+      font-family: var(--f-display);
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    .chunk-bar {
+      color: var(--terra-text);
+      font-weight: 700;
+      padding: 0 5px;
+    }
+    .audio-btns { display: flex; gap: 6px; flex: none; }
+    .audio-btn {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--forest);
+      background: var(--forest-soft);
+      color: var(--forest-text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .audio-btn:hover { background: var(--forest); color: #fff; }
+    :root.dark .audio-btn:hover { color: #161513; }
+
+    /* Details / Hints */
+    details.hint {
+      margin-top: 10px;
+    }
+    details.hint summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: var(--forest);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      list-style: none;
+    }
+    :root.dark details.hint summary { color: #161513; }
+    details.hint summary::-webkit-details-marker { display: none; }
+    details.hint .hint-body {
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 14px;
+    }
+
+    /* Word-order mini-game */
+    .word-slot {
+      min-height: 52px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 2px dashed var(--border-strong);
+      background: var(--bg-surface);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      min-height: 38px;
+      padding: 6px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .chip.in-slot {
+      background: var(--terra-soft);
+      border-color: var(--terra);
+      color: var(--terra-text);
+    }
+
+    /* Matching mini-game */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) { .match-grid { grid-template-columns: 1fr; } }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-item {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .match-item.selected { border-color: var(--terra); background: var(--terra-soft); }
+    .match-item.matched { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); cursor: default; }
+
+    /* Branching Dialogue */
+    .chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .bubble {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-size: 15px;
+    }
+    .bubble.npc {
+      align-self: flex-start;
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-bottom-left-radius: 4px;
+    }
+    .bubble.user {
+      align-self: flex-end;
+      background: var(--forest);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    :root.dark .bubble.user { color: #161513; }
+    .bubble .speaker {
+      display: block;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      opacity: 0.8;
+      margin-bottom: 3px;
+    }
+
+    /* Checklist */
+    label.ck {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      cursor: pointer;
+    }
+    label.ck input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--terra);
+      flex: none;
+    }
+
+    footer {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 18px 40px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      text-align: center;
+    }
+
+    /* Menú contextual de tildes */
+    .tilde-menu {
+      position: fixed;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: 0 10px 26px rgba(25, 25, 25, 0.16);
+      max-width: calc(100vw - 16px);
+      flex-wrap: wrap;
+    }
+    :root.dark .tilde-menu {
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+    }
+    .tilde-menu.open { display: flex; }
+    .tilde-menu-lbl {
+      font-family: var(--f-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--text-muted);
+      padding: 0 4px 0 2px;
+      user-select: none;
+    }
+    .tilde-btn {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border-stone);
+      background: var(--bg-card-inner);
+      color: var(--text-primary);
+      font-family: var(--f-body);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      transition: background .12s, border-color .12s, transform .08s;
+    }
+    .tilde-btn:hover {
+      background: var(--terra-soft);
+      border-color: var(--terra);
+      color: var(--terra-text);
+      transform: translateY(-1px);
+    }
+    .tilde-btn.shift-on {
+      background: var(--terra);
+      border-color: var(--terra);
+      color: #fff;
+    }
+    .tilde-close {
+      min-width: 28px;
+      height: 34px;
+      padding: 0 6px;
+      border-radius: 9px;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tilde-close:hover { color: var(--text-primary); background: var(--bg-card-inner); }
+  ">
+    :root {
+      --bg-canvas: #F6F5F0;
+      --bg-surface: #FFFFFF;
+      --bg-card-inner: #ECE9DF;
+      --bg-cover: #361B21;
+      --text-primary: #191919;
+      --text-secondary: #46443F;
+      --text-muted: #57554F;
+      --border-stone: #D8D3C6;
+      --border-subtle: #B8B4A9;
+      --border-strong: #6B675F;
+
+      --terra: #963C22;
+      --terra-soft: #F4E2DC;
+      --terra-text: #78301B;
+
+      --forest: #0B4646;
+      --forest-soft: #E3EEEC;
+      --forest-text: #0B4646;
+
+      --burgundy: #361B21;
+      --burgundy-soft: #F3E5E7;
+      --burgundy-text: #702420;
+
+      --amber: #7A5212;
+      --amber-soft: #F7EAD1;
+      --amber-border: #8A5A14;
+
+      --ok-bg: #D8EFE0;
+      --ok-text: #14532D;
+      --ok-border: #14532D;
+      --bad-bg: #F8DADA;
+      --bad-text: #8A1C1C;
+      --bad-border: #8A1C1C;
+      --focus: #191919;
+
+      --f-display: "Newsreader", Georgia, serif;
+      --f-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --f-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    :root.dark {
+      --bg-canvas: #161513;
+      --bg-surface: #201F1C;
+      --bg-card-inner: #2A2824;
+      --bg-cover: #261216;
+      --text-primary: #F6F5F0;
+      --text-secondary: #D2CEC4;
+      --text-muted: #B4AFA4;
+      --border-stone: #38352F;
+      --border-subtle: #4A463F;
+      --border-strong: #837D75;
+
+      --terra: #E58A68;
+      --terra-soft: rgba(229, 138, 104, 0.16);
+      --terra-text: #F1BCA9;
+
+      --forest: #88D5D0;
+      --forest-soft: rgba(136, 213, 208, 0.14);
+      --forest-text: #88D5D0;
+
+      --burgundy: #F0BAB7;
+      --burgundy-soft: rgba(240, 186, 183, 0.15);
+      --burgundy-text: #F0BAB7;
+
+      --amber: #E9C380;
+      --amber-soft: rgba(233, 195, 128, 0.16);
+      --amber-border: #E9C380;
+
+      --ok-bg: rgba(76, 194, 127, 0.18);
+      --ok-text: #7BE0A4;
+      --ok-border: #4CC27F;
+      --bad-bg: rgba(255, 138, 128, 0.18);
+      --bad-text: #FFA69E;
+      --bad-border: #FF8A80;
+      --focus: #F6F5F0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--f-body);
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body[data-lang="es"] .en { display: none !important; }
+    .en {
+      font-family: var(--f-display);
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      font-weight: 400;
+    }
+    .en.block-en { display: block; margin-top: 3px; }
+
+    button, input, summary { font: inherit; }
+    button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible {
+      outline: 3px solid var(--focus) !important;
+      outline-offset: 2px !important;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-stone);
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex: none;
+    }
+    .icon-btn:hover { border-color: var(--terra); color: var(--terra-text); }
+    .brand-mini {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-right: auto;
+    }
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--forest-soft);
+      color: var(--forest-text);
+      border: 1.5px solid var(--forest);
+      font-family: var(--f-mono);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .seg-group {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-card-inner);
+      gap: 2px;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      min-height: 36px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--terra);
+      color: #fff;
+    }
+    .pill-btn {
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn:hover { border-color: var(--terra); color: var(--terra-text); }
+    .pill-btn[aria-pressed="true"] {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    /* TOC Dropdown */
+    .toc-wrap { position: relative; }
+    .toc-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: min(360px, calc(100vw - 32px));
+      max-height: 716px;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.16);
+      z-index: 50;
+    }
+    .toc-menu[hidden] { display: none; }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .toc-link:hover { background: var(--bg-card-inner); }
+    .toc-num {
+      font-family: var(--f-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--terra-soft);
+      color: var(--terra-text);
+    }
+
+    /* Main Layout */
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      border-radius: 28px;
+      padding: clamp(24px, 4vw, 42px);
+      background-color: #261216;
+      background-image:
+        radial-gradient(ellipse 60% 55% at 15% 30%, rgba(201, 100, 66, 0.32), transparent 75%),
+        radial-gradient(ellipse 55% 60% at 85% 50%, rgba(11, 70, 70, 0.45), transparent 80%);
+      color: #F6F5F0;
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #E58A68;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #E58A68;
+      display: inline-block;
+    }
+    .hero h1 {
+      font-family: var(--f-display);
+      font-size: clamp(30px, 5vw, 46px);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.1;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: #F1BCA9;
+      text-decoration: underline;
+      text-decoration-color: rgba(229, 138, 104, 0.55);
+      text-underline-offset: 6px;
+    }
+    .hero .lede {
+      color: #D9CFD1;
+      max-width: 62ch;
+      margin: 0;
+      font-size: 15.5px;
+    }
+    .hero .en { color: #D9CFD1; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(246, 245, 240, 0.18);
+      font-size: 13px;
+      color: #D9CFD1;
+    }
+    .hero-meta strong { color: #F6F5F0; display: block; font-size: 14.5px; }
+
+    /* Sections */
+    section.panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-stone);
+      border-radius: 28px;
+      padding: clamp(20px, 3.2vw, 32px);
+      margin-top: 20px;
+      scroll-margin-top: 84px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .sec-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sec-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: var(--f-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--terra);
+      flex: none;
+    }
+    .sec-badge.forest { background: var(--forest); color: #fff; }
+    :root.dark .sec-badge.forest { color: #161513; }
+    .sec-badge.burgundy { background: #361B21; color: #fff; }
+    .sec-head h2 {
+      font-family: var(--f-display);
+      font-size: clamp(22px, 3vw, 27px);
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0;
+    }
+    .cue-pill {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--bg-card-inner);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+    .sub {
+      color: var(--text-secondary);
+      margin: 0 0 16px;
+    }
+
+    /* Timeline Bar */
+    .timebar {
+      display: flex;
+      height: 32px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0 10px;
+      border: 1px solid var(--border-stone);
+    }
+    .timebar a {
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      border-right: 1px solid rgba(255,255,255,0.28);
+      transition: filter .15s;
+    }
+    .timebar a:last-child { border-right: 0; }
+    .timebar a:hover { filter: brightness(1.12); }
+    .c-terra { background: #963C22; }
+    .c-forest { background: #0B4646; }
+    .c-burg { background: #361B21; }
+
+    /* Cards & Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 720px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+    .inner-card {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+    .inner-card.accent-terra { border-left: 4px solid var(--terra); }
+    .inner-card.accent-forest { border-left: 4px solid var(--forest); }
+    .inner-card.accent-amber { border-left: 4px solid var(--amber-border); }
+    .inner-card h3 {
+      margin: 0 0 6px;
+      font-family: var(--f-display);
+      font-size: 19px;
+      font-weight: 600;
+    }
+    .tag {
+      display: inline-block;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .tag.terra { background: var(--terra-soft); color: var(--terra-text); }
+    .tag.forest { background: var(--forest-soft); color: var(--forest-text); }
+    .tag.amber { background: var(--amber-soft); color: var(--amber); }
+
+    .callout {
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-top: 14px;
+      border: 1.5px dashed var(--terra);
+      background: var(--terra-soft);
+    }
+    .callout.forest {
+      border-color: var(--forest);
+      background: var(--forest-soft);
+    }
+    .callout.dark-burg {
+      border: 0;
+      background: linear-gradient(135deg, #361B21, #4B232B);
+      color: #F6F5F0;
+    }
+    .callout.dark-burg .en { color: #D9CFD1; }
+
+    /* Interactive Question / Choice Cards */
+    .q-card {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .q-prompt {
+      font-weight: 600;
+      font-size: 16px;
+      margin: 0 0 10px;
+    }
+    .opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .opt-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: transform .1s, border-color .15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--terra); transform: translateY(-1px); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.fx-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+    .opt-btn.fx-ok::after { content: " ✓"; }
+    .opt-btn.fx-bad {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+      color: var(--bad-text);
+    }
+    .opt-btn.fx-bad::after { content: " ✗"; }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 10px;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+    .feedback.bad { background: var(--bad-bg); color: var(--bad-text); border: 1px solid var(--bad-border); }
+
+    /* Tables */
+    .tbl-wrap { overflow-x: auto; margin: 12px 0; }
+    table.conj {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 14.5px;
+    }
+    table.conj th, table.conj td {
+      border: 1px solid var(--border-subtle);
+      padding: 9px 12px;
+      text-align: left;
+    }
+    table.conj th {
+      background: var(--bg-card-inner);
+      font-family: var(--f-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    /* Fill-in inputs */
+    .gap-input {
+      width: 130px;
+      max-width: 100%;
+      border: 0;
+      border-bottom: 3px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px 6px 0 0;
+      text-align: center;
+      margin: 0 4px;
+    }
+    .gap-input.fx-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .gap-input.fx-bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--terra);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-secondary {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--terra); }
+
+    /* Audio / Chunks */
+    .chunk-box {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .chunk-text {
+      font-family: var(--f-display);
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    .chunk-bar {
+      color: var(--terra-text);
+      font-weight: 700;
+      padding: 0 5px;
+    }
+    .audio-btns { display: flex; gap: 6px; flex: none; }
+    .audio-btn {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--forest);
+      background: var(--forest-soft);
+      color: var(--forest-text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .audio-btn:hover { background: var(--forest); color: #fff; }
+    :root.dark .audio-btn:hover { color: #161513; }
+
+    /* Details / Hints */
+    details.hint {
+      margin-top: 10px;
+    }
+    details.hint summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: var(--forest);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      list-style: none;
+    }
+    :root.dark details.hint summary { color: #161513; }
+    details.hint summary::-webkit-details-marker { display: none; }
+    details.hint .hint-body {
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 14px;
+    }
+
+    /* Word-order mini-game */
+    .word-slot {
+      min-height: 52px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 2px dashed var(--border-strong);
+      background: var(--bg-surface);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      min-height: 38px;
+      padding: 6px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .chip.in-slot {
+      background: var(--terra-soft);
+      border-color: var(--terra);
+      color: var(--terra-text);
+    }
+
+    /* Matching mini-game */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) { .match-grid { grid-template-columns: 1fr; } }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-item {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .match-item.selected { border-color: var(--terra); background: var(--terra-soft); }
+    .match-item.matched { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); cursor: default; }
+
+    /* Branching Dialogue */
+    .chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .bubble {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-size: 15px;
+    }
+    .bubble.npc {
+      align-self: flex-start;
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-bottom-left-radius: 4px;
+    }
+    .bubble.user {
+      align-self: flex-end;
+      background: var(--forest);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    :root.dark .bubble.user { color: #161513; }
+    .bubble .speaker {
+      display: block;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      opacity: 0.8;
+      margin-bottom: 3px;
+    }
+
+    /* Checklist */
+    label.ck {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      cursor: pointer;
+    }
+    label.ck input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--terra);
+      flex: none;
+    }
+
+    footer {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 18px 40px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      text-align: center;
+    }
+
+    /* Menú contextual de tildes */
+    .tilde-menu {
+      position: fixed;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: 0 10px 26px rgba(25, 25, 25, 0.16);
+      max-width: calc(100vw - 16px);
+      flex-wrap: wrap;
+    }
+    :root.dark .tilde-menu {
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+    }
+    .tilde-menu.open { display: flex; }
+    .tilde-menu-lbl {
+      font-family: var(--f-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--text-muted);
+      padding: 0 4px 0 2px;
+      user-select: none;
+    }
+    .tilde-btn {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border-stone);
+      background: var(--bg-card-inner);
+      color: var(--text-primary);
+      font-family: var(--f-body);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      transition: background .12s, border-color .12s, transform .08s;
+    }
+    .tilde-btn:hover {
+      background: var(--terra-soft);
+      border-color: var(--terra);
+      color: var(--terra-text);
+      transform: translateY(-1px);
+    }
+    .tilde-btn.shift-on {
+      background: var(--terra);
+      border-color: var(--terra);
+      color: #fff;
+    }
+    .tilde-close {
+      min-width: 28px;
+      height: 34px;
+      padding: 0 6px;
+      border-radius: 9px;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tilde-close:hover { color: var(--text-primary); background: var(--bg-card-inner); }
+  </style>
+</head>
+<body data-lang="both">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="toc-wrap">
+        <button type="button" class="icon-btn" id="tocBtn" aria-label="Menú de la clase" aria-expanded="false" aria-controls="tocMenu">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5.5h14M3 10h14M3 14.5h14"></path></svg>
+        </button>
+        <nav class="toc-menu" id="tocMenu" hidden aria-label="Secciones de la clase">
+          <a class="toc-link" href="#plan"><span>Plan de hoy</span><span class="toc-num">1 min</span></a>
+          <a class="toc-link" href="#s0"><span>0 · Calentamiento oral</span><span class="toc-num">5 min</span></a>
+          <a class="toc-link" href="#sP"><span>P · Los patrones de hoy</span><span class="toc-num">6 min</span></a>
+          <a class="toc-link" href="#s1"><span>1 · El truco</span><span class="toc-num">5 min</span></a>
+          <a class="toc-link" href="#sA"><span>A · Formas y verbos</span><span class="toc-num">5 min</span></a>
+          <a class="toc-link" href="#sB"><span>B · Pronunciación y entonación</span><span class="toc-num">3 min</span></a>
+          <a class="toc-link" href="#sC"><span>C · Fórmulas</span><span class="toc-num">4 min</span></a>
+          <a class="toc-link" href="#sR"><span>R · Otra vez, sin mirar</span><span class="toc-num">3 min</span></a>
+          <a class="toc-link" href="#sJ"><span>★ · Tres minijuegos</span><span class="toc-num">7 min</span></a>
+          <a class="toc-link" href="#sD"><span>4 · Diálogo y producción libre</span><span class="toc-num">11 min</span></a>
+        </nav>
+      </div>
+      <span class="brand-mini">ESPAÑOL · B1 · CLASE 21</span>
+      <span class="score-pill" id="scorePill" aria-live="polite">A la primera: 0 / 0</span>
+      <div class="seg-group" role="group" aria-label="Idioma">
+        <button type="button" class="seg-btn" data-lang-set="es" aria-pressed="false">Solo español</button>
+        <button type="button" class="seg-btn" data-lang-set="both" aria-pressed="true">ES + EN</button>
+      </div>
+      <button type="button" class="pill-btn" id="soundBtn" aria-pressed="true">Sonido: sí</button>
+      <button type="button" class="pill-btn" id="themeBtn" aria-pressed="false">Modo oscuro</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Módulo 4 · Clase 21 · Janique</p>
+      <h1>Condicionales reales: <em>Si + presente + futuro</em></h1>
+      <p class="lede">
+        Expresar condiciones reales y posibles sin mezclar el condicional donde va el futuro.
+        <span lang="en" class="en block-en">Expressing real, likely conditions without mixing conditional where future belongs.</span>
+      </p>
+      <div class="hero-meta">
+        <div><span>Nivel</span><strong>B1 · PCIC</strong></div>
+        <div><span>Duración</span><strong>50 minutos · 10 bloques</strong></div>
+        <div><span>Tu mundo</span><strong>Si me dan el papel, si hay entradas para El Rey León…</strong></div>
+      </div>
+    </header>
+
+    <section class="panel" id="plan">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge forest">★</span>
+          <div><h2>Plan de hoy <span lang="en" class="en">/ Today’s plan</span></h2></div>
+        </div>
+        <span class="cue-pill">⏱ 1 min</span>
+      </div>
+      <p class="sub">
+        Objetivo: dominar «si + presente + futuro» (★ error prioritario n.º 10: si les gusta, lo comprarán, nunca «lo comprarían»).
+        <span lang="en" class="en block-en">Goal: master si + present + future (priority mistake no. 10).</span>
+      </p>
+      <div class="timebar" aria-label="Distribución de los 50 minutos">
+        <a href="#plan" class="c-forest" style="flex:1" title="Plan (1m)">★</a>
+        <a href="#s0" class="c-terra" style="flex:5" title="Calentamiento (5m)">0</a>
+        <a href="#sP" class="c-burg" style="flex:6" title="Patrones (6m)">P</a>
+        <a href="#s1" class="c-forest" style="flex:5" title="El truco (5m)">1</a>
+        <a href="#sA" class="c-terra" style="flex:5" title="Formas (5m)">A</a>
+        <a href="#sB" class="c-burg" style="flex:3" title="Entonación (3m)">B</a>
+        <a href="#sC" class="c-forest" style="flex:4" title="Fórmulas (4m)">C</a>
+        <a href="#sR" class="c-terra" style="flex:3" title="Otra vez (3m)">R</a>
+        <a href="#sJ" class="c-burg" style="flex:7" title="Minijuegos (7m)">★</a>
+        <a href="#sD" class="c-forest" style="flex:11" title="Diálogo y rol (11m)">4</a>
+      </div>
+      <div class="grid-3">
+        <div class="inner-card">
+          <span class="tag terra">Regla 1</span>
+          <p><strong>Intenta sin mirar.</strong> Piensa primero antes de abrir la pista o la tabla. <span lang="en" class="en block-en">Try without looking first.</span></p>
+        </div>
+        <div class="inner-card">
+          <span class="tag forest">Regla 2</span>
+          <p><strong>Cuenta acertar a la primera.</strong> Arriba ves tu marcador en directo. <span lang="en" class="en block-en">Getting it right first time counts.</span></p>
+        </div>
+        <div class="inner-card">
+          <span class="tag amber">Regla 3</span>
+          <p><strong>Los errores vuelven.</strong> Hoy atacamos el error prioritario n.º 10. <span lang="en" class="en block-en">Today we tackle priority mistake no. 10.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="s0">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge">0</span>
+          <div><h2>Calentamiento oral <span lang="en" class="en">/ Oral warm-up</span></h2></div>
+        </div>
+        <span class="cue-pill">⏱ 5 min · Sin pantalla</span>
+      </div>
+      <p class="sub">
+        Preguntas del profesor sobre el tema de hoy. Responde con frases completas, sin juegos de rol todavía.
+        <span lang="en" class="en block-en">Teacher’s questions on today’s topic. Answer in full sentences, no role-play yet.</span>
+      </p>
+      
+      <div class="q-card"><p class="q-prompt">1. Si te dan un papel en España, ¿qué harás?</p><div class="audio-btns"><button type="button" class="audio-btn" onclick="speak(&#39;Si te dan un papel en España, ¿qué harás?&#39;, 1)">🔊 Escuchar</button></div><details class="hint"><summary>Pista</summary><div class="hint-body">«Si me dan el papel, iré a Madrid enseguida y buscaré un piso.»</div></details></div>
+      <div class="q-card"><p class="q-prompt">2. Si hay entradas para El Rey León este fin de semana, ¿irás?</p><div class="audio-btns"><button type="button" class="audio-btn" onclick="speak(&#39;Si hay entradas para El Rey León este fin de semana, ¿irás?&#39;, 1)">🔊 Escuchar</button></div></div>
+      <div class="q-card"><p class="q-prompt">3. Si llueve mañana en Londres, ¿entrenarás en el gym igualmente?</p><div class="audio-btns"><button type="button" class="audio-btn" onclick="speak(&#39;Si llueve mañana en Londres, ¿entrenarás en el gym igualmente?&#39;, 1)">🔊 Escuchar</button></div></div>
+    
+    </section>
+
+    <section class="panel" id="sP">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge burgundy">P</span>
+          <div><h2>Los patrones de hoy <span lang="en" class="en">/ Today’s patterns</span></h2></div>
+        </div>
+        <span class="cue-pill">⏱ 6 min</span>
+      </div>
+      
+      <div class="grid-3">
+        <div class="inner-card accent-terra"><span class="tag terra">Patrón 1 · ★ La regla de oro</span><h3>Si + presente + futuro</h3><p>Condición real y probable: la cláusula con <strong>si</strong> va en <strong>presente</strong>; el resultado va en <strong>futuro</strong>.</p><ul style="padding-left:18px;margin:8px 0 0"><li><strong>Si les gusta</strong>, lo <strong>comprarán</strong>.</li><li><strong>Si tengo</strong> tiempo, <strong>iré</strong> al gym.</li></ul></div>
+        <div class="inner-card accent-forest"><span class="tag forest">Patrón 2 · Orden libre</span><h3>Resultado primero</h3><p>Puedes invertir el orden sin cambiar los tiempos.</p><ul style="padding-left:18px;margin:8px 0 0"><li><strong>Iremos</strong> al teatro <strong>si hay</strong> entradas.</li><li><strong>Te llamaré si termino</strong> pronto.</li></ul></div>
+        <div class="inner-card accent-amber"><span class="tag amber">Patrón 3 · Rutina / consejo</span><h3>Si + presente + presente / imperativo</h3><p>Para verdades generales o instrucciones directas.</p><ul style="padding-left:18px;margin:8px 0 0"><li><strong>Si</strong> ensayo mucho, <strong>canto</strong> mejor.</li><li><strong>Si</strong> vienes, <strong>avísame</strong>.</li></ul></div>
+      </div>
+      <div class="callout dark-burg"><strong>★ Error prioritario n.º 10: No uses condicional en condiciones reales</strong><p style="margin:6px 0 0">Si la situación es real o probable: «Si les gusta, <s>lo comprarían</s> → <strong>lo comprarán</strong>». Y recuerda: ¡nunca futuro después de <em>si</em> («si <s>tendré</s> → <strong>tengo</strong>»).</p></div>
+    
+    </section>
+
+    <section class="panel" id="s1">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge forest">1</span>
+          <div><h2>El truco <span lang="en" class="en">/ The trick</span></h2></div>
+        </div>
+        <span class="cue-pill">⏱ 5 min</span>
+      </div>
+      <div class="callout forest" style="margin-top:0;margin-bottom:18px"><strong>Truco rápido:</strong> después de <strong>si</strong> (condicional), pon siempre <strong>presente</strong> (nunca futuro). En la otra parte de la frase, si es un plan real, pon <strong>futuro</strong>.</div>
+      <h3 style="font-family:var(--f-display);margin:0 0 10px">Intenta sin mirar (15 frases) <span lang="en" class="en">/ Try without looking</span></h3>
+      <div id="trickQuiz"></div>
+    </section>
+
+    <section class="panel" id="sA">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge">A</span>
+          <div><h2>Formas y verbos <span lang="en" class="en">/ Forms and verbs</span></h2></div>
+        </div>
+        <span class="cue-pill">⏱ 5 min</span>
+      </div>
+      <div class="tbl-wrap"><table class="conj"><thead><tr><th>Condición (si + presente)</th><th>Resultado (futuro)</th></tr></thead><tbody>
+      <tr><td><strong>Si</strong> les <strong>gusta</strong> el espectáculo,</td><td>lo <strong>comprarán</strong>. (★ no «comprarían»)</td></tr>
+      <tr><td><strong>Si me dan</strong> el papel en Madrid,</td><td><strong>haré</strong> la maleta mañana.</td></tr>
+      <tr><td><strong>Si hay</strong> entradas para El Rey León,</td><td><strong>iremos</strong> el sábado.</td></tr>
+      <tr><td><strong>Si no llueve</strong>,</td><td><strong>saldremos</strong> a correr.</td></tr>
+      <tr><td><strong>Si tengo</strong> tiempo libre,</td><td><strong>leeré</strong> mi libro nuevo.</td></tr>
+    </tbody></table></div>
+      <h3 style="font-family:var(--f-display);margin:16px 0 10px">Completa con la forma correcta (15 frases) <span lang="en" class="en">/ Fill in the right form</span></h3>
+      <div id="formsEx" class="inner-card"></div>
+      <div class="action-row">
+        <button type="button" class="btn-primary" id="checkFormsBtn">Comprobar</button>
+        <button type="button" class="btn-secondary" id="resetFormsBtn">Reiniciar</button>
+        <span id="formsStatus" style="font-weight:600"></span>
+      </div>
+    </section>
+
+    <section class="panel" id="sB">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge burgundy">B</span>
+          <div><h2>Pronunciación y entonación <span lang="en" class="en">/ Pronunciation and intonation</span></h2></div>
+        </div>
+        <span class="cue-pill">⏱ 3 min</span>
+      </div>
+      <p class="sub">
+        Lee en bloques haciendo una pequeña pausa en cada barra <span class="chunk-bar">|</span>. Primero escucha, luego repite en voz alta.
+        <span lang="en" class="en block-en">Read in chunks pausing at each bar. Listen first, then repeat aloud.</span>
+      </p>
+      <div id="chunksList"></div>
+    </section>
+
+    <section class="panel" id="sC">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge forest">C</span>
+          <div><h2>Fórmulas (15 frases) <span lang="en" class="en">/ Formulas</span></h2></div>
+        </div>
+        <span class="cue-pill">⏱ 4 min</span>
+      </div>
+      <p class="sub">
+        Frases modelo de tu mundo para automatizar los patrones de hoy.
+        <span lang="en" class="en block-en">Model sentences from your world to make today’s patterns automatic.</span>
+      </p>
+      <div id="formulasEx" class="inner-card"></div>
+      <div class="action-row">
+        <button type="button" class="btn-primary" id="checkFormulasBtn">Comprobar fórmulas</button>
+        <button type="button" class="btn-secondary" id="resetFormulasBtn">Reiniciar</button>
+        <span id="formulasStatus" style="font-weight:600"></span>
+      </div>
+    </section>
+
+    <section class="panel" id="sR">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge">R</span>
+          <div><h2>Otra vez, sin mirar (15 frases) <span lang="en" class="en">/ Again, without looking</span></h2></div>
+        </div>
+        <span class="cue-pill">⏱ 3 min · Banco de errores</span>
+      </div>
+      <p class="sub">
+        Vuelven errores prioritarios de clases anteriores junto con trampas típicas de hoy. Elige la frase correcta.
+        <span lang="en" class="en block-en">Priority mistakes from previous classes come back alongside today’s traps. Pick the right sentence.</span>
+      </p>
+      <div id="mistakeBank"></div>
+    </section>
+
+    <section class="panel" id="sJ">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge burgundy">★</span>
+          <div><h2>Tres minijuegos <span lang="en" class="en">/ Three mini-games</span></h2></div>
+        </div>
+        <span class="cue-pill">⏱ 7 min · 15 frases cada uno</span>
+      </div>
+
+      <div class="inner-card" style="margin-bottom:16px">
+        <span class="tag terra">Minijuego 1</span>
+        <h3>Ordena la frase (15 frases) <span lang="en" class="en">/ Order the sentence</span></h3>
+        <p class="sub">Pulsa las palabras en orden para construir la frase. <span lang="en" class="en">Tap words in order to build the sentence.</span></p>
+        <div id="mg1Container"></div>
+      </div>
+
+      <div class="inner-card" style="margin-bottom:16px">
+        <span class="tag forest">Minijuego 2</span>
+        <h3>Empareja (15 frases) <span lang="en" class="en">/ Match</span></h3>
+        <p class="sub">Pulsa un inicio a la izquierda y su final a la derecha. <span lang="en" class="en">Tap a start on the left and its ending on the right.</span></p>
+        <div class="match-grid" id="mg2Grid">
+          <div class="match-col" id="mg2Left"></div>
+          <div class="match-col" id="mg2Right"></div>
+        </div>
+        <p id="mg2Status" style="margin:10px 0 0;font-weight:600"></p>
+      </div>
+
+      <div class="inner-card">
+        <span class="tag amber">Minijuego 3</span>
+        <h3>Respuesta rápida (15 frases) <span lang="en" class="en">/ Quick-fire</span></h3>
+        <p class="sub">Elige la opción correcta lo más rápido que puedas. <span lang="en" class="en">Pick the right option as fast as you can.</span></p>
+        <div id="mg3Box"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="sD">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-badge forest">4</span>
+          <div><h2>Diálogo ramificado y producción libre <span lang="en" class="en">/ Branching dialogue &amp; free production</span></h2></div>
+        </div>
+        <span class="cue-pill">⏱ 11 min</span>
+      </div>
+
+      <h3 style="font-family:var(--f-display);margin:0 0 8px">Parte A · Diálogo ramificado: «Si me dan el papel en España»</h3>
+      <p class="sub">Elige tu respuesta en cada turno y dila en voz alta. <span lang="en" class="en">Choose your reply at each turn and say it aloud.</span></p>
+      <div class="inner-card" style="margin-bottom:18px">
+        <div class="chat-log" id="chatLog"></div>
+        <div class="opts" id="chatOpts"></div>
+        <div class="action-row" style="margin-top:10px">
+          <button type="button" class="btn-secondary" id="restartChatBtn">Reiniciar diálogo</button>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--f-display);margin:0 0 8px">Parte B · Producción libre con rol</h3>
+      
+      <p><strong>Situación:</strong> Planeas con un amigo qué haréis según lo que pase esta semana (audición, entradas para El Rey León, clima en Londres).</p>
+      <ul>
+        <li><strong>Rol A (Amigo):</strong> propone condiciones con <em>si + presente</em> («Si hay entradas…», «Si llueve…»).</li>
+        <li><strong>Rol B (Janique):</strong> responde con <strong>futuro</strong> (sin usar condicional en situaciones reales).</li>
+      </ul>
+    
+      <div style="margin-top:12px">
+        
+      <label class="chk"><input type="checkbox"><span>He usado siempre <strong>presente</strong> después de <em>si</em>.</span></label>
+      <label class="chk"><input type="checkbox"><span>He usado <strong>futuro</strong> (no condicional) para el resultado real.</span></label>
+      <label class="chk"><input type="checkbox"><span>He evitado el error n.º 10 («si les gusta, lo comprarán»).</span></label>
+    
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Clase 21 · Programa B1 de Janique
+    <span lang="en" class="en block-en">Class 21 · Janique’s B1 programme</span>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const soundBtn = document.getElementById('soundBtn');
+    const tocBtn = document.getElementById('tocBtn');
+    const tocMenu = document.getElementById('tocMenu');
+    let soundOn = true;
+
+    themeBtn.addEventListener('click', () => {
+      const dark = root.classList.toggle('dark');
+      themeBtn.setAttribute('aria-pressed', String(dark));
+      themeBtn.textContent = dark ? 'Modo claro' : 'Modo oscuro';
+    });
+
+    soundBtn.addEventListener('click', () => {
+      soundOn = !soundOn;
+      soundBtn.setAttribute('aria-pressed', String(soundOn));
+      soundBtn.textContent = soundOn ? 'Sonido: sí' : 'Sonido: no';
+    });
+
+    document.querySelectorAll('[data-lang-set]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.langSet;
+        document.body.setAttribute('data-lang', lang);
+        document.querySelectorAll('[data-lang-set]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      });
+    });
+
+    tocBtn.addEventListener('click', () => {
+      const open = !tocMenu.hidden;
+      tocMenu.hidden = open;
+      tocBtn.setAttribute('aria-expanded', String(!open));
+    });
+    tocMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      tocMenu.hidden = true;
+      tocBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    let audioCtx = null;
+    function tone(ok) {
+      if (!soundOn) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'sine';
+        o.frequency.value = ok ? 660 : 220;
+        g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + 0.19);
+      } catch (e) {}
+    }
+
+    function speak(text, rate = 1) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text.replace(/\|/g, ','));
+      u.lang = 'es-ES';
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    let firstTotal = 0, firstOk = 0;
+    const seenQuestions = new Set();
+    function recordFirstTry(qId, isOk) {
+      if (seenQuestions.has(qId)) return;
+      seenQuestions.add(qId);
+      firstTotal++;
+      if (isOk) firstOk++;
+      document.getElementById('scorePill').textContent = `A la primera: ${firstOk} / ${firstTotal}`;
+    }
+
+    function norm(s) {
+      return (s || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    const trickItems = [{"id": "t1", "q": "Si les gusta el proyecto, lo ___ (comprar).", "opts": ["comprarán", "comprarían", "compran"], "ans": "comprarán", "exp": "★ Error 10: condición real → si + presente + FUTURO (comprarán)."}, {"id": "t2", "q": "Si ___ (tener, yo) tiempo, iré a Desigual.", "opts": ["tengo", "tendré", "tenía"], "ans": "tengo", "exp": "Después de SI nunca va futuro → TENGO."}, {"id": "t3", "q": "Si me dan el papel, ___ (celebrar, nosotros) con una cena.", "opts": ["celebraremos", "celebraríamos", "celebramos"], "ans": "celebraremos", "exp": "Condición real → futuro CELEBRAREMOS."}, {"id": "t4", "q": "Si ___ (haber) entradas para El Rey León, las compraré.", "opts": ["hay", "habrá", "haya"], "ans": "hay", "exp": "Después de SI → presente HAY."}, {"id": "t5", "q": "Te llamaré si ___ (terminar, yo) el ensayo antes de las ocho.", "opts": ["termino", "terminaré", "terminaría"], "ans": "termino", "exp": "Después de SI → presente TERMINO."}, {"id": "t6", "q": "Si entrenas Hyrox tres veces, ___ (mejorar) rápido.", "opts": ["mejorarás", "mejorarías", "mejorabas"], "ans": "mejorarás", "exp": "Resultado real en futuro → MEJORARÁS."}, {"id": "t7", "q": "Si mi novio ___ (volver) pronto de viaje, cenaremos fuera.", "opts": ["vuelve", "volverá", "volvió"], "ans": "vuelve", "exp": "Después de SI → presente VUELVE."}, {"id": "t8", "q": "Iremos a Gran Canaria si ___ (encontrar) buenos vuelos.", "opts": ["encontramos", "encontraremos", "encontraríamos"], "ans": "encontramos", "exp": "Después de SI → presente ENCONTRAMOS."}, {"id": "t9", "q": "Si no estudias la letra, la ___ (olvidar) en el escenario.", "opts": ["olvidarás", "olvidarías", "olvidaste"], "ans": "olvidarás", "exp": "Condición real → futuro OLVIDARÁS."}, {"id": "t10", "q": "Si ___ (hacer) buen tiempo, iremos a la playa.", "opts": ["hace", "hará", "haría"], "ans": "hace", "exp": "Después de SI → presente HACE."}, {"id": "t11", "q": "Si lees ese libro, te ___ (encantar).", "opts": ["encantará", "encantaría", "encanta"], "ans": "encantará", "exp": "Resultado real → futuro ENCANTARÁ."}, {"id": "t12", "q": "Si ___ (poder, tú) venir, avísame hoy.", "opts": ["puedes", "podrás", "pudieras"], "ans": "puedes", "exp": "Después de SI → presente PUEDES."}, {"id": "t13", "q": "Si compran el perfume hoy, ___ (tener) un descuento.", "opts": ["tendrán", "tendrían", "tienen"], "ans": "tendrán", "exp": "Resultado real → futuro TENDRÁN."}, {"id": "t14", "q": "Si no ___ (descansar, tú), estarás cansada mañana.", "opts": ["descansas", "descansarás", "descansabas"], "ans": "descansas", "exp": "Después de SI → presente DESCANSAS."}, {"id": "t15", "q": "Si el festival sale bien, nos ___ (invitar) otra vez.", "opts": ["invitarán", "invitarían", "invitan"], "ans": "invitarán", "exp": "Resultado real → futuro INVITARÁN."}];
+    const trickQuiz = document.getElementById('trickQuiz');
+    trickItems.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.innerHTML = `<p class="q-prompt">${idx + 1}. ${item.q}</p><div class="opts"></div><div class="feedback"></div>`;
+      const optsDiv = card.querySelector('.opts');
+      const fb = card.querySelector('.feedback');
+      item.opts.forEach(opt => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn';
+        b.textContent = opt;
+        b.addEventListener('click', () => {
+          const ok = opt === item.ans;
+          recordFirstTry(item.id, ok);
+          tone(ok);
+          optsDiv.querySelectorAll('button').forEach(x => {
+            x.classList.remove('fx-ok', 'fx-bad');
+            if (x.textContent === item.ans && ok) x.classList.add('fx-ok');
+          });
+          b.classList.add(ok ? 'fx-ok' : 'fx-bad');
+          fb.className = 'feedback show ' + (ok ? 'ok' : 'bad');
+          fb.textContent = (ok ? '¡Bien! ' : 'Prueba otra vez. ') + (ok ? item.exp : 'Revisa la regla en «Los patrones de hoy».');
+        });
+        optsDiv.appendChild(b);
+      });
+      trickQuiz.appendChild(card);
+    });
+
+    const formsData = [{"pre": "Si les gusta, lo ", "ans": "comprarán", "post": " (comprar, ellos)."}, {"pre": "Si ", "ans": "tengo", "post": " (tener, yo) tiempo, iré al gym."}, {"pre": "Si me ", "ans": "dan", "post": " (dar, ellos) el papel, viajaré a España."}, {"pre": "Si hay entradas, ", "ans": "iremos", "post": " (ir, nosotros) a ver El Rey León."}, {"pre": "Si ", "ans": "llueve", "post": " (llover) en Londres, cogeré el metro."}, {"pre": "Te ", "ans": "llamaré", "post": " (llamar, yo) si salgo temprano."}, {"pre": "Si ", "ans": "ensayas", "post": " (ensayar, tú) la canción, saldrá perfecta."}, {"pre": "Si mi novio ", "ans": "viene", "post": " (venir) el viernes, cocinaremos juntos."}, {"pre": "Si no ", "ans": "encuentro", "post": " (encontrar, yo) el guion, pediré una copia."}, {"pre": "Si vais a Cortefiel, ", "ans": "veréis", "post": " (ver, vosotros) abrigos preciosos."}, {"pre": "Si el director ", "ans": "dice", "post": " (decir) que sí, empezaremos el lunes."}, {"pre": "Si entrenas fuerte, ", "ans": "harás", "post": " (hacer, tú) un gran Hyrox."}, {"pre": "Si ", "ans": "hace", "post": " (hacer) sol en Canarias, iremos al mar."}, {"pre": "Si ", "ans": "escribes", "post": " (escribir, tú) ese poema, lo leeré hoy."}, {"pre": "Si nos ", "ans": "preparan", "post": " (preparar, ellos) bien, ganaremos el premio."}];
+    const formsEx = document.getElementById('formsEx');
+    formsData.forEach((row, i) => {
+      const p = document.createElement('p');
+      p.style.margin = '10px 0';
+      p.innerHTML = `${i + 1}. ${row.pre}<input type="text" class="gap-input" data-idx="${i}" aria-label="Hueco ${i + 1}" autocomplete="off" />${row.post}`;
+      formsEx.appendChild(p);
+    });
+
+    document.getElementById('checkFormsBtn').addEventListener('click', () => {
+      let okCount = 0;
+      formsEx.querySelectorAll('input').forEach(inp => {
+        const i = Number(inp.dataset.idx);
+        const ok = norm(inp.value) === norm(formsData[i].ans);
+        recordFirstTry('f_' + i, ok);
+        inp.classList.remove('fx-ok', 'fx-bad');
+        inp.classList.add(ok ? 'fx-ok' : 'fx-bad');
+        if (ok) okCount++;
+      });
+      tone(okCount === formsData.length);
+      document.getElementById('formsStatus').textContent = `${okCount} / ${formsData.length} correctas`;
+    });
+
+    document.getElementById('resetFormsBtn').addEventListener('click', () => {
+      formsEx.querySelectorAll('input').forEach(inp => { inp.value = ''; inp.classList.remove('fx-ok', 'fx-bad'); });
+      document.getElementById('formsStatus').textContent = '';
+    });
+
+    const chunks = ["Si les gusta la propuesta | lo comprarán esta misma semana.", "Si me dan el papel en España | empezaré a preparar la maleta mañana.", "Si hay entradas para El Rey León | iremos juntas al teatro el sábado.", "Si termino el ensayo pronto | pasaré por el gimnasio antes de cenar."];
+    const chunksList = document.getElementById('chunksList');
+    chunks.forEach(c => {
+      const div = document.createElement('div');
+      div.className = 'chunk-box';
+      const htmlText = c.replace(/\|/g, '<span class="chunk-bar">|</span>');
+      div.innerHTML = `
+        <div class="chunk-text">${htmlText}</div>
+        <div class="audio-btns">
+          <button type="button" class="audio-btn">🔊 Normal</button>
+          <button type="button" class="audio-btn">🐢 Despacio</button>
+        </div>`;
+      const btns = div.querySelectorAll('button');
+      btns[0].addEventListener('click', () => speak(c, 1));
+      btns[1].addEventListener('click', () => speak(c, 0.72));
+      chunksList.appendChild(div);
+    });
+
+    const formulasData = [{"pre": "Si les gusta la obra, la ", "ans": "verán", "post": " (ver, ellos) dos veces."}, {"pre": "Si ", "ans": "puedo", "post": " (poder, yo), iré a Gran Canaria en diciembre."}, {"pre": "Te ", "ans": "enviaré", "post": " (enviar, yo) el audio si grabo la canción hoy."}, {"pre": "Si no ", "ans": "hay", "post": " (haber) tráfico, llegaré puntual al teatro."}, {"pre": "Si ", "ans": "compras", "post": " (comprar, tú) ese perfume, te durará meses."}, {"pre": "Si el público ", "ans": "aplaude", "post": " (aplaudir) mucho, cantaremos otra."}, {"pre": "Si ", "ans": "vamos", "post": " (ir, nosotros) a Madrid, visitaremos el centro."}, {"pre": "Si me ", "ans": "preguntan", "post": " (preguntar) en la entrevista, responderé en español."}, {"pre": "Si ", "ans": "tienes", "post": " (tener, tú) dudas, escríbeme un mensaje."}, {"pre": "Si ella ", "ans": "quiere", "post": " (querer), ensayaremos juntas mañana."}, {"pre": "Si no ", "ans": "duermo", "post": " (dormir, yo) ocho horas, no tendré voz."}, {"pre": "Si ", "ans": "salimos", "post": " (salir, nosotros) a tiempo, cenaremos cerca."}, {"pre": "Si te ", "ans": "pones", "post": " (poner, tú) ese vestido, irás guapísima."}, {"pre": "Si ", "ans": "hacemos", "post": " (hacer, nosotros) un buen papel, nos llamarán."}, {"pre": "Si ", "ans": "llegan", "post": " (llegar, ellos) pronto, empezaremos la reunión."}];
+    const formulasEx = document.getElementById('formulasEx');
+    formulasData.forEach((row, i) => {
+      const p = document.createElement('p');
+      p.style.margin = '10px 0';
+      p.innerHTML = `${i + 1}. ${row.pre}<input type="text" class="gap-input" data-idx="${i}" aria-label="Fórmula ${i + 1}" autocomplete="off" />${row.post}`;
+      formulasEx.appendChild(p);
+    });
+    document.getElementById('checkFormulasBtn').addEventListener('click', () => {
+      let okCount = 0;
+      formulasEx.querySelectorAll('input').forEach(inp => {
+        const i = Number(inp.dataset.idx);
+        const ok = norm(inp.value) === norm(formulasData[i].ans);
+        recordFirstTry('fm_' + i, ok);
+        inp.classList.remove('fx-ok', 'fx-bad');
+        inp.classList.add(ok ? 'fx-ok' : 'fx-bad');
+        if (ok) okCount++;
+      });
+      tone(okCount === formulasData.length);
+      document.getElementById('formulasStatus').textContent = `${okCount} / ${formulasData.length} correctas`;
+    });
+    document.getElementById('resetFormulasBtn').addEventListener('click', () => {
+      formulasEx.querySelectorAll('input').forEach(inp => { inp.value = ''; inp.classList.remove('fx-ok', 'fx-bad'); });
+      document.getElementById('formulasStatus').textContent = '';
+    });
+
+    const mistakeItems = [{"id": "r1", "tag": "★ Error 10 · Condicional real", "a": "Si les gusta, lo comprarían.", "b": "Si les gusta, lo comprarán.", "ok": 1, "exp": "Condición real → si + presente + FUTURO."}, {"id": "r2", "tag": "★ Error 10 · Futuro tras si", "a": "Si tendré tiempo, iré al gym.", "b": "Si tengo tiempo, iré al gym.", "ok": 1, "exp": "Nunca futuro después de SI → si TENGO."}, {"id": "r3", "tag": "★ Error 10 · Real", "a": "Si me dan el papel, viajaré a Madrid.", "b": "Si me dan el papel, viajaría a Madrid.", "ok": 0, "exp": "Condición real → VIAJARÉ."}, {"id": "r4", "tag": "★ Error 9 · Duración", "a": "Entreno aquí desde hace un año.", "b": "Entreno aquí por un año.", "ok": 0, "exp": "Duración abierta → DESDE HACE."}, {"id": "r5", "tag": "★ Error 7 · Por / Para", "a": "Trabajo para una productora.", "b": "Trabajo por una productora.", "ok": 0, "exp": "Empleador → PARA."}, {"id": "r6", "tag": "★ Error 10 · Presente tras si", "a": "Si habrá entradas, las compro.", "b": "Si hay entradas, las compraré.", "ok": 1, "exp": "Si + presente (HAY) + futuro (COMPRARÉ)."}, {"id": "r7", "tag": "★ Error 4 · Negativos", "a": "No hay nadie en el camerino.", "b": "No hay alguien en el camerino.", "ok": 0, "exp": "Negación → NADIE."}, {"id": "r8", "tag": "★ Error 2 · Tampoco", "a": "No fui y mi novio tampoco.", "b": "No fui y mi novio también.", "ok": 0, "exp": "Negación → TAMPOCO."}, {"id": "r9", "tag": "★ Error 10 · Orden invertido", "a": "Iremos si hace buen tiempo.", "b": "Iríamos si hace buen tiempo.", "ok": 0, "exp": "Si hace (real) → IREMOS."}, {"id": "r10", "tag": "★ Error 3 · Participio", "a": "Ya he hecho los deberes.", "b": "Ya he hado los deberes.", "ok": 0, "exp": "Hacer → HECHO."}, {"id": "r11", "tag": "★ Error 8 · Perfecto/Indefinido", "a": "Llegó en 2010.", "b": "Ha llegado en 2010.", "ok": 0, "exp": "Fecha cerrada → LLEGÓ."}, {"id": "r12", "tag": "★ Error 6 · Ser/Estar pasado", "a": "Cuando era niña bailaba mucho.", "b": "Cuando estaba niña bailaba mucho.", "ok": 0, "exp": "Etapa de la vida → ERA."}, {"id": "r13", "tag": "★ Error 10 · Real", "a": "Si llueve, cogeré un taxi.", "b": "Si llueve, cogería un taxi.", "ok": 0, "exp": "Condición real → COGERÉ."}, {"id": "r14", "tag": "★ Error 5 · Persona", "a": "Ella trabajó ayer por la tarde.", "b": "Ella trabajé ayer por la tarde.", "ok": 0, "exp": "Ella → TRABAJÓ."}, {"id": "r15", "tag": "★ Error 1 · Gerundio", "a": "Estamos leyendo el texto.", "b": "Están leer el texto.", "ok": 0, "exp": "Estamos leyendo."}];
+    const mistakeBank = document.getElementById('mistakeBank');
+    mistakeItems.forEach(m => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.innerHTML = `<span class="tag terra">${m.tag}</span><div class="opts"></div><div class="feedback"></div>`;
+      const opts = card.querySelector('.opts');
+      const fb = card.querySelector('.feedback');
+      [m.a, m.b].forEach((txt, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn';
+        b.textContent = txt;
+        b.addEventListener('click', () => {
+          const isOk = idx === m.ok;
+          recordFirstTry(m.id, isOk);
+          tone(isOk);
+          opts.querySelectorAll('button').forEach(x => x.classList.remove('fx-ok', 'fx-bad'));
+          b.classList.add(isOk ? 'fx-ok' : 'fx-bad');
+          fb.className = 'feedback show ' + (isOk ? 'ok' : 'bad');
+          fb.textContent = (isOk ? '¡Exacto! ' : 'Casi. ') + m.exp;
+        });
+        opts.appendChild(b);
+      });
+      mistakeBank.appendChild(card);
+    });
+
+    const mg1Sentences = [{"id": "o1", "words": ["Si", "les", "gusta", "el", "espectáculo,", "lo", "comprarán."], "shuffled": ["comprarán.", "el", "gusta", "Si", "lo", "espectáculo,", "les"]}, {"id": "o2", "words": ["Si", "me", "dan", "el", "papel,", "iré", "a", "España."], "shuffled": ["España.", "dan", "iré", "Si", "el", "a", "papel,", "me"]}, {"id": "o3", "words": ["Si", "hay", "entradas,", "veremos", "El", "Rey", "León."], "shuffled": ["León.", "hay", "veremos", "Si", "Rey", "entradas,", "El"]}, {"id": "o4", "words": ["Si", "tengo", "tiempo,", "entrenaré", "en", "el", "gimnasio."], "shuffled": ["gimnasio.", "tengo", "entrenaré", "Si", "el", "en", "tiempo,"]}, {"id": "o5", "words": ["Te", "llamaré", "si", "termino", "el", "ensayo", "pronto."], "shuffled": ["pronto.", "llamaré", "el", "Te", "termino", "ensayo", "si"]}, {"id": "o6", "words": ["Si", "llueve", "mañana,", "cogeremos", "el", "metro."], "shuffled": ["metro.", "llueve", "cogeremos", "Si", "el", "mañana,"]}, {"id": "o7", "words": ["Si", "vienes", "a", "Madrid,", "cenaremos", "juntas."], "shuffled": ["juntas.", "vienes", "cenaremos", "Si", "Madrid,", "a"]}, {"id": "o8", "words": ["Si", "ensayas", "mucho,", "cantarás", "con", "mucha", "seguridad."], "shuffled": ["seguridad.", "ensayas", "cantarás", "Si", "mucha", "con", "mucho,"]}, {"id": "o9", "words": ["Si", "mi", "novio", "vuelve", "hoy,", "saldremos", "a", "pasear."], "shuffled": ["pasear.", "novio", "saldremos", "Si", "hoy,", "a", "vuelve", "mi"]}, {"id": "o10", "words": ["Si", "lees", "este", "libro,", "te", "encantará", "la", "historia."], "shuffled": ["historia.", "lees", "encantará", "Si", "la", "te", "libro,", "este"]}, {"id": "o11", "words": ["Compraremos", "el", "perfume", "si", "tiene", "buen", "precio."], "shuffled": ["precio.", "el", "tiene", "Compraremos", "buen", "si", "perfume"]}, {"id": "o12", "words": ["Si", "hace", "sol,", "iremos", "a", "la", "playa", "en", "Canarias."], "shuffled": ["Canarias.", "hace", "iremos", "Si", "en", "la", "playa", "a", "sol,"]}, {"id": "o13", "words": ["Si", "no", "descansas,", "estarás", "cansada", "en", "la", "función."], "shuffled": ["función.", "no", "estarás", "Si", "la", "en", "cansada", "descansas,"]}, {"id": "o14", "words": ["Si", "el", "director", "acepta,", "empezaremos", "el", "lunes."], "shuffled": ["lunes.", "director", "empezaremos", "Si", "el", "acepta,", "el"]}, {"id": "o15", "words": ["Si", "estudias", "español,", "hablarás", "con", "mucha", "fluidez."], "shuffled": ["fluidez.", "estudias", "hablarás", "Si", "mucha", "con", "español,"]}];
+    const mg1Container = document.getElementById('mg1Container');
+    mg1Sentences.forEach((s, idx) => {
+      const wrap = document.createElement('div');
+      wrap.style.marginBottom = '16px';
+      wrap.innerHTML = `
+        <p style="font-weight:600;margin:0 0 6px">Frase ${idx + 1}:</p>
+        <div class="word-slot" aria-label="Tu frase ${idx + 1}"></div>
+        <div class="word-bank"></div>
+        <div class="action-row" style="margin-top:6px">
+          <button type="button" class="btn-secondary check-o">Comprobar</button>
+          <button type="button" class="btn-secondary reset-o">Limpiar</button>
+          <span class="o-msg" style="font-weight:600"></span>
+        </div>`;
+      const slot = wrap.querySelector('.word-slot');
+      const bank = wrap.querySelector('.word-bank');
+      const msg = wrap.querySelector('.o-msg');
+
+      function renderChips() {
+        bank.innerHTML = '';
+        s.shuffled.forEach(w => {
+          const c = document.createElement('button');
+          c.type = 'button';
+          c.className = 'chip';
+          c.textContent = w;
+          c.addEventListener('click', () => {
+            if (c.parentElement === bank) {
+              c.classList.add('in-slot');
+              slot.appendChild(c);
+            } else {
+              c.classList.remove('in-slot');
+              bank.appendChild(c);
+            }
+          });
+          bank.appendChild(c);
+        });
+      }
+      renderChips();
+
+      wrap.querySelector('.check-o').addEventListener('click', () => {
+        const built = Array.from(slot.querySelectorAll('.chip')).map(c => c.textContent).join(' ');
+        const target = s.words.join(' ');
+        const ok = built === target;
+        recordFirstTry(s.id, ok);
+        tone(ok);
+        msg.textContent = ok ? '✓ ¡Perfecto!' : '✗ Revisa el orden.';
+        msg.style.color = ok ? 'var(--ok-text)' : 'var(--bad-text)';
+      });
+      wrap.querySelector('.reset-o').addEventListener('click', () => {
+        slot.innerHTML = '';
+        msg.textContent = '';
+        renderChips();
+      });
+      mg1Container.appendChild(wrap);
+    });
+
+    const pairs = [{"id": 1, "l": "Si les gusta la idea,", "r": "lo comprarán enseguida."}, {"id": 2, "l": "Si me dan el papel,", "r": "viajaré a Madrid el mes que viene."}, {"id": 3, "l": "Si hay entradas para El Rey León,", "r": "iremos este sábado."}, {"id": 4, "l": "Si tengo tiempo hoy,", "r": "entrenaré Hyrox una hora."}, {"id": 5, "l": "Te llamaré por teléfono", "r": "si salgo pronto del ensayo."}, {"id": 6, "l": "Si llueve en Londres,", "r": "cogeré el metro al teatro."}, {"id": 7, "l": "Si vamos a Gran Canaria,", "r": "visitaremos a toda la familia."}, {"id": 8, "l": "Si lees el guion hoy,", "r": "lo sabrás de memoria mañana."}, {"id": 9, "l": "Si mi novio vuelve pronto,", "r": "cenaremos en el centro."}, {"id": 10, "l": "Si compras ese abrigo,", "r": "lo usarás todo el invierno."}, {"id": 11, "l": "Si ensayamos bien la escena,", "r": "saldrá perfecta en directo."}, {"id": 12, "l": "Si hace buen tiempo,", "r": "correremos por el parque."}, {"id": 13, "l": "Si te pones ese perfume,", "r": "todos te preguntarán cuál es."}, {"id": 14, "l": "Si no hay tráfico,", "r": "llegaré puntual a la entrevista."}, {"id": 15, "l": "Si practicamos cada día,", "r": "hablaremos con mucha soltura."}];
+    const rightShuffled = [...pairs].sort(() => Math.random() - 0.5);
+    const mg2Left = document.getElementById('mg2Left');
+    const mg2Right = document.getElementById('mg2Right');
+    const mg2Status = document.getElementById('mg2Status');
+    let selLeft = null, matchedCount = 0;
+
+    pairs.forEach(p => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'match-item'; b.textContent = p.l; b.dataset.id = p.id;
+      b.addEventListener('click', () => {
+        if (b.classList.contains('matched')) return;
+        mg2Left.querySelectorAll('.match-item').forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected');
+        selLeft = b;
+      });
+      mg2Left.appendChild(b);
+    });
+
+    rightShuffled.forEach(p => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'match-item'; b.textContent = p.r; b.dataset.id = p.id;
+      b.addEventListener('click', () => {
+        if (!selLeft || b.classList.contains('matched')) return;
+        const ok = selLeft.dataset.id === b.dataset.id;
+        tone(ok);
+        if (ok) {
+          selLeft.classList.remove('selected');
+          selLeft.classList.add('matched');
+          b.classList.add('matched');
+          selLeft = null;
+          matchedCount++;
+          mg2Status.textContent = matchedCount === pairs.length ? '✓ ¡Todas emparejadas!' : `Parejas: ${matchedCount} / ${pairs.length}`;
+        } else {
+          mg2Status.textContent = '✗ Esa pareja no encaja, prueba otra.';
+        }
+      });
+      mg2Right.appendChild(b);
+    });
+
+    const rfItems = [{"q": "Si les gusta, lo comprarán.", "ans": "FUTURO (resultado real)"}, {"q": "Si tengo tiempo...", "ans": "PRESENTE (tras si)"}, {"q": "Si tendré tiempo...", "ans": "ERROR (si + futuro)"}, {"q": "Si les gusta, lo comprarían.", "ans": "ERROR (condicional en real)"}, {"q": "Si hay entradas, iremos.", "ans": "FUTURO (resultado real)"}, {"q": "Si me dan el papel...", "ans": "PRESENTE (tras si)"}, {"q": "Si vendrá mi novio...", "ans": "ERROR (si + futuro)"}, {"q": "Si llueve, cogería un taxi.", "ans": "ERROR (condicional en real)"}, {"q": "Si ensayas, cantarás mejor.", "ans": "FUTURO (resultado real)"}, {"q": "Si hace sol mañana...", "ans": "PRESENTE (tras si)"}, {"q": "Si habrá mucha gente...", "ans": "ERROR (si + futuro)"}, {"q": "Si estudio, aprobaría.", "ans": "ERROR (condicional en real)"}, {"q": "Te llamaré si termino pronto.", "ans": "FUTURO (resultado real)"}, {"q": "Si vuelves a España...", "ans": "PRESENTE (tras si)"}, {"q": "Si me invitan, iría seguro.", "ans": "ERROR (condicional en real)"}];
+    let rfIdx = 0, rfScore = 0;
+    const mg3Box = document.getElementById('mg3Box');
+    function renderRF() {
+      if (rfIdx >= rfItems.length) {
+        mg3Box.innerHTML = `<p style="font-weight:700">¡Ronda terminada! Aciertos: ${rfScore} / ${rfItems.length}</p>
+          <button type="button" class="btn-secondary" id="rfRestart">Jugar otra vez</button>`;
+        document.getElementById('rfRestart').addEventListener('click', () => { rfIdx = 0; rfScore = 0; renderRF(); });
+        return;
+      }
+      const item = rfItems[rfIdx];
+      mg3Box.innerHTML = `
+        <p style="font-family:var(--f-mono);font-size:12px;color:var(--text-muted);margin:0 0 6px">Pregunta ${rfIdx + 1} de ${rfItems.length} · Puntos: ${rfScore}</p>
+        <p class="q-prompt">${item.q}</p>
+        <div class="opts"><button type="button" class="opt-btn" data-v="PRESENTE (tras si)">PRESENTE (tras si)</button>
+<button type="button" class="opt-btn" data-v="FUTURO (resultado real)">FUTURO (resultado real)</button>
+<button type="button" class="opt-btn" data-v="ERROR (si + futuro)">ERROR (si + futuro)</button>
+<button type="button" class="opt-btn" data-v="ERROR (condicional en real)">ERROR (condicional en real)</button></div>`;
+      mg3Box.querySelectorAll('.opt-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          const ok = b.dataset.v === item.ans;
+          recordFirstTry('rf_' + rfIdx, ok);
+          tone(ok);
+          if (ok) rfScore++;
+          rfIdx++;
+          renderRF();
+        });
+      });
+    }
+    renderRF();
+
+    const chatNodes = {"start": {"npc": "¡Hola, Janique! ¿Qué harás si te llaman del casting de Madrid?", "opts": [{"text": "Si me dan el papel, haré la maleta y viajaré a España.", "next": "n2"}, {"text": "Si me llaman para la prueba, ensayaré la canción todo el fin de semana.", "next": "n2"}]}, "n2": {"npc": "¡Genial! Y si vas a Madrid, ¿irás a ver El Rey León también?", "opts": [{"text": "Claro, si hay entradas para el sábado, las compraré enseguida.", "next": "n3"}, {"text": "Si tengo una tarde libre, iré seguro con unos amigos.", "next": "n3"}]}, "n3": {"npc": "¿Y si el ensayo termina tarde hoy, cenarás por aquí?", "opts": [{"text": "Si termino antes de las nueve, cenaremos juntos.", "next": "end"}, {"text": "Si salgo muy tarde, iré directo a casa a descansar.", "next": "end"}]}, "end": {"npc": "Perfecto, ¡avísame cuando salgas del teatro!", "opts": []}};
+    const chatLog = document.getElementById('chatLog');
+    const chatOpts = document.getElementById('chatOpts');
+    function addBubble(who, text) {
+      const b = document.createElement('div');
+      b.className = 'bubble ' + who;
+      b.innerHTML = `<span class="speaker">${who === 'npc' ? 'Marcos' : 'Tú (Janique)'}</span>${text}`;
+      chatLog.appendChild(b);
+    }
+    function runChat(nodeId) {
+      const node = chatNodes[nodeId];
+      addBubble('npc', node.npc);
+      chatOpts.innerHTML = '';
+      node.opts.forEach(o => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn';
+        b.textContent = o.text;
+        b.addEventListener('click', () => {
+          addBubble('user', o.text);
+          speak(o.text, 1);
+          runChat(o.next);
+        });
+        chatOpts.appendChild(b);
+      });
+    }
+    runChat('start');
+    document.getElementById('restartChatBtn').addEventListener('click', () => {
+      chatLog.innerHTML = '';
+      runChat('start');
+    });
+  </script>
+  <div id="tildeMenu" class="tilde-menu" role="toolbar" aria-label="Menú contextual de tildes" aria-hidden="true"></div>
+  <script>
+    (() => {
+      const menu = document.getElementById("tildeMenu");
+      if (!menu) return;
+      const lower = ["á", "é", "í", "ó", "ú", "ü", "ñ", "¿", "¡"];
+      const upper = ["Á", "É", "Í", "Ó", "Ú", "Ü", "Ñ", "¿", "¡"];
+      let activeInput = null;
+      let isUpper = false;
+
+      function isTextInput(el) {
+        if (!el) return false;
+        if (el.tagName === "TEXTAREA") return !el.disabled && !el.readOnly;
+        if (el.tagName === "INPUT") {
+          const t = (el.type || "text").toLowerCase();
+          return (t === "text" || t === "search") && !el.disabled && !el.readOnly;
+        }
+        return false;
+      }
+
+      function renderButtons() {
+        const chars = isUpper ? upper : lower;
+        menu.innerHTML = "";
+        const lbl = document.createElement("span");
+        lbl.className = "tilde-menu-lbl";
+        lbl.textContent = "Tildes";
+        menu.appendChild(lbl);
+
+        chars.forEach(ch => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "tilde-btn";
+          b.textContent = ch;
+          b.setAttribute("aria-label", "Insertar " + ch);
+          b.addEventListener("mousedown", e => e.preventDefault());
+          b.addEventListener("click", () => insertChar(ch));
+          menu.appendChild(b);
+        });
+
+        const shift = document.createElement("button");
+        shift.type = "button";
+        shift.className = "tilde-btn" + (isUpper ? " shift-on" : "");
+        shift.textContent = "⇧";
+        shift.title = "Mayúsculas / Minúsculas";
+        shift.setAttribute("aria-label", "Alternar mayúsculas");
+        shift.setAttribute("aria-pressed", String(isUpper));
+        shift.addEventListener("mousedown", e => e.preventDefault());
+        shift.addEventListener("click", () => {
+          isUpper = !isUpper;
+          renderButtons();
+        });
+        menu.appendChild(shift);
+
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "tilde-close";
+        closeBtn.textContent = "✕";
+        closeBtn.setAttribute("aria-label", "Cerrar menú de tildes");
+        closeBtn.addEventListener("mousedown", e => e.preventDefault());
+        closeBtn.addEventListener("click", hideMenu);
+        menu.appendChild(closeBtn);
+      }
+
+      function insertChar(ch) {
+        if (!activeInput) return;
+        const start = activeInput.selectionStart ?? activeInput.value.length;
+        const end = activeInput.selectionEnd ?? activeInput.value.length;
+        const val = activeInput.value;
+        activeInput.value = val.slice(0, start) + ch + val.slice(end);
+        const pos = start + ch.length;
+        activeInput.focus();
+        if (typeof activeInput.setSelectionRange === "function") {
+          activeInput.setSelectionRange(pos, pos);
+        }
+        activeInput.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+
+      function positionMenu(el, point) {
+        menu.classList.add("open");
+        menu.setAttribute("aria-hidden", "false");
+        const mw = menu.offsetWidth || 360;
+        const mh = menu.offsetHeight || 48;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        let left, top;
+        if (point) {
+          left = point.x;
+          top = point.y - mh - 10;
+          if (top < 72) top = point.y + 14;
+        } else {
+          const r = el.getBoundingClientRect();
+          left = r.left;
+          top = r.top - mh - 8;
+          if (top < 72) top = r.bottom + 8;
+        }
+        left = Math.max(8, Math.min(left, vw - mw - 8));
+        top = Math.max(8, Math.min(top, vh - mh - 8));
+        menu.style.left = left + "px";
+        menu.style.top = top + "px";
+      }
+
+      function showFor(el, point) {
+        activeInput = el;
+        renderButtons();
+        positionMenu(el, point);
+      }
+
+      function hideMenu() {
+        menu.classList.remove("open");
+        menu.setAttribute("aria-hidden", "true");
+      }
+
+      document.addEventListener("focusin", e => {
+        if (isTextInput(e.target)) showFor(e.target);
+      });
+
+      document.addEventListener("contextmenu", e => {
+        if (isTextInput(e.target)) {
+          e.preventDefault();
+          e.target.focus();
+          showFor(e.target, { x: e.clientX, y: e.clientY });
+        }
+      });
+
+      document.addEventListener("mousedown", e => {
+        if (!menu.classList.contains("open")) return;
+        if (menu.contains(e.target) || isTextInput(e.target)) return;
+        hideMenu();
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && menu.classList.contains("open")) {
+          hideMenu();
+        }
+      });
+
+      window.addEventListener("scroll", () => {
+        if (menu.classList.contains("open") && activeInput) {
+          const r = activeInput.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > window.innerHeight) {
+            hideMenu();
+          } else {
+            positionMenu(activeInput);
+          }
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        if (menu.classList.contains("open") && activeInput) {
+          positionMenu(activeInput);
+        }
+      });
+    })();
+  </script>
+
+</body></html>

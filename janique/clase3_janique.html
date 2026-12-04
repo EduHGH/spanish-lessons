@@ -5,7 +5,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <style data-stitch-css-vh="045172f8c912287c===
+  <style data-stitch-css-vh="ecb0ddce36f99bca===
     :root {
       --bg-canvas: #F6F5F0;
       --bg-surface: #FFFFFF;
@@ -767,6 +767,76 @@
       font-size: 13.5px;
       text-align: center;
     }
+
+    /* Menú contextual de tildes */
+    .tilde-menu {
+      position: fixed;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: 0 10px 26px rgba(25, 25, 25, 0.16);
+      max-width: calc(100vw - 16px);
+      flex-wrap: wrap;
+    }
+    :root.dark .tilde-menu {
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+    }
+    .tilde-menu.open { display: flex; }
+    .tilde-menu-lbl {
+      font-family: var(--f-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--text-muted);
+      padding: 0 4px 0 2px;
+      user-select: none;
+    }
+    .tilde-btn {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border-stone);
+      background: var(--bg-card-inner);
+      color: var(--text-primary);
+      font-family: var(--f-body);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      transition: background .12s, border-color .12s, transform .08s;
+    }
+    .tilde-btn:hover {
+      background: var(--terra-soft);
+      border-color: var(--terra);
+      color: var(--terra-text);
+      transform: translateY(-1px);
+    }
+    .tilde-btn.shift-on {
+      background: var(--terra);
+      border-color: var(--terra);
+      color: #fff;
+    }
+    .tilde-close {
+      min-width: 28px;
+      height: 34px;
+      padding: 0 6px;
+      border-radius: 9px;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tilde-close:hover { color: var(--text-primary); background: var(--bg-card-inner); }
   ">
     :root {
       --bg-canvas: #F6F5F0;
@@ -1529,6 +1599,76 @@
       font-size: 13.5px;
       text-align: center;
     }
+
+    /* Menú contextual de tildes */
+    .tilde-menu {
+      position: fixed;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: 0 10px 26px rgba(25, 25, 25, 0.16);
+      max-width: calc(100vw - 16px);
+      flex-wrap: wrap;
+    }
+    :root.dark .tilde-menu {
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+    }
+    .tilde-menu.open { display: flex; }
+    .tilde-menu-lbl {
+      font-family: var(--f-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--text-muted);
+      padding: 0 4px 0 2px;
+      user-select: none;
+    }
+    .tilde-btn {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border-stone);
+      background: var(--bg-card-inner);
+      color: var(--text-primary);
+      font-family: var(--f-body);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      transition: background .12s, border-color .12s, transform .08s;
+    }
+    .tilde-btn:hover {
+      background: var(--terra-soft);
+      border-color: var(--terra);
+      color: var(--terra-text);
+      transform: translateY(-1px);
+    }
+    .tilde-btn.shift-on {
+      background: var(--terra);
+      border-color: var(--terra);
+      color: #fff;
+    }
+    .tilde-close {
+      min-width: 28px;
+      height: 34px;
+      padding: 0 6px;
+      border-radius: 9px;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tilde-close:hover { color: var(--text-primary); background: var(--bg-card-inner); }
   </style>
 </head>
 <body data-lang="both">
@@ -2461,6 +2601,160 @@
       chatLog.innerHTML = '';
       runChat('start');
     });
+  </script>
+  <div id="tildeMenu" class="tilde-menu" role="toolbar" aria-label="Menú contextual de tildes" aria-hidden="true"></div>
+  <script>
+    (() => {
+      const menu = document.getElementById("tildeMenu");
+      if (!menu) return;
+      const lower = ["á", "é", "í", "ó", "ú", "ü", "ñ", "¿", "¡"];
+      const upper = ["Á", "É", "Í", "Ó", "Ú", "Ü", "Ñ", "¿", "¡"];
+      let activeInput = null;
+      let isUpper = false;
+
+      function isTextInput(el) {
+        if (!el) return false;
+        if (el.tagName === "TEXTAREA") return !el.disabled && !el.readOnly;
+        if (el.tagName === "INPUT") {
+          const t = (el.type || "text").toLowerCase();
+          return (t === "text" || t === "search") && !el.disabled && !el.readOnly;
+        }
+        return false;
+      }
+
+      function renderButtons() {
+        const chars = isUpper ? upper : lower;
+        menu.innerHTML = "";
+        const lbl = document.createElement("span");
+        lbl.className = "tilde-menu-lbl";
+        lbl.textContent = "Tildes";
+        menu.appendChild(lbl);
+
+        chars.forEach(ch => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "tilde-btn";
+          b.textContent = ch;
+          b.setAttribute("aria-label", "Insertar " + ch);
+          b.addEventListener("mousedown", e => e.preventDefault());
+          b.addEventListener("click", () => insertChar(ch));
+          menu.appendChild(b);
+        });
+
+        const shift = document.createElement("button");
+        shift.type = "button";
+        shift.className = "tilde-btn" + (isUpper ? " shift-on" : "");
+        shift.textContent = "⇧";
+        shift.title = "Mayúsculas / Minúsculas";
+        shift.setAttribute("aria-label", "Alternar mayúsculas");
+        shift.setAttribute("aria-pressed", String(isUpper));
+        shift.addEventListener("mousedown", e => e.preventDefault());
+        shift.addEventListener("click", () => {
+          isUpper = !isUpper;
+          renderButtons();
+        });
+        menu.appendChild(shift);
+
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "tilde-close";
+        closeBtn.textContent = "✕";
+        closeBtn.setAttribute("aria-label", "Cerrar menú de tildes");
+        closeBtn.addEventListener("mousedown", e => e.preventDefault());
+        closeBtn.addEventListener("click", hideMenu);
+        menu.appendChild(closeBtn);
+      }
+
+      function insertChar(ch) {
+        if (!activeInput) return;
+        const start = activeInput.selectionStart ?? activeInput.value.length;
+        const end = activeInput.selectionEnd ?? activeInput.value.length;
+        const val = activeInput.value;
+        activeInput.value = val.slice(0, start) + ch + val.slice(end);
+        const pos = start + ch.length;
+        activeInput.focus();
+        if (typeof activeInput.setSelectionRange === "function") {
+          activeInput.setSelectionRange(pos, pos);
+        }
+        activeInput.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+
+      function positionMenu(el, point) {
+        menu.classList.add("open");
+        menu.setAttribute("aria-hidden", "false");
+        const mw = menu.offsetWidth || 360;
+        const mh = menu.offsetHeight || 48;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        let left, top;
+        if (point) {
+          left = point.x;
+          top = point.y - mh - 10;
+          if (top < 72) top = point.y + 14;
+        } else {
+          const r = el.getBoundingClientRect();
+          left = r.left;
+          top = r.top - mh - 8;
+          if (top < 72) top = r.bottom + 8;
+        }
+        left = Math.max(8, Math.min(left, vw - mw - 8));
+        top = Math.max(8, Math.min(top, vh - mh - 8));
+        menu.style.left = left + "px";
+        menu.style.top = top + "px";
+      }
+
+      function showFor(el, point) {
+        activeInput = el;
+        renderButtons();
+        positionMenu(el, point);
+      }
+
+      function hideMenu() {
+        menu.classList.remove("open");
+        menu.setAttribute("aria-hidden", "true");
+      }
+
+      document.addEventListener("focusin", e => {
+        if (isTextInput(e.target)) showFor(e.target);
+      });
+
+      document.addEventListener("contextmenu", e => {
+        if (isTextInput(e.target)) {
+          e.preventDefault();
+          e.target.focus();
+          showFor(e.target, { x: e.clientX, y: e.clientY });
+        }
+      });
+
+      document.addEventListener("mousedown", e => {
+        if (!menu.classList.contains("open")) return;
+        if (menu.contains(e.target) || isTextInput(e.target)) return;
+        hideMenu();
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && menu.classList.contains("open")) {
+          hideMenu();
+        }
+      });
+
+      window.addEventListener("scroll", () => {
+        if (menu.classList.contains("open") && activeInput) {
+          const r = activeInput.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > window.innerHeight) {
+            hideMenu();
+          } else {
+            positionMenu(activeInput);
+          }
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        if (menu.classList.contains("open") && activeInput) {
+          positionMenu(activeInput);
+        }
+      });
+    })();
   </script>
 
 
