@@ -1,0 +1,1243 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Clase 6 · 23 de noviembre · Quiero que Taormina respire · Daniela</title><style data-stitch-css-vh="c984bf0d3376b8c4===
+/* ===== Sistema de diseño unificado (tema editorial + accesibilidad) ===== */
+:root{
+  color-scheme:light;
+  --paper:#FAF9F5;--paper-raised:#FFFFFF;--paper-alt:#F0EEE6;--paper-top:#EAE6DA;
+  --ink:#1F1E1D;--ink-soft:#4A4944;--ink-faint:#5F5E58;
+  --line:#E3DFD3;--line-strong:#BDB7A6;--line-card:#E3DFD3;--ctl:#8A8576;
+  --b2:#44679C;--ok:#276B3C;--ok-soft:rgba(47,122,69,.13);
+  --family:#A63D31;--amber:#8A5A00;--pur:#7A5C8E;--lift:0%;
+  --shadow-1:none;
+  --f-display:ui-serif,Georgia,&#34;Times New Roman&#34;,serif;
+  --f-body:system-ui,-apple-system,&#34;Segoe UI&#34;,sans-serif;
+  --f-data:system-ui,-apple-system,&#34;Segoe UI&#34;,sans-serif;
+  --r-sm:8px;--r-md:10px;--r-lg:12px;
+  --accent:#1D784E;--accent-text:#16633F;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme=&#34;light&#34;]){
+  color-scheme:dark;
+  --paper:#262624;--paper-raised:#30302E;--paper-alt:#1F1E1D;--paper-top:#1C1C1A;
+  --ink:#FAF9F5;--ink-soft:#CFCDC4;--ink-faint:#A5A39A;
+  --line:#41403B;--line-strong:#5A5953;--line-card:#41403B;--ctl:#8F8D85;
+  --b2:#8DB1E6;--ok:#94D4A2;--ok-soft:rgba(148,212,162,.16);
+  --family:#F6A596;--amber:#E0B25A;--pur:#C5A2D6;--lift:45%;
+  --accent-text:#72CF9E
+}}
+:root[data-theme=&#34;dark&#34;]{
+  color-scheme:dark;
+  --paper:#262624;--paper-raised:#30302E;--paper-alt:#1F1E1D;--paper-top:#1C1C1A;
+  --ink:#FAF9F5;--ink-soft:#CFCDC4;--ink-faint:#A5A39A;
+  --line:#41403B;--line-strong:#5A5953;--line-card:#41403B;--ctl:#8F8D85;
+  --b2:#8DB1E6;--ok:#94D4A2;--ok-soft:rgba(148,212,162,.16);
+  --family:#F6A596;--amber:#E0B25A;--pur:#C5A2D6;--lift:45%;
+  --accent-text:#72CF9E
+}
+[data-accent]{--accent-soft:color-mix(in srgb,var(--accent) 10%,var(--paper-raised));--accent-line:color-mix(in srgb,var(--accent) 36%,var(--paper-raised))}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:linear-gradient(180deg,var(--paper-top) 0,var(--paper) 420px) fixed,var(--paper);color:var(--ink);font:15px/1.6 var(--f-body)}
+::selection{background:var(--accent-soft)}
+button{font:inherit;color:inherit}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 clamp(16px,4vw,32px) 80px}
+header .wrap{padding-top:36px;padding-bottom:0}
+.eyebrow{font:600 12px var(--f-data);letter-spacing:.07em;text-transform:uppercase;color:var(--accent-text);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+h1{font:600 clamp(30px,5.6vw,46px)/1.08 var(--f-display);letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent-text) 10%,var(--pur));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin:0;color:var(--ink-soft);font-size:16px;max-width:58ch}
+.meta-row{display:flex;flex-wrap:wrap;gap:20px;margin-top:22px;font:600 12px var(--f-data);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-faint)}
+.meta-row strong{display:block;color:var(--ink);font:500 14.5px var(--f-display);letter-spacing:0;text-transform:none;margin-top:3px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--paper) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-block:10px;margin-block:24px 4px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.seg{display:inline-flex;gap:4px;padding:3px;border:1px solid var(--line-strong);border-radius:999px;background:var(--paper-raised)}
+.seg button{border:0;background:transparent;padding:6px 14px;border-radius:999px;font:600 13px var(--f-body);color:var(--ink-soft);cursor:pointer}
+.seg button[aria-pressed=&#34;true&#34;]{background:var(--accent);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 30%,transparent)}
+.bar .btn{margin:0;padding:7px 16px}
+.btn.theme{margin-left:auto}
+section{background:var(--paper-raised);border:1px solid var(--line-card);border-radius:var(--r-lg);box-shadow:var(--shadow-1);margin-top:18px;padding:24px 26px 28px;scroll-margin-top:84px}
+h2{font:600 22px/1.2 var(--f-display);letter-spacing:-.025em;margin:0 0 4px;display:flex;align-items:center;gap:12px}
+h3{font:600 15px var(--f-display);letter-spacing:-.01em;margin:20px 0 6px}
+.num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;font:600 13px var(--f-data);background:var(--accent);color:#fff;letter-spacing:0}
+.sub{color:var(--ink-soft);margin:0 0 14px;font-size:14px}
+.en{color:var(--ink-faint);font-size:.88em;font-style:italic;font-weight:400}
+.cue{font:600 11.5px var(--f-data);color:var(--ink-faint);background:var(--paper-alt);border-radius:999px;padding:1px 9px;margin-left:4px;white-space:nowrap;font-style:normal}
+.note{color:var(--ink-faint);font-size:.9em}
+body[data-lang=&#34;es&#34;] .en{display:none!important}
+.v{color:var(--accent-text);font-weight:600;text-decoration:underline;text-decoration-color:var(--accent-line);text-decoration-thickness:2px;text-underline-offset:3px;font-style:normal}
+.e{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--amber) 28%,transparent) 55%);font-weight:600;font-style:normal}
+.qw{font:600 16px var(--f-display)}
+.pr{display:inline-block;min-width:6em;font-weight:600}
+.row{display:grid;grid-template-columns:120px 1fr;gap:2px 14px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.box{border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:var(--r-md);padding:12px 16px;margin:16px 0;font-size:14.5px}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.strip span{border:1px solid var(--line-strong);border-radius:999px;padding:3px 13px;background:var(--paper-raised);font-size:14px}
+.strip small{color:var(--accent-text);font:600 11px var(--f-data);letter-spacing:.04em;margin-right:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{border:1px solid var(--line-card);background:var(--paper-alt);border-radius:var(--r-md);padding:14px 16px}
+.card h3{margin:0 0 8px;font:600 18px var(--f-display)}
+.card p{margin:5px 0}
+.dlg p{margin:4px 0;padding:7px 14px;border-radius:var(--r-sm)}
+.dlg .a{background:var(--paper-alt)}
+.dlg .b{border:1px solid var(--line-strong)}
+.dlg .a:before,.dlg .b:before{font:600 11px var(--f-data);color:var(--ink-faint);margin-right:6px}
+.dlg .a:before{content:&#34;A&#34;}.dlg .b:before{content:&#34;B&#34;}
+ol.ex{padding:0;margin:8px 0 0;list-style:none;counter-reset:q}
+ol.ex li{counter-increment:q;padding:10px 0;border-top:1px solid var(--line)}
+ol.ex li:before{content:counter(q)&#34;.&#34;;font:600 12px var(--f-data);color:var(--ink-faint);margin-right:8px}
+ol.ex.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+input[type=text],textarea{font:inherit;color:var(--ink);background:var(--paper)}
+input.g{border:0;border-bottom:2px solid var(--line-strong);width:6.5em;text-align:center;padding:2px 6px;border-radius:8px 8px 0 0;background:var(--paper-alt)}
+input.w{border:1px solid var(--line-strong);border-radius:var(--r-sm);width:100%;max-width:440px;padding:7px 12px;display:block;margin-top:6px}
+input.ok{background:var(--ok-soft);border-color:var(--ok)}
+input.bad{background:color-mix(in srgb,var(--family) 12%,var(--paper-raised));border-color:var(--family)}
+input.seen{background:var(--paper-alt);border-color:var(--ink-faint)}
+.sol{display:block;margin:6px 0 0;padding:1px 0 1px 10px;border-left:3px solid currentColor;color:var(--family);font-size:13.5px}
+.sol.tip{color:var(--accent-text)}
+.sol.hint{color:var(--ink-soft)}
+.btn{font:600 13.5px var(--f-body);background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:999px;padding:8px 20px;cursor:pointer;margin:14px 8px 0 0;transition:transform .08s}
+.btn.alt{background:var(--paper-raised);color:var(--ink-soft);border-color:var(--line-strong)}
+.btn.alt:hover{border-color:var(--accent);color:var(--accent-text)}
+.btn:active{transform:scale(.97)}
+.lnk{font:inherit;font-size:13px;color:var(--ink-faint);background:none;border:0;padding:0;margin-top:18px;text-decoration:underline;cursor:pointer;display:block}
+.fb{display:inline-block;margin-left:4px;font-size:13.5px;color:var(--ink-soft)}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;max-width:460px}
+.map div{border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:16px 6px;text-align:center;font-weight:600;background:var(--paper-raised)}
+.map .st{grid-column:1/-1;background:var(--paper-alt);border-style:dashed;padding:8px;color:var(--ink-soft);font-weight:400;font-size:14px}
+details{margin:6px 0 0}
+summary{cursor:pointer;color:var(--accent-text);font:600 12.5px var(--f-data);letter-spacing:.02em}
+.ex details p{margin:4px 0 0;padding-left:12px;border-left:3px solid var(--line-strong)}
+details.ref{margin:18px 0 0;border:1px dashed var(--accent-line);border-radius:var(--r-md);padding:2px 16px 12px;background:var(--accent-soft)}
+details.ref&gt;summary{padding:8px 0}
+input.seen{background:var(--paper-alt);border-color:var(--ink-faint)}
+details.ref[data-lock]:not([data-u])&gt;summary{color:var(--ink-faint);cursor:not-allowed}
+details.ref[data-lock].hid{display:none}
+section.pre .cv,section.pre&gt;button[data-cover]{display:none}
+.cvmsg{display:none}
+section.cov .cv{display:none}
+section.cov .cvmsg{display:block}
+label.ck{display:block;padding:5px 0;cursor:pointer}
+textarea{width:100%;border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:9px 12px;min-height:64px;resize:vertical;margin-top:4px}
+@media(max-width:560px){.two,ol.ex.cols{grid-template-columns:1fr}.row{grid-template-columns:1fr}section{padding:18px 16px 22px}.btn.theme{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.en.b{display:block;margin-top:2px}
+h1 .en{display:block;font:italic 400 clamp(16px,2.6vw,20px)/1.35 var(--f-body);letter-spacing:0;margin-top:8px;-webkit-text-fill-color:currentColor}
+h2 .en{font-size:.62em}
+.btn .en,summary .en,.sol .en,.seg button .en{color:inherit;opacity:.8}
+.strip .en{font-size:.8em}
+@media print{header .wrap&gt;*,section,section&gt;h2{transform:none!important;opacity:1!important}}
+.nav-btn{flex:none;width:36px;height:36px;display:inline-grid;place-items:center;padding:0;border:1px solid var(--line-strong);border-radius:50%;background:var(--paper-raised);color:var(--ink-soft);cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.nav-btn:hover,.nav-btn[aria-expanded=&#34;true&#34;]{border-color:var(--accent);color:var(--accent-text)}
+.nav-btn[aria-expanded=&#34;true&#34;]{background:var(--accent-soft)}
+.nav-btn path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;transform-box:fill-box;transform-origin:center;transition:transform .18s,opacity .18s}
+.nav-btn[aria-expanded=&#34;true&#34;] path:nth-child(1){transform:translateY(4.5px) rotate(45deg)}
+.nav-btn[aria-expanded=&#34;true&#34;] path:nth-child(2){opacity:0}
+.nav-btn[aria-expanded=&#34;true&#34;] path:nth-child(3){transform:translateY(-4.5px) rotate(-45deg)}
+.toc{position:absolute;top:calc(100% + 8px);left:0;width:min(400px,100%);max-height:calc(100vh - 130px);overflow-y:auto;overscroll-behavior:contain;padding:8px;border:1px solid var(--line-strong);border-radius:var(--r-md);background:var(--paper-raised);box-shadow:var(--shadow-1),0 18px 40px rgba(20,40,90,.14);animation:tocIn .14s ease-out}
+.toc[hidden]{display:none}
+@keyframes tocIn{from{opacity:0;transform:translateY(-6px)}}
+.toc-h{margin:2px 8px 6px;font:600 11.5px var(--f-data);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-faint)}
+.toc a{display:flex;align-items:center;gap:12px;min-height:44px;padding:7px 10px;border-radius:var(--r-sm);color:var(--ink);text-decoration:none;font:500 14.5px/1.3 var(--f-display)}
+.toc a:hover{background:var(--accent-soft)}
+.toc a[aria-current]{background:var(--accent-soft);color:var(--accent-text)}
+.toc .num{width:26px;height:26px;font-size:12px}
+.toc .en{display:block;font:italic 400 12.5px/1.3 var(--f-body);color:var(--ink-faint);margin-top:1px}
+@media(prefers-reduced-motion:reduce){.toc{animation:none}}
+@media print{.nav-btn,.toc,.prog,[data-hide]{display:none!important}}
+.prog{flex:1 1 90px;min-width:90px;display:flex;align-items:center;gap:10px}
+.prog-track{flex:1;height:8px;border-radius:999px;background:var(--paper-alt);border:1px solid var(--line);overflow:hidden}
+.prog-track i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--pur));transition:width .35s ease}
+.prog-n{font:600 12px var(--f-data);font-variant-numeric:tabular-nums;color:var(--ink-soft);white-space:nowrap;min-width:3.4em;text-align:right}
+.prog[data-full] .prog-track i{background:var(--ok)}
+.prog[data-full] .prog-n{color:var(--ok)}
+.row.pat{padding:18px 0}
+.pat-b{display:grid;gap:12px;align-content:start}
+.pat-b p{margin:0;line-height:1.5}
+.pat-rule .note{color:var(--ink-soft);font-size:1em;font-weight:500}
+.pat-b .en.b{margin-top:2px}
+/* ===== Aire: que el texto respire (todas las secciones) ===== */
+body{line-height:1.7}
+section{margin-top:26px;padding:32px 34px 38px}
+section&gt;h2{margin-bottom:12px}
+h3{margin:30px 0 10px;line-height:1.35}
+.card h3{margin:0 0 12px}
+.lede{line-height:1.7}
+.en.b{margin-top:5px}
+.sub{margin:0 0 22px;max-width:70ch;line-height:1.7}
+.sub .ln{display:block}
+.sub .ln+.ln{margin-top:6px}
+.sub&gt;.en{display:block;margin-top:12px}
+p.note{margin:16px 0;max-width:70ch}
+p.note&gt;.en{display:block;margin-top:4px}
+.grp+.grp{margin-top:34px;border-top:1px solid var(--line)}
+.grp&gt;h3:first-child{margin-top:26px}
+/* cajas */
+.box{padding:18px 22px;margin:24px 0;line-height:1.7}
+.box p{margin:0}
+.box p+p{margin-top:14px}
+.box p.eg{margin-top:6px}
+.box p.eg+p{margin-top:22px}
+.box p.bt+*{margin-top:8px}
+.box p&gt;.en,.box&gt;.en{display:block;margin-top:4px}
+.box p.bt&gt;.en{display:inline;margin:0}
+.box .strip{margin:12px 0 4px}
+.box .strip+p{margin-top:14px}
+.box&gt;details{margin-top:20px}
+.box details p{margin:10px 0 0}
+details.ref&gt;summary+.box{margin-top:10px}
+details.ref&gt;.box:last-child{margin-bottom:6px}
+ol.how{list-style:none;counter-reset:h;margin:12px 0 0;padding:0}
+ol.how li{counter-increment:h;position:relative;padding-left:28px;margin-top:12px}
+ol.how li:first-child{margin-top:0}
+ol.how li:before{content:counter(h)&#34;.&#34;;position:absolute;left:0;top:0;font:600 13px/1.7 var(--f-data);color:var(--accent-text)}
+ol.how li&gt;.en{display:block;margin-top:2px}
+#due{margin-top:18px;padding-top:14px;border-top:1px dashed var(--accent-line);font-size:14px;color:var(--ink-soft);line-height:1.6}
+.ph{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 28px}
+.ph li{line-height:1.55}
+.ph li&gt;.en{display:block;margin-top:2px}
+/* ejercicios */
+ol.ex{margin-top:10px}
+ol.ex li{padding:15px 0;line-height:1.65}
+ol.ex li&gt;.en{display:block;margin-top:3px}
+ol.ex li&gt;.en:has(+.en){display:inline;margin-top:0}
+ol.ex.cols{gap:0 36px}
+input.w{margin-top:10px}
+.sol{margin-top:8px}
+details{margin-top:10px}
+.ex details p{margin-top:6px}
+.ex details p&gt;.en{display:block;margin-top:3px}
+details.ref{margin-top:22px;padding:4px 22px 22px}
+details.ref&gt;summary{padding:12px 0}
+/* tablas, tarjetas, diálogo, chips */
+.row{padding:14px 0;gap:4px 20px}
+.row&gt;span&gt;.en{display:block;margin-bottom:3px}
+.row .q{display:inline-block;margin:0 24px 4px 0}
+.row.pat{padding:22px 0}
+.pat-b{gap:14px}
+.strip{gap:10px;margin:14px 0}
+.strip span{padding:5px 14px;line-height:1.45}
+.two{gap:18px}
+.card{padding:18px 20px}
+.card p{margin:9px 0;line-height:1.6}
+.card p&gt;.en{display:block;margin-top:1px}
+.dlg p{margin:10px 0;padding:12px 18px;line-height:1.75}
+.dlg p&gt;.en{display:block;margin-top:4px}
+.dlg .cue{display:inline-block;white-space:normal;margin:0 0 0 8px}
+.map{margin:16px 0;gap:10px}
+/* botones y feedback */
+.btn{margin-top:20px}
+.lnk{margin-top:28px}
+.fb{display:block;margin:0;font-size:13.5px;line-height:1.55;max-width:70ch}
+.fb:not(:empty){margin-top:12px}
+.fb .en{display:block;margin-top:2px}
+/* checklist, roleplay y tarea */
+label.ck{position:relative;padding:8px 0 8px 30px;line-height:1.6}
+label.ck input[type=checkbox]{position:absolute;left:2px;top:12px;margin:0;width:16px;height:16px}
+#s4 label.ck&gt;.en{display:block;margin-top:2px}
+.ckgrp{margin-top:20px;padding-top:10px;border-top:1px solid var(--line)}
+#s4&gt;p:not(.sub){margin:0 0 16px;max-width:70ch}
+#s4&gt;p:not(.sub)&gt;.en{display:block;margin-top:6px}
+#tarea&gt;label{display:block;margin-top:24px;line-height:1.55}
+#tarea&gt;label&gt;.en{display:block;margin-top:2px}
+#tarea textarea{display:block;margin-top:10px;min-height:76px}
+@media(max-width:560px){
+ section{padding:22px 18px 28px}
+ .box{padding:16px}
+ details.ref{padding:2px 16px 18px}
+ .dlg p{padding:11px 14px}
+ .row .q{display:block;margin:0 0 6px}
+ .dlg .cue{display:block;width:fit-content;margin:4px 0 2px}
+ .dlg .cue+br{display:none}
+}
+/* ===== Colores semánticos: es / está / hay ===== */
+.vb-es,.cv-es{--vc:var(--b2)}
+.vb-esta,.cv-esta{--vc:var(--pur)}
+.vb-hay,.cv-hay{--vc:var(--amber)}
+.vb{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.v.vb-es,.v.vb-esta,.v.vb-hay,.vb{color:var(--vc);text-decoration-color:color-mix(in srgb,var(--vc) 40%,transparent)}
+.cv-es,.cv-esta,.cv-hay{border-left:4px solid var(--vc)}
+
+/* ===== Animaciones de la sección P (los patrones de hoy) ===== */
+.anim{border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper-alt);padding:16px 18px 10px;overflow:hidden}
+.anim-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.anim-re{border:1px solid var(--line-strong);background:var(--paper-raised);border-radius:999px;padding:3px 12px;font:600 11.5px var(--f-data);color:var(--ink-soft);cursor:pointer}
+.anim-re:hover,.anim-snd:hover{color:var(--accent-text);border-color:var(--accent-line)}
+.anim-snd{border:1px solid var(--line-strong);background:var(--paper-raised);border-radius:999px;padding:3px 12px;font:600 11.5px var(--f-data);color:var(--ink-soft);cursor:pointer}
+.anim-snd .en{font-weight:400}
+.anim-snd[aria-pressed=&#34;true&#34;]{background:var(--accent);border-color:var(--accent);color:#fff}
+.anim-re .en{font-weight:400}
+@keyframes aPop{0%{opacity:0;transform:translate(var(--x,0),var(--y,10px)) scale(.7) rotate(var(--r,0deg))}60%{opacity:1;transform:translate(0,-3px) scale(1.05)}100%{opacity:1;transform:none}}
+@keyframes aShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes aDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes aGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes aPulse{50%{transform:scale(1.6)}}
+@keyframes aNoun{0%{opacity:0;transform:translateY(8px)}18%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes aSOut{0%,35%{max-width:.8em;opacity:1;transform:none}70%{max-width:.8em;opacity:1;color:var(--family);transform:translateY(-7px) rotate(-14deg)}100%{max-width:0;opacity:0;transform:translateY(-12px)}}
+/* antes de reproducir (solo si hay JS): todo oculto */
+.anim.ready:not(.play) .t{opacity:0}
+.anim.ready:not(.play) .a2 path{stroke-dashoffset:1}
+.anim.ready:not(.play) .nn em:last-child{opacity:0}
+.anim.play .t{animation:aPop .55s cubic-bezier(.2,.8,.3,1) var(--d,0s) both}
+/* 1 · con palabra */
+.a1 .slots{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.chip{display:inline-flex;flex-direction:column;align-items:center;padding:8px 16px 6px;border-radius:14px;background:var(--paper-raised);border:2px solid var(--cc);font:600 18px/1.2 var(--f-display)}
+.chip small{font:600 10.5px var(--f-data);letter-spacing:.06em;text-transform:uppercase;color:var(--cc);margin-top:3px}
+.chip small .en{text-transform:none;letter-spacing:0;font-weight:400}
+.chip.c-w{--cc:var(--accent-text)}.chip.c-v{--cc:var(--pur)}.chip.c-s{--cc:var(--ink-soft)}
+.a1 .wrong{margin:12px 0 4px;font:500 15px var(--f-body);color:var(--family)}
+.a1 .wrong s{text-decoration-thickness:2px}
+.anim.play .a1 .wrong{animation:aPop .5s ease var(--d) both,aShake .45s ease calc(var(--d) + .5s)}
+/* 2 · sí o no */
+.a2 .ln2{margin-bottom:8px}
+.a2 .tx{font:600 20px var(--f-display)}
+.a2 .tx b{color:var(--accent-text);display:inline-block}
+.a2 .tx .cue{vertical-align:middle;font-weight:600}
+.a2 svg{display:block;width:100%;max-width:320px;height:34px;overflow:visible}
+.a2 path{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.anim.play .a2 path{animation:aDraw .9s ease-out var(--d) both}
+.anim.play .a2 .mk{animation:aPulse .6s ease calc(var(--d,0s) + 1.7s) 1}
+.anim.play .a2 .ln2:nth-child(2) .mk{animation-delay:2s}
+/* 3 · follow-up */
+.a3{display:grid;gap:8px}
+.bub{max-width:90%;width:fit-content;padding:8px 14px;border-radius:16px;font:500 15px var(--f-body);background:var(--paper-raised);border:1px solid var(--line-strong);border-bottom-left-radius:4px}
+.bub.you{justify-self:end;background:var(--accent-soft);border-color:var(--accent-line);border-bottom-left-radius:16px;border-bottom-right-radius:4px}
+.bub .cue{display:block;width:fit-content;max-width:100%;margin:4px 0 0;white-space:normal;border-radius:12px}
+/* 4 · sitios */
+.a4 .tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tc{border:1px solid var(--line-strong);border-left:4px solid var(--vc);background:var(--paper-raised);border-radius:var(--r-sm);padding:10px 12px;display:grid;gap:4px;align-content:start}
+.tc .qq{font:600 13px var(--f-display);color:var(--ink-soft)}
+.tc .ar{display:block;width:2px;height:14px;background:var(--vc);transform-origin:top}
+.tc .vv{font:700 24px/1.1 var(--f-display);color:var(--vc)}
+.tc .nn{position:relative;display:block;height:42px;font:500 14px var(--f-body);color:var(--ink-soft)}
+.nn em{position:absolute;left:0;right:0;top:0;font-style:normal;opacity:0;line-height:1.35;color:var(--ink)}
+.nn em:last-child{opacity:1}
+.anim.play .tc .ar{animation:aGrow .35s ease calc(var(--d,0s) + .35s) both}
+.anim.play .tc .vv{animation:aPop .45s cubic-bezier(.2,.8,.3,1) calc(var(--d,0s) + .6s) both}
+.anim.play .nn em{animation:aNoun 1.1s ease var(--d) both}
+.anim.play .nn em:last-child{animation:aPop .5s ease var(--d) both}
+/* 5 · tú o usted */
+.a5{display:grid;gap:8px}
+.wr{display:grid;grid-template-columns:132px 1fr;gap:4px 10px;align-items:baseline;background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 12px}
+.wr small{font:600 11px var(--f-data);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint)}
+.wr small .en{text-transform:none;letter-spacing:0;font-weight:400}
+.wr b{font:600 19px var(--f-display)}
+.wr .s,.wr .o{display:inline-block;color:var(--amber)}
+.wr .s{overflow:hidden;vertical-align:bottom;max-width:.8em}
+.wr.u .s{max-width:0;opacity:0}
+.anim.play .wr.tu .s{animation:aPulse .7s ease calc(var(--d) + .7s) 2}
+.anim.play .wr.u .s{animation:aSOut 1.1s ease calc(var(--d) + .7s) both}
+.anim.play .wr.yo .o{animation:aPulse .7s ease calc(var(--d) + .7s) 2}
+@media(max-width:560px){.wr{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.anim-re{display:none}}
+@media print{.anim .t,.anim .vv,.anim .ar{animation:none!important;opacity:1!important;transform:none!important}.anim path{stroke-dashoffset:0!important;animation:none!important}.anim-foot{display:none}}
+
+/* ===== Animaciones y efectos en todos los ejercicios ===== */
+.btn.snd[aria-pressed=&#34;true&#34;]{background:var(--accent);border-color:var(--accent);color:#fff}
+#sndBtn .en{display:none}
+@media(max-width:560px){#sndBtn .snd-t{display:none}.bar .btn.snd{padding:7px 12px}.bar{gap:8px}}
+@media(max-width:400px){#themeLbl .en{display:none}}
+.bar .btn.snd{padding:7px 14px}
+/* entrada escalonada de listas, diálogos, chips y mapa al llegar a ellos */
+.fx-hide:not(.fx-show)&gt;*{opacity:0}
+.fx-show&gt;*{animation:fxUp .45s cubic-bezier(.2,.8,.3,1) calc(var(--i,0)*55ms) both}
+@keyframes fxUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+section.fx-num&gt;h2 .num{animation:fxNum .65s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes fxNum{0%{transform:scale(.2) rotate(-90deg);opacity:0}100%{transform:none;opacity:1}}
+/* foco en los huecos */
+input.g,input.w,textarea{transition:box-shadow .2s,border-color .2s,background-color .25s}
+input.g:focus,input.w:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+/* resultado de Comprobar */
+.fx-ok{animation:fxOk .55s ease calc(var(--i,0)*100ms) both}
+@keyframes fxOk{0%{transform:scale(1)}35%{transform:scale(1.1);box-shadow:0 0 0 7px color-mix(in srgb,var(--ok) 30%,transparent)}100%{transform:scale(1);box-shadow:0 0 0 0 transparent}}
+.fx-bad{animation:fxBad .42s ease calc(var(--i,0)*100ms) both}
+@keyframes fxBad{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.sol{animation:fxSol .35s ease both}
+@keyframes fxSol{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.fx-fb{animation:fxFb .4s ease both}
+@keyframes fxFb{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+/* ayudas y respuestas desplegables */
+details[open]&gt;:not(summary){animation:fxReveal .42s cubic-bezier(.2,.8,.3,1) both}
+@keyframes fxReveal{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:none}}
+.fx-in{animation:fxReveal .45s cubic-bezier(.2,.8,.3,1) both}
+/* errores cargados en R */
+#redo&gt;li{animation:fxUp .4s ease both}
+#redo&gt;li:nth-child(2){animation-delay:.07s}#redo&gt;li:nth-child(3){animation-delay:.14s}#redo&gt;li:nth-child(4){animation-delay:.21s}#redo&gt;li:nth-child(5){animation-delay:.28s}#redo&gt;li:nth-child(n+6){animation-delay:.35s}
+/* casillas del roleplay y la tarea */
+.ck.fx-pop{animation:fxPop .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes fxPop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+/* progreso */
+.prog.fx-pulse{animation:fxPulse .7s ease}
+@keyframes fxPulse{0%,100%{transform:scale(1)}40%{transform:scale(1.04);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--accent) 55%,transparent))}}
+/* confeti */
+.cf-wrap{position:fixed;width:0;height:0;z-index:60;pointer-events:none}
+.cf{position:absolute;left:-4px;top:-6px;width:8px;height:12px;border-radius:2px;background:var(--c);opacity:0;animation:cfFly 1.2s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes cfFly{0%{opacity:1;transform:translate(0,0) rotate(0)}45%{opacity:1;transform:translate(calc(var(--dx)*.8),var(--up)) rotate(calc(var(--rot)*.5))}100%{opacity:0;transform:translate(var(--dx),var(--fall)) rotate(var(--rot))}}
+@media(prefers-reduced-motion:reduce){.fx-hide&gt;*{opacity:1!important}.fx-show&gt;*,.fx-ok,.fx-bad,.sol,.fx-fb,details[open]&gt;:not(summary),.fx-in,#redo&gt;li,.ck.fx-pop,.prog.fx-pulse,section.fx-num&gt;h2 .num{animation:none!important}.cf-wrap{display:none}}
+@media print{.fx-hide&gt;*{opacity:1!important;animation:none!important}.snd,.cf-wrap{display:none!important}}
+.tb{border-collapse:collapse;width:100%;font-size:14.5px}.scr{overflow-x:auto;margin:14px 0}
+.tb th,.tb td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tb thead th{font:600 12px var(--f-data);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-faint)}
+.tb td:first-child{font-weight:600}.tb .en.b{display:block}
+.dq{font:600 17px/1.5 var(--f-display);margin:0 0 14px}.dq .cue{margin:0 10px 0 0;vertical-align:middle}.dq .en{font-weight:400}
+.vs{font:600 13.5px var(--f-body);color:var(--vc);margin:2px 0 0}.tc .exm{font-size:14px;margin:8px 0 0;line-height:1.5}.tc .exm .en{display:block;margin-top:2px}
+.tc .vv{font-size:20px}
+.gt{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:12px;padding-top:34px;margin:6px 0 14px}
+.gl{position:absolute;left:0;right:0;top:11px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--pur));transform-origin:left}
+.gn{position:relative;font:600 14.5px/1.35 var(--f-display)}
+.gn:before{content:&#34;&#34;;position:absolute;left:0;top:-31px;width:14px;height:14px;border-radius:50%;background:var(--paper-raised);border:3px solid var(--accent)}
+.gn small{display:block;font:500 12.5px var(--f-body);color:var(--ink-soft);margin-top:3px}
+@keyframes gLine{from{transform:scaleX(0)}}
+.anim.ready:not(.play) .gl{transform:scaleX(0)}.anim.play .gl{animation:gLine 1.4s ease-out .1s both}
+.mg3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.mg3 .card h3{font-size:15px}
+.anim .note{margin:12px 0 0;max-width:none}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opt,.wd,.mb{font:600 14.5px var(--f-body);border:1px solid var(--line-strong);background:var(--paper-raised);color:var(--ink);border-radius:999px;padding:7px 16px;min-height:40px;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.opt:hover:not(:disabled),.wd:hover:not(:disabled),.mb:hover:not(.ok){border-color:var(--accent)}
+.opt.ok,.wd.ok,.mb.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt.bad,.wd.bad{background:color-mix(in srgb,var(--family) 12%,var(--paper-raised));border-color:var(--family);color:var(--family)}
+.opt:disabled:not(.ok):not(.bad){opacity:.5;cursor:default}
+.mb.sel{border-color:var(--accent);background:var(--accent-soft)}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.wd{border-radius:10px;padding:5px 10px;font-weight:500;min-height:36px}
+.wd.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-text)}
+.sp-chk{min-height:38px!important;margin:0!important;padding:4px 14px!important}
+.fix{margin-top:10px}.fix input{margin-left:6px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}.ml,.mr{display:grid;gap:8px;align-content:start}
+.mb{border-radius:var(--r-sm);text-align:left;font-weight:500}.mb .en{display:block}
+.qw2{font:600 16px var(--f-display)}.fb{min-height:1px}
+input.w{display:inline-block;width:min(100%,260px);margin:0 0 0 6px}
+@media(max-width:560px){.mt{grid-template-columns:1fr 1fr;gap:8px}.mb{padding:8px 10px;font-size:13.5px}}
+}
+
+/* ===== Ajustes visuales del tema editorial ===== */
+body{background:var(--paper)}
+h1,h2,h3,.card h3{font-weight:500}h1{letter-spacing:-.01em}h2{letter-spacing:-.005em}
+h1 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--accent-text);font-style:italic}
+.eyebrow,.meta-row,.toc-h,.lyr h4,.chip small,.wr small{text-transform:none;letter-spacing:0}
+.eyebrow{font-size:13px}.toc a{font-family:var(--f-body)}
+section{box-shadow:none}
+.bar{background:color-mix(in srgb,var(--paper-alt) 92%,transparent)}
+.seg{border-radius:8px;background:var(--paper-alt);border-color:var(--line)}.seg button{border-radius:6px;font-weight:500}
+.seg button[aria-pressed=&#34;true&#34;]{background:var(--paper-raised);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.btn{border-radius:8px}.nav-btn{border-radius:8px}.num{border-radius:8px}
+@media(max-width:560px){}
+.toc{border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.bub{border-radius:12px;border-bottom-left-radius:4px}.bub.you{border-bottom-left-radius:12px;border-bottom-right-radius:4px}
+.chip{border-radius:10px}input.g{border-radius:6px 6px 0 0}
+.prog-track i{background:var(--accent)}
+
+/* ===== Accesibilidad ===== */
+body{font-size:16px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:var(--paper-raised);color:var(--ink);border:2px solid var(--accent-text);border-radius:8px;padding:8px 14px;font:600 14px var(--f-body)}
+.skip:focus{top:calc(env(safe-area-inset-top,0px) + 8px)}main:focus{outline:none}
+.btn{min-height:44px}.bar .btn,.bar .seg button,.nav-btn{min-height:40px}.nav-btn{width:40px;height:40px}
+.seg button,.anim-re,.anim-snd{min-height:36px}input.g,input.w{min-height:38px}
+label.ck input[type=checkbox]{width:20px;height:20px;top:10px}
+input.w,textarea{border-color:var(--ctl)}input.g{border-bottom-color:var(--ctl)}.btn.alt,.seg,.nav-btn,.opt,.wd,.mb,.anim-re,.anim-snd{border-color:var(--ctl)}
+.opt,.wd,.mb,.anim-re,.anim-snd{border-radius:var(--r-sm);min-height:40px}
+.anim-re,.anim-snd{padding:6px 14px;font:600 13px var(--f-body)}
+.acc-bar button{min-height:40px}
+.sp-chk{min-height:40px!important}
+input.ok{border-color:var(--ok)}input.bad{border-color:var(--family);border-style:dashed}input.seen{border-color:var(--ink-faint)}
+.cue,.anim-re,.anim-snd,.prog-n{font-size:12.5px}summary{font-size:14px}.strip small,.chip small,.wr small{font-size:12px}
+@media (prefers-contrast:more){:root:root{--ink-faint:var(--ink-soft);--line:var(--ctl);--line-strong:var(--ctl);--line-card:var(--ctl)}}
+@media (forced-colors:active){.seg button[aria-pressed=&#34;true&#34;],.nav-btn[aria-expanded=&#34;true&#34;]{outline:2px solid Highlight}.num{border:1px solid CanvasText}.prog-track i{background:Highlight}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.cf-wrap{display:none!important}header .wrap&gt;*,section,section&gt;h2,.grp.mg{transform:none!important}}
+
+/* ===== Daniela: ajustes al sistema de diseño ===== */
+@media(max-width:560px){.cue{white-space:normal}}
+.opt.ok::before,.wd.ok::before{content:&#39;✓ &#39;}.opt.bad::before,.wd.bad::before{content:&#39;✕ &#39;}
+.acc-bar{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;display:flex;gap:6px;padding:6px 8px;background:var(--paper-raised);border:1px solid var(--ctl);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.acc-bar[hidden]{display:none}
+.acc-bar button{min-width:38px;min-height:38px;padding:0 10px;border:1px solid var(--ctl);border-radius:8px;background:var(--paper-alt);color:var(--ink);font:600 15px var(--f-body);cursor:pointer}
+.acc-bar button:hover{border-color:var(--accent);color:var(--accent-text)}
+.hw-prog{display:inline-block;vertical-align:middle;width:90px;height:6px;margin-left:10px;border-radius:999px;background:var(--paper-alt);border:1px solid var(--line);overflow:hidden}
+.hw-prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+.hw-prog[data-full] i{background:var(--ok)}
+@media print{.acc-bar{display:none!important}}
+
+/* ===== Resaltados en explicaciones ===== */
+:root{--hl-bg:rgba(217,155,38,.18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=&#34;light&#34;]){--hl-bg:rgba(224,178,90,.22)}}
+:root[data-theme=&#34;dark&#34;]{--hl-bg:rgba(224,178,90,.22)}
+.v,mark{background:var(--hl-bg);color:var(--ink);padding:1px 5px;border-radius:4px;font-weight:600;font-style:normal;text-decoration:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.v.vb-es,.v.vb-esta,.v.vb-hay,.vb{color:var(--vc);background:color-mix(in srgb,var(--vc) 13%,transparent);text-decoration:none}
+.sub em:not(.en),.note em:not(.en){background:var(--accent-soft);color:var(--accent-text);padding:1px 5px;border-radius:4px;font-style:normal;font-weight:600}
+.box em:not(.en){background:var(--paper-raised);border:1px solid var(--accent-line);color:var(--accent-text);padding:1px 5px;border-radius:4px;font-style:normal;font-weight:600}
+.box{border-left:4px solid var(--accent)}
+#sP .note,.anim .note{background:var(--paper-alt);border-left:3px solid var(--amber);padding:8px 12px;border-radius:0 var(--r-sm) var(--r-sm) 0;color:var(--ink-soft)}
+@media (prefers-contrast:more){.v,mark{outline:1px solid var(--amber)}}
+header{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 9%,var(--paper-alt)) 0%,var(--paper) 100%);border-bottom:1px solid var(--line);padding-bottom:22px}
+
+/* ===== Barra superior en una sola línea ===== */
+.bar{flex-wrap:nowrap;gap:6px;overflow:visible}
+.bar&gt;*{flex-shrink:0}
+.bar .seg button{padding:5px 10px;font-size:12.5px;white-space:nowrap}
+.bar .prog{flex:1 1 68px;min-width:54px;gap:6px}
+.bar .prog-n{min-width:2.8em;font-size:12px}
+.bar .btn{padding:6px 11px;font-size:12.5px;white-space:nowrap}
+.bar .btn.snd{padding:6px 10px}
+@media(max-width:680px){.bar .snd-t{display:none}}
+@media(max-width:520px){.bar{gap:4px}.bar .seg button,.bar .btn{padding:5px 8px;font-size:11.5px}.bar .prog{min-width:42px}.bar .prog-track{display:none}}
+">
+/* ===== Sistema de diseño unificado (tema editorial + accesibilidad) ===== */
+:root{
+  color-scheme:light;
+  --paper:#FAF9F5;--paper-raised:#FFFFFF;--paper-alt:#F0EEE6;--paper-top:#EAE6DA;
+  --ink:#1F1E1D;--ink-soft:#4A4944;--ink-faint:#5F5E58;
+  --line:#E3DFD3;--line-strong:#BDB7A6;--line-card:#E3DFD3;--ctl:#8A8576;
+  --b2:#44679C;--ok:#276B3C;--ok-soft:rgba(47,122,69,.13);
+  --family:#A63D31;--amber:#8A5A00;--pur:#7A5C8E;--lift:0%;
+  --shadow-1:none;
+  --f-display:ui-serif,Georgia,"Times New Roman",serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-data:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r-sm:8px;--r-md:10px;--r-lg:12px;
+  --accent:#1D784E;--accent-text:#16633F;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --paper:#262624;--paper-raised:#30302E;--paper-alt:#1F1E1D;--paper-top:#1C1C1A;
+  --ink:#FAF9F5;--ink-soft:#CFCDC4;--ink-faint:#A5A39A;
+  --line:#41403B;--line-strong:#5A5953;--line-card:#41403B;--ctl:#8F8D85;
+  --b2:#8DB1E6;--ok:#94D4A2;--ok-soft:rgba(148,212,162,.16);
+  --family:#F6A596;--amber:#E0B25A;--pur:#C5A2D6;--lift:45%;
+  --accent-text:#72CF9E
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#262624;--paper-raised:#30302E;--paper-alt:#1F1E1D;--paper-top:#1C1C1A;
+  --ink:#FAF9F5;--ink-soft:#CFCDC4;--ink-faint:#A5A39A;
+  --line:#41403B;--line-strong:#5A5953;--line-card:#41403B;--ctl:#8F8D85;
+  --b2:#8DB1E6;--ok:#94D4A2;--ok-soft:rgba(148,212,162,.16);
+  --family:#F6A596;--amber:#E0B25A;--pur:#C5A2D6;--lift:45%;
+  --accent-text:#72CF9E
+}
+[data-accent]{--accent-soft:color-mix(in srgb,var(--accent) 10%,var(--paper-raised));--accent-line:color-mix(in srgb,var(--accent) 36%,var(--paper-raised))}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:linear-gradient(180deg,var(--paper-top) 0,var(--paper) 420px) fixed,var(--paper);color:var(--ink);font:15px/1.6 var(--f-body)}
+::selection{background:var(--accent-soft)}
+button{font:inherit;color:inherit}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 clamp(16px,4vw,32px) 80px}
+header .wrap{padding-top:36px;padding-bottom:0}
+.eyebrow{font:600 12px var(--f-data);letter-spacing:.07em;text-transform:uppercase;color:var(--accent-text);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+h1{font:600 clamp(30px,5.6vw,46px)/1.08 var(--f-display);letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent-text) 10%,var(--pur));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin:0;color:var(--ink-soft);font-size:16px;max-width:58ch}
+.meta-row{display:flex;flex-wrap:wrap;gap:20px;margin-top:22px;font:600 12px var(--f-data);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-faint)}
+.meta-row strong{display:block;color:var(--ink);font:500 14.5px var(--f-display);letter-spacing:0;text-transform:none;margin-top:3px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--paper) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-block:10px;margin-block:24px 4px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.seg{display:inline-flex;gap:4px;padding:3px;border:1px solid var(--line-strong);border-radius:999px;background:var(--paper-raised)}
+.seg button{border:0;background:transparent;padding:6px 14px;border-radius:999px;font:600 13px var(--f-body);color:var(--ink-soft);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 30%,transparent)}
+.bar .btn{margin:0;padding:7px 16px}
+.btn.theme{margin-left:auto}
+section{background:var(--paper-raised);border:1px solid var(--line-card);border-radius:var(--r-lg);box-shadow:var(--shadow-1);margin-top:18px;padding:24px 26px 28px;scroll-margin-top:84px}
+h2{font:600 22px/1.2 var(--f-display);letter-spacing:-.025em;margin:0 0 4px;display:flex;align-items:center;gap:12px}
+h3{font:600 15px var(--f-display);letter-spacing:-.01em;margin:20px 0 6px}
+.num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;font:600 13px var(--f-data);background:var(--accent);color:#fff;letter-spacing:0}
+.sub{color:var(--ink-soft);margin:0 0 14px;font-size:14px}
+.en{color:var(--ink-faint);font-size:.88em;font-style:italic;font-weight:400}
+.cue{font:600 11.5px var(--f-data);color:var(--ink-faint);background:var(--paper-alt);border-radius:999px;padding:1px 9px;margin-left:4px;white-space:nowrap;font-style:normal}
+.note{color:var(--ink-faint);font-size:.9em}
+body[data-lang="es"] .en{display:none!important}
+.v{color:var(--accent-text);font-weight:600;text-decoration:underline;text-decoration-color:var(--accent-line);text-decoration-thickness:2px;text-underline-offset:3px;font-style:normal}
+.e{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--amber) 28%,transparent) 55%);font-weight:600;font-style:normal}
+.qw{font:600 16px var(--f-display)}
+.pr{display:inline-block;min-width:6em;font-weight:600}
+.row{display:grid;grid-template-columns:120px 1fr;gap:2px 14px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.box{border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:var(--r-md);padding:12px 16px;margin:16px 0;font-size:14.5px}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.strip span{border:1px solid var(--line-strong);border-radius:999px;padding:3px 13px;background:var(--paper-raised);font-size:14px}
+.strip small{color:var(--accent-text);font:600 11px var(--f-data);letter-spacing:.04em;margin-right:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{border:1px solid var(--line-card);background:var(--paper-alt);border-radius:var(--r-md);padding:14px 16px}
+.card h3{margin:0 0 8px;font:600 18px var(--f-display)}
+.card p{margin:5px 0}
+.dlg p{margin:4px 0;padding:7px 14px;border-radius:var(--r-sm)}
+.dlg .a{background:var(--paper-alt)}
+.dlg .b{border:1px solid var(--line-strong)}
+.dlg .a:before,.dlg .b:before{font:600 11px var(--f-data);color:var(--ink-faint);margin-right:6px}
+.dlg .a:before{content:"A"}.dlg .b:before{content:"B"}
+ol.ex{padding:0;margin:8px 0 0;list-style:none;counter-reset:q}
+ol.ex li{counter-increment:q;padding:10px 0;border-top:1px solid var(--line)}
+ol.ex li:before{content:counter(q)".";font:600 12px var(--f-data);color:var(--ink-faint);margin-right:8px}
+ol.ex.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+input[type=text],textarea{font:inherit;color:var(--ink);background:var(--paper)}
+input.g{border:0;border-bottom:2px solid var(--line-strong);width:6.5em;text-align:center;padding:2px 6px;border-radius:8px 8px 0 0;background:var(--paper-alt)}
+input.w{border:1px solid var(--line-strong);border-radius:var(--r-sm);width:100%;max-width:440px;padding:7px 12px;display:block;margin-top:6px}
+input.ok{background:var(--ok-soft);border-color:var(--ok)}
+input.bad{background:color-mix(in srgb,var(--family) 12%,var(--paper-raised));border-color:var(--family)}
+input.seen{background:var(--paper-alt);border-color:var(--ink-faint)}
+.sol{display:block;margin:6px 0 0;padding:1px 0 1px 10px;border-left:3px solid currentColor;color:var(--family);font-size:13.5px}
+.sol.tip{color:var(--accent-text)}
+.sol.hint{color:var(--ink-soft)}
+.btn{font:600 13.5px var(--f-body);background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:999px;padding:8px 20px;cursor:pointer;margin:14px 8px 0 0;transition:transform .08s}
+.btn.alt{background:var(--paper-raised);color:var(--ink-soft);border-color:var(--line-strong)}
+.btn.alt:hover{border-color:var(--accent);color:var(--accent-text)}
+.btn:active{transform:scale(.97)}
+.lnk{font:inherit;font-size:13px;color:var(--ink-faint);background:none;border:0;padding:0;margin-top:18px;text-decoration:underline;cursor:pointer;display:block}
+.fb{display:inline-block;margin-left:4px;font-size:13.5px;color:var(--ink-soft)}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;max-width:460px}
+.map div{border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:16px 6px;text-align:center;font-weight:600;background:var(--paper-raised)}
+.map .st{grid-column:1/-1;background:var(--paper-alt);border-style:dashed;padding:8px;color:var(--ink-soft);font-weight:400;font-size:14px}
+details{margin:6px 0 0}
+summary{cursor:pointer;color:var(--accent-text);font:600 12.5px var(--f-data);letter-spacing:.02em}
+.ex details p{margin:4px 0 0;padding-left:12px;border-left:3px solid var(--line-strong)}
+details.ref{margin:18px 0 0;border:1px dashed var(--accent-line);border-radius:var(--r-md);padding:2px 16px 12px;background:var(--accent-soft)}
+details.ref>summary{padding:8px 0}
+input.seen{background:var(--paper-alt);border-color:var(--ink-faint)}
+details.ref[data-lock]:not([data-u])>summary{color:var(--ink-faint);cursor:not-allowed}
+details.ref[data-lock].hid{display:none}
+section.pre .cv,section.pre>button[data-cover]{display:none}
+.cvmsg{display:none}
+section.cov .cv{display:none}
+section.cov .cvmsg{display:block}
+label.ck{display:block;padding:5px 0;cursor:pointer}
+textarea{width:100%;border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:9px 12px;min-height:64px;resize:vertical;margin-top:4px}
+@media(max-width:560px){.two,ol.ex.cols{grid-template-columns:1fr}.row{grid-template-columns:1fr}section{padding:18px 16px 22px}.btn.theme{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.en.b{display:block;margin-top:2px}
+h1 .en{display:block;font:italic 400 clamp(16px,2.6vw,20px)/1.35 var(--f-body);letter-spacing:0;margin-top:8px;-webkit-text-fill-color:currentColor}
+h2 .en{font-size:.62em}
+.btn .en,summary .en,.sol .en,.seg button .en{color:inherit;opacity:.8}
+.strip .en{font-size:.8em}
+@media print{header .wrap>*,section,section>h2{transform:none!important;opacity:1!important}}
+.nav-btn{flex:none;width:36px;height:36px;display:inline-grid;place-items:center;padding:0;border:1px solid var(--line-strong);border-radius:50%;background:var(--paper-raised);color:var(--ink-soft);cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.nav-btn:hover,.nav-btn[aria-expanded="true"]{border-color:var(--accent);color:var(--accent-text)}
+.nav-btn[aria-expanded="true"]{background:var(--accent-soft)}
+.nav-btn path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;transform-box:fill-box;transform-origin:center;transition:transform .18s,opacity .18s}
+.nav-btn[aria-expanded="true"] path:nth-child(1){transform:translateY(4.5px) rotate(45deg)}
+.nav-btn[aria-expanded="true"] path:nth-child(2){opacity:0}
+.nav-btn[aria-expanded="true"] path:nth-child(3){transform:translateY(-4.5px) rotate(-45deg)}
+.toc{position:absolute;top:calc(100% + 8px);left:0;width:min(400px,100%);max-height:calc(884px - 130px);overflow-y:auto;overscroll-behavior:contain;padding:8px;border:1px solid var(--line-strong);border-radius:var(--r-md);background:var(--paper-raised);box-shadow:var(--shadow-1),0 18px 40px rgba(20,40,90,.14);animation:tocIn .14s ease-out}
+.toc[hidden]{display:none}
+@keyframes tocIn{from{opacity:0;transform:translateY(-6px)}}
+.toc-h{margin:2px 8px 6px;font:600 11.5px var(--f-data);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-faint)}
+.toc a{display:flex;align-items:center;gap:12px;min-height:44px;padding:7px 10px;border-radius:var(--r-sm);color:var(--ink);text-decoration:none;font:500 14.5px/1.3 var(--f-display)}
+.toc a:hover{background:var(--accent-soft)}
+.toc a[aria-current]{background:var(--accent-soft);color:var(--accent-text)}
+.toc .num{width:26px;height:26px;font-size:12px}
+.toc .en{display:block;font:italic 400 12.5px/1.3 var(--f-body);color:var(--ink-faint);margin-top:1px}
+@media(prefers-reduced-motion:reduce){.toc{animation:none}}
+@media print{.nav-btn,.toc,.prog,[data-hide]{display:none!important}}
+.prog{flex:1 1 90px;min-width:90px;display:flex;align-items:center;gap:10px}
+.prog-track{flex:1;height:8px;border-radius:999px;background:var(--paper-alt);border:1px solid var(--line);overflow:hidden}
+.prog-track i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--pur));transition:width .35s ease}
+.prog-n{font:600 12px var(--f-data);font-variant-numeric:tabular-nums;color:var(--ink-soft);white-space:nowrap;min-width:3.4em;text-align:right}
+.prog[data-full] .prog-track i{background:var(--ok)}
+.prog[data-full] .prog-n{color:var(--ok)}
+.row.pat{padding:18px 0}
+.pat-b{display:grid;gap:12px;align-content:start}
+.pat-b p{margin:0;line-height:1.5}
+.pat-rule .note{color:var(--ink-soft);font-size:1em;font-weight:500}
+.pat-b .en.b{margin-top:2px}
+/* ===== Aire: que el texto respire (todas las secciones) ===== */
+body{line-height:1.7}
+section{margin-top:26px;padding:32px 34px 38px}
+section>h2{margin-bottom:12px}
+h3{margin:30px 0 10px;line-height:1.35}
+.card h3{margin:0 0 12px}
+.lede{line-height:1.7}
+.en.b{margin-top:5px}
+.sub{margin:0 0 22px;max-width:70ch;line-height:1.7}
+.sub .ln{display:block}
+.sub .ln+.ln{margin-top:6px}
+.sub>.en{display:block;margin-top:12px}
+p.note{margin:16px 0;max-width:70ch}
+p.note>.en{display:block;margin-top:4px}
+.grp+.grp{margin-top:34px;border-top:1px solid var(--line)}
+.grp>h3:first-child{margin-top:26px}
+/* cajas */
+.box{padding:18px 22px;margin:24px 0;line-height:1.7}
+.box p{margin:0}
+.box p+p{margin-top:14px}
+.box p.eg{margin-top:6px}
+.box p.eg+p{margin-top:22px}
+.box p.bt+*{margin-top:8px}
+.box p>.en,.box>.en{display:block;margin-top:4px}
+.box p.bt>.en{display:inline;margin:0}
+.box .strip{margin:12px 0 4px}
+.box .strip+p{margin-top:14px}
+.box>details{margin-top:20px}
+.box details p{margin:10px 0 0}
+details.ref>summary+.box{margin-top:10px}
+details.ref>.box:last-child{margin-bottom:6px}
+ol.how{list-style:none;counter-reset:h;margin:12px 0 0;padding:0}
+ol.how li{counter-increment:h;position:relative;padding-left:28px;margin-top:12px}
+ol.how li:first-child{margin-top:0}
+ol.how li:before{content:counter(h)".";position:absolute;left:0;top:0;font:600 13px/1.7 var(--f-data);color:var(--accent-text)}
+ol.how li>.en{display:block;margin-top:2px}
+#due{margin-top:18px;padding-top:14px;border-top:1px dashed var(--accent-line);font-size:14px;color:var(--ink-soft);line-height:1.6}
+.ph{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 28px}
+.ph li{line-height:1.55}
+.ph li>.en{display:block;margin-top:2px}
+/* ejercicios */
+ol.ex{margin-top:10px}
+ol.ex li{padding:15px 0;line-height:1.65}
+ol.ex li>.en{display:block;margin-top:3px}
+ol.ex li>.en:has(+.en){display:inline;margin-top:0}
+ol.ex.cols{gap:0 36px}
+input.w{margin-top:10px}
+.sol{margin-top:8px}
+details{margin-top:10px}
+.ex details p{margin-top:6px}
+.ex details p>.en{display:block;margin-top:3px}
+details.ref{margin-top:22px;padding:4px 22px 22px}
+details.ref>summary{padding:12px 0}
+/* tablas, tarjetas, diálogo, chips */
+.row{padding:14px 0;gap:4px 20px}
+.row>span>.en{display:block;margin-bottom:3px}
+.row .q{display:inline-block;margin:0 24px 4px 0}
+.row.pat{padding:22px 0}
+.pat-b{gap:14px}
+.strip{gap:10px;margin:14px 0}
+.strip span{padding:5px 14px;line-height:1.45}
+.two{gap:18px}
+.card{padding:18px 20px}
+.card p{margin:9px 0;line-height:1.6}
+.card p>.en{display:block;margin-top:1px}
+.dlg p{margin:10px 0;padding:12px 18px;line-height:1.75}
+.dlg p>.en{display:block;margin-top:4px}
+.dlg .cue{display:inline-block;white-space:normal;margin:0 0 0 8px}
+.map{margin:16px 0;gap:10px}
+/* botones y feedback */
+.btn{margin-top:20px}
+.lnk{margin-top:28px}
+.fb{display:block;margin:0;font-size:13.5px;line-height:1.55;max-width:70ch}
+.fb:not(:empty){margin-top:12px}
+.fb .en{display:block;margin-top:2px}
+/* checklist, roleplay y tarea */
+label.ck{position:relative;padding:8px 0 8px 30px;line-height:1.6}
+label.ck input[type=checkbox]{position:absolute;left:2px;top:12px;margin:0;width:16px;height:16px}
+#s4 label.ck>.en{display:block;margin-top:2px}
+.ckgrp{margin-top:20px;padding-top:10px;border-top:1px solid var(--line)}
+#s4>p:not(.sub){margin:0 0 16px;max-width:70ch}
+#s4>p:not(.sub)>.en{display:block;margin-top:6px}
+#tarea>label{display:block;margin-top:24px;line-height:1.55}
+#tarea>label>.en{display:block;margin-top:2px}
+#tarea textarea{display:block;margin-top:10px;min-height:76px}
+@media(max-width:560px){
+ section{padding:22px 18px 28px}
+ .box{padding:16px}
+ details.ref{padding:2px 16px 18px}
+ .dlg p{padding:11px 14px}
+ .row .q{display:block;margin:0 0 6px}
+ .dlg .cue{display:block;width:fit-content;margin:4px 0 2px}
+ .dlg .cue+br{display:none}
+}
+/* ===== Colores semánticos: es / está / hay ===== */
+.vb-es,.cv-es{--vc:var(--b2)}
+.vb-esta,.cv-esta{--vc:var(--pur)}
+.vb-hay,.cv-hay{--vc:var(--amber)}
+.vb{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.v.vb-es,.v.vb-esta,.v.vb-hay,.vb{color:var(--vc);text-decoration-color:color-mix(in srgb,var(--vc) 40%,transparent)}
+.cv-es,.cv-esta,.cv-hay{border-left:4px solid var(--vc)}
+
+/* ===== Animaciones de la sección P (los patrones de hoy) ===== */
+.anim{border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper-alt);padding:16px 18px 10px;overflow:hidden}
+.anim-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.anim-re{border:1px solid var(--line-strong);background:var(--paper-raised);border-radius:999px;padding:3px 12px;font:600 11.5px var(--f-data);color:var(--ink-soft);cursor:pointer}
+.anim-re:hover,.anim-snd:hover{color:var(--accent-text);border-color:var(--accent-line)}
+.anim-snd{border:1px solid var(--line-strong);background:var(--paper-raised);border-radius:999px;padding:3px 12px;font:600 11.5px var(--f-data);color:var(--ink-soft);cursor:pointer}
+.anim-snd .en{font-weight:400}
+.anim-snd[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.anim-re .en{font-weight:400}
+@keyframes aPop{0%{opacity:0;transform:translate(var(--x,0),var(--y,10px)) scale(.7) rotate(var(--r,0deg))}60%{opacity:1;transform:translate(0,-3px) scale(1.05)}100%{opacity:1;transform:none}}
+@keyframes aShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes aDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes aGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes aPulse{50%{transform:scale(1.6)}}
+@keyframes aNoun{0%{opacity:0;transform:translateY(8px)}18%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes aSOut{0%,35%{max-width:.8em;opacity:1;transform:none}70%{max-width:.8em;opacity:1;color:var(--family);transform:translateY(-7px) rotate(-14deg)}100%{max-width:0;opacity:0;transform:translateY(-12px)}}
+/* antes de reproducir (solo si hay JS): todo oculto */
+.anim.ready:not(.play) .t{opacity:0}
+.anim.ready:not(.play) .a2 path{stroke-dashoffset:1}
+.anim.ready:not(.play) .nn em:last-child{opacity:0}
+.anim.play .t{animation:aPop .55s cubic-bezier(.2,.8,.3,1) var(--d,0s) both}
+/* 1 · con palabra */
+.a1 .slots{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.chip{display:inline-flex;flex-direction:column;align-items:center;padding:8px 16px 6px;border-radius:14px;background:var(--paper-raised);border:2px solid var(--cc);font:600 18px/1.2 var(--f-display)}
+.chip small{font:600 10.5px var(--f-data);letter-spacing:.06em;text-transform:uppercase;color:var(--cc);margin-top:3px}
+.chip small .en{text-transform:none;letter-spacing:0;font-weight:400}
+.chip.c-w{--cc:var(--accent-text)}.chip.c-v{--cc:var(--pur)}.chip.c-s{--cc:var(--ink-soft)}
+.a1 .wrong{margin:12px 0 4px;font:500 15px var(--f-body);color:var(--family)}
+.a1 .wrong s{text-decoration-thickness:2px}
+.anim.play .a1 .wrong{animation:aPop .5s ease var(--d) both,aShake .45s ease calc(var(--d) + .5s)}
+/* 2 · sí o no */
+.a2 .ln2{margin-bottom:8px}
+.a2 .tx{font:600 20px var(--f-display)}
+.a2 .tx b{color:var(--accent-text);display:inline-block}
+.a2 .tx .cue{vertical-align:middle;font-weight:600}
+.a2 svg{display:block;width:100%;max-width:320px;height:34px;overflow:visible}
+.a2 path{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.anim.play .a2 path{animation:aDraw .9s ease-out var(--d) both}
+.anim.play .a2 .mk{animation:aPulse .6s ease calc(var(--d,0s) + 1.7s) 1}
+.anim.play .a2 .ln2:nth-child(2) .mk{animation-delay:2s}
+/* 3 · follow-up */
+.a3{display:grid;gap:8px}
+.bub{max-width:90%;width:fit-content;padding:8px 14px;border-radius:16px;font:500 15px var(--f-body);background:var(--paper-raised);border:1px solid var(--line-strong);border-bottom-left-radius:4px}
+.bub.you{justify-self:end;background:var(--accent-soft);border-color:var(--accent-line);border-bottom-left-radius:16px;border-bottom-right-radius:4px}
+.bub .cue{display:block;width:fit-content;max-width:100%;margin:4px 0 0;white-space:normal;border-radius:12px}
+/* 4 · sitios */
+.a4 .tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tc{border:1px solid var(--line-strong);border-left:4px solid var(--vc);background:var(--paper-raised);border-radius:var(--r-sm);padding:10px 12px;display:grid;gap:4px;align-content:start}
+.tc .qq{font:600 13px var(--f-display);color:var(--ink-soft)}
+.tc .ar{display:block;width:2px;height:14px;background:var(--vc);transform-origin:top}
+.tc .vv{font:700 24px/1.1 var(--f-display);color:var(--vc)}
+.tc .nn{position:relative;display:block;height:42px;font:500 14px var(--f-body);color:var(--ink-soft)}
+.nn em{position:absolute;left:0;right:0;top:0;font-style:normal;opacity:0;line-height:1.35;color:var(--ink)}
+.nn em:last-child{opacity:1}
+.anim.play .tc .ar{animation:aGrow .35s ease calc(var(--d,0s) + .35s) both}
+.anim.play .tc .vv{animation:aPop .45s cubic-bezier(.2,.8,.3,1) calc(var(--d,0s) + .6s) both}
+.anim.play .nn em{animation:aNoun 1.1s ease var(--d) both}
+.anim.play .nn em:last-child{animation:aPop .5s ease var(--d) both}
+/* 5 · tú o usted */
+.a5{display:grid;gap:8px}
+.wr{display:grid;grid-template-columns:132px 1fr;gap:4px 10px;align-items:baseline;background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 12px}
+.wr small{font:600 11px var(--f-data);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint)}
+.wr small .en{text-transform:none;letter-spacing:0;font-weight:400}
+.wr b{font:600 19px var(--f-display)}
+.wr .s,.wr .o{display:inline-block;color:var(--amber)}
+.wr .s{overflow:hidden;vertical-align:bottom;max-width:.8em}
+.wr.u .s{max-width:0;opacity:0}
+.anim.play .wr.tu .s{animation:aPulse .7s ease calc(var(--d) + .7s) 2}
+.anim.play .wr.u .s{animation:aSOut 1.1s ease calc(var(--d) + .7s) both}
+.anim.play .wr.yo .o{animation:aPulse .7s ease calc(var(--d) + .7s) 2}
+@media(max-width:560px){.wr{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.anim-re{display:none}}
+@media print{.anim .t,.anim .vv,.anim .ar{animation:none!important;opacity:1!important;transform:none!important}.anim path{stroke-dashoffset:0!important;animation:none!important}.anim-foot{display:none}}
+
+/* ===== Animaciones y efectos en todos los ejercicios ===== */
+.btn.snd[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+#sndBtn .en{display:none}
+@media(max-width:560px){#sndBtn .snd-t{display:none}.bar .btn.snd{padding:7px 12px}.bar{gap:8px}}
+@media(max-width:400px){#themeLbl .en{display:none}}
+.bar .btn.snd{padding:7px 14px}
+/* entrada escalonada de listas, diálogos, chips y mapa al llegar a ellos */
+.fx-hide:not(.fx-show)>*{opacity:0}
+.fx-show>*{animation:fxUp .45s cubic-bezier(.2,.8,.3,1) calc(var(--i,0)*55ms) both}
+@keyframes fxUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+section.fx-num>h2 .num{animation:fxNum .65s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes fxNum{0%{transform:scale(.2) rotate(-90deg);opacity:0}100%{transform:none;opacity:1}}
+/* foco en los huecos */
+input.g,input.w,textarea{transition:box-shadow .2s,border-color .2s,background-color .25s}
+input.g:focus,input.w:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+/* resultado de Comprobar */
+.fx-ok{animation:fxOk .55s ease calc(var(--i,0)*100ms) both}
+@keyframes fxOk{0%{transform:scale(1)}35%{transform:scale(1.1);box-shadow:0 0 0 7px color-mix(in srgb,var(--ok) 30%,transparent)}100%{transform:scale(1);box-shadow:0 0 0 0 transparent}}
+.fx-bad{animation:fxBad .42s ease calc(var(--i,0)*100ms) both}
+@keyframes fxBad{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.sol{animation:fxSol .35s ease both}
+@keyframes fxSol{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.fx-fb{animation:fxFb .4s ease both}
+@keyframes fxFb{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+/* ayudas y respuestas desplegables */
+details[open]>:not(summary){animation:fxReveal .42s cubic-bezier(.2,.8,.3,1) both}
+@keyframes fxReveal{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:none}}
+.fx-in{animation:fxReveal .45s cubic-bezier(.2,.8,.3,1) both}
+/* errores cargados en R */
+#redo>li{animation:fxUp .4s ease both}
+#redo>li:nth-child(2){animation-delay:.07s}#redo>li:nth-child(3){animation-delay:.14s}#redo>li:nth-child(4){animation-delay:.21s}#redo>li:nth-child(5){animation-delay:.28s}#redo>li:nth-child(n+6){animation-delay:.35s}
+/* casillas del roleplay y la tarea */
+.ck.fx-pop{animation:fxPop .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes fxPop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+/* progreso */
+.prog.fx-pulse{animation:fxPulse .7s ease}
+@keyframes fxPulse{0%,100%{transform:scale(1)}40%{transform:scale(1.04);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--accent) 55%,transparent))}}
+/* confeti */
+.cf-wrap{position:fixed;width:0;height:0;z-index:60;pointer-events:none}
+.cf{position:absolute;left:-4px;top:-6px;width:8px;height:12px;border-radius:2px;background:var(--c);opacity:0;animation:cfFly 1.2s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes cfFly{0%{opacity:1;transform:translate(0,0) rotate(0)}45%{opacity:1;transform:translate(calc(var(--dx)*.8),var(--up)) rotate(calc(var(--rot)*.5))}100%{opacity:0;transform:translate(var(--dx),var(--fall)) rotate(var(--rot))}}
+@media(prefers-reduced-motion:reduce){.fx-hide>*{opacity:1!important}.fx-show>*,.fx-ok,.fx-bad,.sol,.fx-fb,details[open]>:not(summary),.fx-in,#redo>li,.ck.fx-pop,.prog.fx-pulse,section.fx-num>h2 .num{animation:none!important}.cf-wrap{display:none}}
+@media print{.fx-hide>*{opacity:1!important;animation:none!important}.snd,.cf-wrap{display:none!important}}
+.tb{border-collapse:collapse;width:100%;font-size:14.5px}.scr{overflow-x:auto;margin:14px 0}
+.tb th,.tb td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tb thead th{font:600 12px var(--f-data);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-faint)}
+.tb td:first-child{font-weight:600}.tb .en.b{display:block}
+.dq{font:600 17px/1.5 var(--f-display);margin:0 0 14px}.dq .cue{margin:0 10px 0 0;vertical-align:middle}.dq .en{font-weight:400}
+.vs{font:600 13.5px var(--f-body);color:var(--vc);margin:2px 0 0}.tc .exm{font-size:14px;margin:8px 0 0;line-height:1.5}.tc .exm .en{display:block;margin-top:2px}
+.tc .vv{font-size:20px}
+.gt{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:12px;padding-top:34px;margin:6px 0 14px}
+.gl{position:absolute;left:0;right:0;top:11px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--pur));transform-origin:left}
+.gn{position:relative;font:600 14.5px/1.35 var(--f-display)}
+.gn:before{content:"";position:absolute;left:0;top:-31px;width:14px;height:14px;border-radius:50%;background:var(--paper-raised);border:3px solid var(--accent)}
+.gn small{display:block;font:500 12.5px var(--f-body);color:var(--ink-soft);margin-top:3px}
+@keyframes gLine{from{transform:scaleX(0)}}
+.anim.ready:not(.play) .gl{transform:scaleX(0)}.anim.play .gl{animation:gLine 1.4s ease-out .1s both}
+.mg3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.mg3 .card h3{font-size:15px}
+.anim .note{margin:12px 0 0;max-width:none}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opt,.wd,.mb{font:600 14.5px var(--f-body);border:1px solid var(--line-strong);background:var(--paper-raised);color:var(--ink);border-radius:999px;padding:7px 16px;min-height:40px;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.opt:hover:not(:disabled),.wd:hover:not(:disabled),.mb:hover:not(.ok){border-color:var(--accent)}
+.opt.ok,.wd.ok,.mb.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt.bad,.wd.bad{background:color-mix(in srgb,var(--family) 12%,var(--paper-raised));border-color:var(--family);color:var(--family)}
+.opt:disabled:not(.ok):not(.bad){opacity:.5;cursor:default}
+.mb.sel{border-color:var(--accent);background:var(--accent-soft)}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.wd{border-radius:10px;padding:5px 10px;font-weight:500;min-height:36px}
+.wd.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-text)}
+.sp-chk{min-height:38px!important;margin:0!important;padding:4px 14px!important}
+.fix{margin-top:10px}.fix input{margin-left:6px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}.ml,.mr{display:grid;gap:8px;align-content:start}
+.mb{border-radius:var(--r-sm);text-align:left;font-weight:500}.mb .en{display:block}
+.qw2{font:600 16px var(--f-display)}.fb{min-height:1px}
+input.w{display:inline-block;width:min(100%,260px);margin:0 0 0 6px}
+@media(max-width:560px){.mt{grid-template-columns:1fr 1fr;gap:8px}.mb{padding:8px 10px;font-size:13.5px}}
+}
+
+/* ===== Ajustes visuales del tema editorial ===== */
+body{background:var(--paper)}
+h1,h2,h3,.card h3{font-weight:500}h1{letter-spacing:-.01em}h2{letter-spacing:-.005em}
+h1 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--accent-text);font-style:italic}
+.eyebrow,.meta-row,.toc-h,.lyr h4,.chip small,.wr small{text-transform:none;letter-spacing:0}
+.eyebrow{font-size:13px}.toc a{font-family:var(--f-body)}
+section{box-shadow:none}
+.bar{background:color-mix(in srgb,var(--paper-alt) 92%,transparent)}
+.seg{border-radius:8px;background:var(--paper-alt);border-color:var(--line)}.seg button{border-radius:6px;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--paper-raised);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.btn{border-radius:8px}.nav-btn{border-radius:8px}.num{border-radius:8px}
+@media(max-width:560px){}
+.toc{border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.bub{border-radius:12px;border-bottom-left-radius:4px}.bub.you{border-bottom-left-radius:12px;border-bottom-right-radius:4px}
+.chip{border-radius:10px}input.g{border-radius:6px 6px 0 0}
+.prog-track i{background:var(--accent)}
+
+/* ===== Accesibilidad ===== */
+body{font-size:16px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:var(--paper-raised);color:var(--ink);border:2px solid var(--accent-text);border-radius:8px;padding:8px 14px;font:600 14px var(--f-body)}
+.skip:focus{top:calc(env(safe-area-inset-top,0px) + 8px)}main:focus{outline:none}
+.btn{min-height:44px}.bar .btn,.bar .seg button,.nav-btn{min-height:40px}.nav-btn{width:40px;height:40px}
+.seg button,.anim-re,.anim-snd{min-height:36px}input.g,input.w{min-height:38px}
+label.ck input[type=checkbox]{width:20px;height:20px;top:10px}
+input.w,textarea{border-color:var(--ctl)}input.g{border-bottom-color:var(--ctl)}.btn.alt,.seg,.nav-btn,.opt,.wd,.mb,.anim-re,.anim-snd{border-color:var(--ctl)}
+.opt,.wd,.mb,.anim-re,.anim-snd{border-radius:var(--r-sm);min-height:40px}
+.anim-re,.anim-snd{padding:6px 14px;font:600 13px var(--f-body)}
+.acc-bar button{min-height:40px}
+.sp-chk{min-height:40px!important}
+input.ok{border-color:var(--ok)}input.bad{border-color:var(--family);border-style:dashed}input.seen{border-color:var(--ink-faint)}
+.cue,.anim-re,.anim-snd,.prog-n{font-size:12.5px}summary{font-size:14px}.strip small,.chip small,.wr small{font-size:12px}
+@media (prefers-contrast:more){:root:root{--ink-faint:var(--ink-soft);--line:var(--ctl);--line-strong:var(--ctl);--line-card:var(--ctl)}}
+@media (forced-colors:active){.seg button[aria-pressed="true"],.nav-btn[aria-expanded="true"]{outline:2px solid Highlight}.num{border:1px solid CanvasText}.prog-track i{background:Highlight}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.cf-wrap{display:none!important}header .wrap>*,section,section>h2,.grp.mg{transform:none!important}}
+
+/* ===== Daniela: ajustes al sistema de diseño ===== */
+@media(max-width:560px){.cue{white-space:normal}}
+.opt.ok::before,.wd.ok::before{content:'✓ '}.opt.bad::before,.wd.bad::before{content:'✕ '}
+.acc-bar{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;display:flex;gap:6px;padding:6px 8px;background:var(--paper-raised);border:1px solid var(--ctl);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.acc-bar[hidden]{display:none}
+.acc-bar button{min-width:38px;min-height:38px;padding:0 10px;border:1px solid var(--ctl);border-radius:8px;background:var(--paper-alt);color:var(--ink);font:600 15px var(--f-body);cursor:pointer}
+.acc-bar button:hover{border-color:var(--accent);color:var(--accent-text)}
+.hw-prog{display:inline-block;vertical-align:middle;width:90px;height:6px;margin-left:10px;border-radius:999px;background:var(--paper-alt);border:1px solid var(--line);overflow:hidden}
+.hw-prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+.hw-prog[data-full] i{background:var(--ok)}
+@media print{.acc-bar{display:none!important}}
+
+/* ===== Resaltados en explicaciones ===== */
+:root{--hl-bg:rgba(217,155,38,.18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hl-bg:rgba(224,178,90,.22)}}
+:root[data-theme="dark"]{--hl-bg:rgba(224,178,90,.22)}
+.v,mark{background:var(--hl-bg);color:var(--ink);padding:1px 5px;border-radius:4px;font-weight:600;font-style:normal;text-decoration:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.v.vb-es,.v.vb-esta,.v.vb-hay,.vb{color:var(--vc);background:color-mix(in srgb,var(--vc) 13%,transparent);text-decoration:none}
+.sub em:not(.en),.note em:not(.en){background:var(--accent-soft);color:var(--accent-text);padding:1px 5px;border-radius:4px;font-style:normal;font-weight:600}
+.box em:not(.en){background:var(--paper-raised);border:1px solid var(--accent-line);color:var(--accent-text);padding:1px 5px;border-radius:4px;font-style:normal;font-weight:600}
+.box{border-left:4px solid var(--accent)}
+#sP .note,.anim .note{background:var(--paper-alt);border-left:3px solid var(--amber);padding:8px 12px;border-radius:0 var(--r-sm) var(--r-sm) 0;color:var(--ink-soft)}
+@media (prefers-contrast:more){.v,mark{outline:1px solid var(--amber)}}
+header{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 9%,var(--paper-alt)) 0%,var(--paper) 100%);border-bottom:1px solid var(--line);padding-bottom:22px}
+
+/* ===== Barra superior en una sola línea ===== */
+.bar{flex-wrap:nowrap;gap:6px;overflow:visible}
+.bar>*{flex-shrink:0}
+.bar .seg button{padding:5px 10px;font-size:12.5px;white-space:nowrap}
+.bar .prog{flex:1 1 68px;min-width:54px;gap:6px}
+.bar .prog-n{min-width:2.8em;font-size:12px}
+.bar .btn{padding:6px 11px;font-size:12.5px;white-space:nowrap}
+.bar .btn.snd{padding:6px 10px}
+@media(max-width:680px){.bar .snd-t{display:none}}
+@media(max-width:520px){.bar{gap:4px}.bar .seg button,.bar .btn{padding:5px 8px;font-size:11.5px}.bar .prog{min-width:42px}.bar .prog-track{display:none}}
+</style></head>
+<body data-accent="esmeralda" data-lang="both"><a class="skip" href="#main">Saltar al contenido</a><header><div class="wrap"><p class="eyebrow"><span class="dot"></span>ESPAÑOL · Daniela · B2 · Clase 6 · 23 de noviembre</p><h1>Quiero que Taormina <em>respire</em></h1><p class="lede">Sexta clase del camino a B2: el subjuntivo entra en tu vida — <b class="v">quiero que</b>, <b class="v">espero que</b>, <b class="v">no creo que</b> — para hablar del turismo masivo en Taormina y Noto y preparar tu conversación oral.<span class="en b"> Sesta lezione verso il B2: il congiuntivo entra nella tua vita — quiero que, espero que, no creo que — per parlare del turismo di massa a Taormina e Noto e preparare la tua conversazione orale.</span></p><div class="meta-row"><div>Duración<strong>90 min</strong></div><div>Foco B2<strong>subjuntivo en sustantivas</strong></div><div>Repaso A1<strong>preposiciones de lugar</strong></div><div>Tarea DELE<strong>conversación oral</strong></div></div></div></header><main class="wrap" id="main" tabindex="-1"><div class="bar" role="toolbar" aria-label="Controles de la página"><button type="button" class="nav-btn" id="navBtn" aria-label="Menú de ejercicios" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 5.5h14"></path><path d="M3 10h14"></path><path d="M3 14.5h14"></path></svg></button><nav class="toc" id="toc" aria-label="Ejercicios" hidden></nav><div class="seg" id="lang" role="group" aria-label="Idioma"><button type="button" data-lang="es" aria-pressed="false">Solo español</button><button type="button" data-lang="both" aria-pressed="true">Español + Italiano</button></div><div class="prog" id="prog" role="progressbar" aria-label="Progreso de la clase" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><div class="prog-track"><i id="progFill"></i></div><span class="prog-n" id="progN">0/0</span></div><button type="button" class="btn alt snd" id="sndBtn" aria-pressed="false" aria-label="Efectos de sonido">♪<span class="snd-t"> Sonido</span></button><button type="button" class="btn alt theme" id="themeBtn" aria-pressed="false"><span id="themeLbl">Modo oscuro</span></button></div><div class="box" style="margin-top:22px"><p class="bt"><b>Plan de la clase:</b><span class="en"> Piano della lezione:</span></p><ol class="how"><li>Calentamiento: preposiciones de lugar</li><li>Mapa del subjuntivo: quiero que…</li><li>Elige la forma</li><li>Taormina y Noto respiran</li><li>Encuentra el error</li><li>Cambia el modo</li><li>Emparejar columnas</li><li>Tu conversación oral</li></ol></div><section id="sP"><h2><span class="num">P</span>El subjuntivo en sustantivas · esquema, gráfico y mapa<span class="en"> Il congiuntivo nelle completive: schema, grafico e mappa</span></h2><p class="sub">Tres animaciones: esquema, gráfico y mapa. Pulsa «Otra vez» para repetirlas.</p><div class="box"><p>Cuando el deseo y la duda mandan, el verbo se inclina: <b class="v">quiero que vayas</b>.<span class="en b"> Quando il desiderio e il dubbio comandano, il verbo si piega: quiero que vayas.</span></p><div class="strip"><span>espero que sea</span><span>dudo que venga</span><span>ojalá haya</span></div></div><div class="anim"><div class="anim-st a4" aria-hidden="false"><p class="dq t" style="--d:.1s"><span class="cue">esquema</span>¿el verbo de antes dice realidad… o deseo, duda, valoración? <b class="v">creo que es · quiero que sea</b><span class="en b"> Il verbo di prima dice realtà o desiderio, dubbio, valutazione?</span></p><div class="tri"><div class="tc cv-es t" style="--d:0.5s"><span class="qq">Realidad</span><span class="ar"></span><span class="vv">indicativo</span><span class="vs"><b class="v">creo que es · pienso que tiene</b></span><p class="exm"><b class="v">Creo que</b> Taormina <b class="v">es</b> única.<span class="en b"> Afirmar la realidad mantiene el indicativo.</span></p></div><div class="tc cv-esta t" style="--d:1.4s"><span class="qq">Deseo · duda · valoración</span><span class="ar"></span><span class="vv">subjuntivo</span><span class="vs"><b class="v">quiero que sea · dudo que sea</b></span><p class="exm"><b class="v">Quiero que</b> la ciudad <b class="v">respire</b>; <b class="v">no creo que</b> los precios <b class="v">bajen</b>.<span class="en b"> Con deseo, duda o valorazione, el verbo de dentro se inclina: subjuntivo.</span></p></div></div></div><div class="anim-foot"><button type="button" class="anim-snd" aria-pressed="false" aria-label="Activar o desactivar el sonido">♪ Sonido</button><button type="button" class="anim-re" aria-label="Ver la animación otra vez">↻ Otra vez<span class="en"> · Ancora</span></button></div></div><div class="anim"><div class="anim-st"><p class="dq t" style="--d:.1s"><span class="cue">gráfico</span>la frase dentro de la frase</p><div class="gt"><i class="gl"></i><div class="gn t" style="--d:0.5s">quiero que<small>Deseo</small></div><div class="gn t" style="--d:0.9s">dudo que<small>Duda</small></div><div class="gn t" style="--d:1.4s">me gusta que<small>Valoración</small></div></div><p class="note t" style="--d:2.0s">El subjuntivo vive dentro de otra frase: <b class="v">Quiero [que la ciudad respire]</b>. El disparador (querer, dudar, es una pena) decide si el verbo de dentro se inclina o no.<span class="en b"> Il congiuntivo vive dentro un’altra frase: il verbo reggente (querer, dudar, es una pena) decide se il verbo interno si piega.</span></p></div><div class="anim-foot"><button type="button" class="anim-snd" aria-pressed="false" aria-label="Activar o desactivar el sonido">♪ Sonido</button><button type="button" class="anim-re" aria-label="Ver la animación otra vez">↻ Otra vez<span class="en"> · Ancora</span></button></div></div><div class="anim"><div class="anim-st"><p class="dq t" style="--d:.1s"><span class="cue">mapa</span>El subjuntivo en sustantivas · esquema, gráfico y mapa<span class="en b"> Il congiuntivo nelle completive: schema, grafico e mappa</span></p><div class="mg3"><div class="card"><h3>Deseo</h3><div class="strip"><span class="t" style="--d:0.30s">quiero que</span><span class="t" style="--d:0.42s">espero que</span><span class="t" style="--d:0.54s">deseo que</span><span class="t" style="--d:0.66s">ojalá</span><span class="t" style="--d:0.78s">pedimos que</span></div><p class="note t" style="--d:0.9s"><span class="en b"> Voglio che, spero che, magari: il congiuntivo del desiderio.</span></p></div><div class="card"><h3>Duda</h3><div class="strip"><span class="t" style="--d:0.65s">dudo que</span><span class="t" style="--d:0.77s">no creo que</span><span class="t" style="--d:0.89s">no pienso que</span><span class="t" style="--d:1.01s">no parece que</span><span class="t" style="--d:1.13s">tal vez</span></div><p class="note t" style="--d:1.2s">Ojo: «creo que» afirmativo → indicativo; con «no», subjuntivo.<span class="en b"> Attenzione: «creo que» affermativo indica realtà.</span></p></div><div class="card"><h3>Valoración</h3><div class="strip"><span class="t" style="--d:1.00s">me gusta que</span><span class="t" style="--d:1.12s">me molesta que</span><span class="t" style="--d:1.24s">es una pena que</span><span class="t" style="--d:1.36s">es normal que</span><span class="t" style="--d:1.48s">me sorprende que</span></div><p class="note t" style="--d:1.6s"><span class="en b"> Mi piace che, mi dà fastidio che: il congiuntivo dell’emozione.</span></p></div></div></div><div class="anim-foot"><button type="button" class="anim-snd" aria-pressed="false" aria-label="Activar o desactivar el sonido">♪ Sonido</button><button type="button" class="anim-re" aria-label="Ver la animación otra vez">↻ Otra vez<span class="en"> · Ancora</span></button></div></div></section><section id="s1"><h2><span class="num">1</span>Calentamiento: preposiciones de lugar<span class="en"> Riscaldamento: preposizioni di luogo</span></h2><p class="sub"><span class="cue">Repaso A1 · 10 min</span> Completa con <b class="v">a, en, de, desde, hasta, junto a</b>. Fíjate en dónde está cada cosa.<span class="en b"> Completa con a, en, de, desde, hasta, junto a. Guarda dove sta ogni cosa.</span></p><div class="grp" data-u="s1" data-k="gap"><div class="strip"><span>a<span class="en"> a</span></span><span>en<span class="en"> in</span></span><span>de<span class="en"> di</span></span><span>desde<span class="en"> da</span></span><span>hasta<span class="en"> fino a</span></span><span>junto a<span class="en"> accanto a</span></span></div><ol class="ex"><li>Voy <input class="g" type="text" data-a="a" aria-label="hueco"> Noto en autobús.<span class="en"> Vado a Noto in autobus.</span></li><li>El teatro de Taormina está <input class="g" type="text" data-a="en" aria-label="hueco"> lo alto del monte.<span class="en"> Il teatro di Taormina è in cima al monte.</span></li><li>La playa está <input class="g" type="text" data-a="cerca de" aria-label="hueco"> el centro.<span class="en"> La spiaggia è vicino al centro.</span></li><li>Ven <input class="g" type="text" data-a="desde" aria-label="hueco"> Catania por la autopista.<span class="en"> Vieni da Catania per l’autostrada.</span></li><li>Caminamos <input class="g" type="text" data-a="hasta" aria-label="hueco"> el mirador.<span class="en"> Camminiamo fino al belvedere.</span></li><li>El bar del jardín está <input class="g" type="text" data-a="dentro de" aria-label="hueco"> el palacio.<span class="en"> Il bar del giardino è dentro il palazzo.</span></li><li>Noto queda <input class="g" type="text" data-a="a" aria-label="hueco"> treinta kilómetros de Siracusa.<span class="en"> Noto dista trenta chilometri da Siracusa.</span></li><li>La taquilla está <input class="g" type="text" data-a="junto a" aria-label="hueco"> la entrada.<span class="en"> La biglietteria è accanto all’ingresso.</span></li><li>Compramos cannoli <input class="g" type="text" data-a="de" aria-label="hueco"> camino a la villa.<span class="en"> Compriamo cannoli lungo la strada per la villa.</span></li><li>El sol se pone <input class="g" type="text" data-a="sobre" aria-label="hueco"> el mar: qué foto.<span class="en"> Il sole tramonta sul mare: che foto.</span></li></ol><button type="button" class="btn" data-check>Comprobar<span class="en"> · Verifica</span></button><p class="fb" aria-live="polite"></p></div></section><section id="s2"><h2><span class="num">2</span>Mapa del subjuntivo: quiero que…<span class="en"> La mappa del congiuntivo: quiero que…</span></h2><p class="sub"><span class="cue">Gramática B2 · 30 min</span> Cuando el deseo, la duda o la valoración mandan, el verbo de dentro se inclina: subjuntivo. Fíjate en las formas irregulares.<span class="en b"> Quando desiderio, dubbio o valutazione comandano, il verbo interno si piega: congiuntivo. Guarda le forme irregolari.</span></p><div class="scr"><table class="tb"><thead><tr><th>Verbo</th><th>Indicativo</th><th>Subjuntivo</th><th>Cuándo</th></tr></thead><tbody><tr><td>ser<span class="en b">essere</span></td><td>es</td><td>sea</td><td>quiero que sea</td></tr><tr><td>ir<span class="en b">andare</span></td><td>voy</td><td>vaya</td><td>ojalá vaya</td></tr><tr><td>tener<span class="en b">avere</span></td><td>tengo</td><td>tenga</td><td>es normal que tenga</td></tr><tr><td>hacer<span class="en b">fare</span></td><td>hago</td><td>haga</td><td>dudo que haga</td></tr><tr><td>estar<span class="en b">stare</span></td><td>estoy</td><td>esté</td><td>no creo que esté</td></tr></tbody></table></div><div class="box"><p>Los disparadores construyen una frase dentro de otra: «Quiero [que la ciudad respire]». Si afirmas la realidad — <b class="v">creo que es</b> — el indicativo se queda.<span class="en b"> I verbi reggenti costruiscono una frase dentro un’altra. Se affermi la realtà, resta l’indicativo.</span></p></div></section><section id="s3"><h2><span class="num">3</span>Elige la forma<span class="en"> Scegli la forma</span></h2><p class="sub"><span class="cue">Práctica · 15 min</span> Elige la forma correcta. Pulsa 1, 2 o 3 en el teclado.<span class="en b"> Scegli la forma corretta. Premi 1, 2 o 3 sulla tastiera.</span></p><div class="grp" data-u="s3" data-k="mcq"><ol class="ex"><li data-a="guarde" data-x="Deseo con «quiero que»: subjuntivo «guarde»." data-xi="Desiderio con «quiero que»: congiuntivo «guarde»."><span class="qw2">Quiero que Taormina ___ su encanto.</span><span class="en"> Voglio che Taormina conservi il suo fascino.</span><div class="opts"><button type="button" class="opt">guarde</button><button type="button" class="opt">guarda</button><button type="button" class="opt">guardará</button></div></li><li data-a="deja" data-x="«Creo que» (afirmativo) mantiene el indicativo: «deja»." data-xi="«Creo que» (affermativo) mantiene l’indicativo: «deja»."><span class="qw2">Creo que el turismo ___ mucho dinero al pueblo.</span><span class="en"> Credo che il turismo porti molto denaro al paese.</span><div class="opts"><button type="button" class="opt">deja</button><button type="button" class="opt">deje</button><button type="button" class="opt">dejará</button></div></li><li data-a="estén" data-x="Negar la creencia abre el subjuntivo: «estén»." data-xi="Negare la credenza apre il congiuntivo: «estén»."><span class="qw2">No creo que los vecinos ___ contentos con las colas.</span><span class="en"> Non credo che i vicini siano contenti delle code.</span><div class="opts"><button type="button" class="opt">estén</button><button type="button" class="opt">están</button><button type="button" class="opt">estarán</button></div></li><li data-a="estén" data-x="Valoración con «es una pena que»: subjuntivo «estén»." data-xi="Valutazione con «es una pena que»: congiuntivo «estén»."><span class="qw2">Es una pena que las calles ___ tan llenas en agosto.</span><span class="en"> È un peccato che le strade siano così piene ad agosto.</span><div class="opts"><button type="button" class="opt">estén</button><button type="button" class="opt">están</button><button type="button" class="opt">estaría</button></div></li><li data-a="estemos" data-x="Deseo con «espero que»: subjuntivo «estemos»." data-xi="Desiderio con «espero que»: congiuntivo «estemos»."><span class="qw2">Espero que tú y yo ___ pronto en Noto.</span><span class="en"> Spero che tu ed io siamo presto a Noto.</span><div class="opts"><button type="button" class="opt">estemos</button><button type="button" class="opt">estamos</button><button type="button" class="opt">estaremos</button></div></li><li data-a="mires" data-x="Valoración con «me gusta que»: subjuntivo «mires»." data-xi="Valutazione con «me gusta que»: congiuntivo «mires»."><span class="qw2">Me gusta que ___ el barroco con calma.</span><span class="en"> Mi piace che tu guardi il barocco con calma.</span><div class="opts"><button type="button" class="opt">mires</button><button type="button" class="opt">miras</button><button type="button" class="opt">mirarás</button></div></li><li data-a="haga" data-x="Duda con «dudo que»: subjuntivo «haga»." data-xi="Dubbio con «dudo que»: congiuntivo «haga»."><span class="qw2">Dudo que el ayuntamiento ___ tantas obras este año.</span><span class="en"> Dubito che il comune faccia così tanti cantieri quest’anno.</span><div class="opts"><button type="button" class="opt">haga</button><button type="button" class="opt">hace</button><button type="button" class="opt">hará</button></div></li><li data-a="haya" data-x="«Ojalá» siempre va con subjuntivo: «haya»." data-xi="«Ojalá» va sempre col congiuntivo: «haya»."><span class="qw2">Ojalá ___ un poco de lluvia este verano.</span><span class="en"> Magari ci fosse un po’ di pioggia quest’estate.</span><div class="opts"><button type="button" class="opt">haya</button><button type="button" class="opt">hay</button><button type="button" class="opt">habrá</button></div></li><li data-a="tengan" data-x="Valoración de lo normal: subjuntivo «tengan»." data-xi="Valutazione del normale: congiuntivo «tengan»."><span class="qw2">Es normal que los turistas ___ calor en julio.</span><span class="en"> È normale che i turisti abbiano caldo a luglio.</span><div class="opts"><button type="button" class="opt">tengan</button><button type="button" class="opt">tienen</button><button type="button" class="opt">tendrán</button></div></li><li data-a="necesita" data-x="«Pienso que» afirmativo: indicativo «necesita»." data-xi="«Pienso que» affermativo: indicativo «necesita»."><span class="qw2">Pienso que el centro histórico ___ protecciones mejores.</span><span class="en"> Penso che il centro storico abbia bisogno di protezioni migliori.</span><div class="opts"><button type="button" class="opt">necesita</button><button type="button" class="opt">necesite</button><button type="button" class="opt">necesitará</button></div></li></ol><p class="fb" aria-live="polite"></p></div></section><section id="s4"><h2><span class="num">4</span>Taormina y Noto respiran<span class="en"> Taormina e Noto respirano</span></h2><p class="sub"><span class="cue">Tema · 25 min</span> Completa las opiniones sobre el turismo con subjuntivo o indicativo según el disparador. Las tildes cuentan.<span class="en b"> Completa le opinioni sul turismo con congiuntivo o indicativo secondo il verbo reggente. Gli accenti contano.</span></p><div class="grp" data-u="s4" data-k="gap"><div class="strip"><span>proteger<span class="en"> proteggere</span></span><span>respirar<span class="en"> respirare</span></span><span>respetar<span class="en"> rispettare</span></span><span>perder<span class="en"> perdere</span></span><span>venir<span class="en"> venire</span></span><span>quedarse<span class="en"> restare</span></span></div><ol class="ex"><li>Ojalá el turismo no <input class="g" type="text" data-a="destruya" aria-label="hueco"> lo que ama la gente.<span class="en"> Magari il turismo non distrugga ciò che la gente ama.</span></li><li>Es una pena que Taormina <input class="g" type="text" data-a="pierda" aria-label="hueco"> a sus vecinos.<span class="en"> È un peccato che Taormina perda i suoi abitanti.</span></li><li>Quiero que las ciudades <input class="g" type="text" data-a="respiren" aria-label="hueco"> en invierno.<span class="en"> Voglio che le città respirino d’inverno.</span></li><li>No creo que el ayuntamiento <input class="g" type="text" data-a="permita" aria-label="hueco"> más hoteles.<span class="en"> Non credo che il comune permetta altri hotel.</span></li><li>Me molesta que la playa <input class="g" type="text" data-a="esté" aria-label="hueco"> sucia en agosto.<span class="en"> Mi dà fastidio che la spiaggia sia sporca ad agosto.</span></li><li>Espero que los visitantes <input class="g" type="text" data-a="vengan" aria-label="hueco"> en primavera.<span class="en"> Spero che i visitatori vengano in primavera.</span></li><li>Esperamos que los turistas <input class="g" type="text" data-a="respeten" aria-label="hueco"> las escalinatas.<span class="en"> Speriamo che i turisti rispettino le scalinate.</span></li><li>La ciudad necesita que la gente se <input class="g" type="text" data-a="quede" aria-label="hueco"> todo el año.<span class="en"> La città ha bisogno che la gente resti tutto l’anno.</span></li><li>No es justo que las casas se <input class="g" type="text" data-a="conviertan" aria-label="hueco"> en pisos turísticos.<span class="en"> Non è giusto che le case diventino appartamenti turistici.</span></li><li>Ojalá todo el mundo <input class="g" type="text" data-a="pueda" aria-label="hueco"> vivir de su arte.<span class="en"> Magari tutti possano vivere della propria arte.</span></li></ol><button type="button" class="btn" data-check>Comprobar<span class="en"> · Verifica</span></button><p class="fb" aria-live="polite"></p></div></section><section id="s5"><h2><span class="num">5</span>Encuentra el error<span class="en"> Trova l&#39;errore</span></h2><p class="sub"><span class="cue">Revisión · 8 min</span> En cada frase hay una forma verbal incorrecta. Pulsa la palabra que está mal.<span class="en b"> In ogni frase c&#39;è una forma verbale sbagliata. Premi la parola sbagliata.</span></p><div class="grp" data-u="s5" data-k="sp"><ol class="ex"><li data-w="su"><div class="words"><button type="button" class="wd">Quiero</button><button type="button" class="wd">que</button><button type="button" class="wd">la</button><button type="button" class="wd">ciudad</button><button type="button" class="wd">guarda</button><button type="button" class="wd">su</button><button type="button" class="wd">encanto.</button></div><span class="en"> Voglio che la città conservi il suo fascino.</span><div class="fix" hidden><span class="cue">escribe la forma correcta<span class="en"> · scrivi la forma corretta</span></span><input class="g" type="text" data-a="guarde" aria-label="forma correcta"></div></li><li data-w="todos"><div class="words"><button type="button" class="wd">No</button><button type="button" class="wd">creo</button><button type="button" class="wd">que</button><button type="button" class="wd">los</button><button type="button" class="wd">turistas</button><button type="button" class="wd">son</button><button type="button" class="wd">todos</button><button type="button" class="wd">iguales.</button></div><span class="en"> Non credo che i turisti siano tutti uguali.</span><div class="fix" hidden><span class="cue">escribe la forma correcta<span class="en"> · scrivi la forma corretta</span></span><input class="g" type="text" data-a="sean" aria-label="forma correcta"></div></li><li data-w="hace"><div class="words"><button type="button" class="wd">Ojalá</button><button type="button" class="wd">hace</button><button type="button" class="wd">sol</button><button type="button" class="wd">para</button><button type="button" class="wd">la</button><button type="button" class="wd">excursión.</button></div><span class="en"> Magari faccia sole per la gita.</span><div class="fix" hidden><span class="cue">escribe la forma correcta<span class="en"> · scrivi la forma corretta</span></span><input class="g" type="text" data-a="haga" aria-label="forma correcta"></div></li><li data-w="pronto"><div class="words"><button type="button" class="wd">Espero</button><button type="button" class="wd">que</button><button type="button" class="wd">vienes</button><button type="button" class="wd">pronto</button><button type="button" class="wd">a</button><button type="button" class="wd">Noto.</button></div><span class="en"> Spero che tu venga presto a Noto.</span><div class="fix" hidden><span class="cue">escribe la forma correcta<span class="en"> · scrivi la forma corretta</span></span><input class="g" type="text" data-a="vengas" aria-label="forma correcta"></div></li><li data-w="visitas"><div class="words"><button type="button" class="wd">Me</button><button type="button" class="wd">gusta</button><button type="button" class="wd">que</button><button type="button" class="wd">visitas</button><button type="button" class="wd">el</button><button type="button" class="wd">museo</button><button type="button" class="wd">con</button><button type="button" class="wd">calma.</button></div><span class="en"> Mi piace che tu visiti il museo con calma.</span><div class="fix" hidden><span class="cue">escribe la forma correcta<span class="en"> · scrivi la forma corretta</span></span><input class="g" type="text" data-a="visites" aria-label="forma correcta"></div></li><li data-w="precios"><div class="words"><button type="button" class="wd">Es</button><button type="button" class="wd">una</button><button type="button" class="wd">pena</button><button type="button" class="wd">que</button><button type="button" class="wd">los</button><button type="button" class="wd">precios</button><button type="button" class="wd">suben</button><button type="button" class="wd">tanto.</button></div><span class="en"> È un peccato che i prezzi salgano così tanto.</span><div class="fix" hidden><span class="cue">escribe la forma correcta<span class="en"> · scrivi la forma corretta</span></span><input class="g" type="text" data-a="suban" aria-label="forma correcta"></div></li><li data-w="necesite"><div class="words"><button type="button" class="wd">Creo</button><button type="button" class="wd">que</button><button type="button" class="wd">la</button><button type="button" class="wd">ciudad</button><button type="button" class="wd">necesite</button><button type="button" class="wd">más</button><button type="button" class="wd">cultura.</button></div><span class="en"> Credo che la città abbia bisogno di più cultura.</span><div class="fix" hidden><span class="cue">escribe la forma correcta<span class="en"> · scrivi la forma corretta</span></span><input class="g" type="text" data-a="necesita" aria-label="forma correcta"></div></li><li data-w="aburre"><div class="words"><button type="button" class="wd">Dudo</button><button type="button" class="wd">que</button><button type="button" class="wd">el</button><button type="button" class="wd">barroco</button><button type="button" class="wd">aburre.</button></div><span class="en"> Dubito che il barocco sia noioso.</span><div class="fix" hidden><span class="cue">escribe la forma correcta<span class="en"> · scrivi la forma corretta</span></span><input class="g" type="text" data-a="aburra" aria-label="forma correcta"></div></li><li data-w="llena"><div class="words"><button type="button" class="wd">Es</button><button type="button" class="wd">normal</button><button type="button" class="wd">que</button><button type="button" class="wd">Taormina</button><button type="button" class="wd">está</button><button type="button" class="wd">llena</button><button type="button" class="wd">en</button><button type="button" class="wd">verano.</button></div><span class="en"> È normale che Taormina sia piena d’estate.</span><div class="fix" hidden><span class="cue">escribe la forma correcta<span class="en"> · scrivi la forma corretta</span></span><input class="g" type="text" data-a="esté" aria-label="forma correcta"></div></li><li data-w="todo"><div class="words"><button type="button" class="wd">Ojalá</button><button type="button" class="wd">los</button><button type="button" class="wd">vecinos</button><button type="button" class="wd">se</button><button type="button" class="wd">quedan</button><button type="button" class="wd">todo</button><button type="button" class="wd">el</button><button type="button" class="wd">año.</button></div><span class="en"> Magari i vicini restassero tutto l’anno.</span><div class="fix" hidden><span class="cue">escribe la forma correcta<span class="en"> · scrivi la forma corretta</span></span><input class="g" type="text" data-a="queden" aria-label="forma correcta"></div></li></ol><p class="fb" aria-live="polite"></p></div></section><section id="s6"><h2><span class="num">6</span>Cambia el modo<span class="en"> Cambia il modo</span></h2><p class="sub"><span class="cue">Práctica · 8 min</span> Cambia el verbo a indicativo o subjuntivo según el disparador. Solo cambia el verbo.<span class="en b"> Cambia il verbo in indicativo o congiuntivo secondo il verbo reggente. Cambia solo il verbo.</span></p><div class="grp" data-u="s6" data-k="gap"><ol class="ex"><li>Los vecinos <b class="v">viven</b> en el centro. <span class="cue">Con «quiero que»</span><input class="w" type="text" data-a="vivan" aria-label="respuesta"><span class="en"> I vicini vivono in centro.</span></li><li>El ayuntamiento <b class="v">permite</b> más terrazas. <span class="cue">Con «no creo que»</span><input class="w" type="text" data-a="permita" aria-label="respuesta"><span class="en"> Il comune permette più terrazze.</span></li><li>Taormina <b class="v">pierde</b> encanto en agosto. <span class="cue">Con «es normal que»</span><input class="w" type="text" data-a="pierda" aria-label="respuesta"><span class="en"> Taormina perde fascino ad agosto.</span></li><li>La ciudad <b class="v">tiene</b> un teatro antiguo. <span class="cue">Con «ojalá»</span><input class="w" type="text" data-a="tenga" aria-label="respuesta"><span class="en"> La città ha un teatro antico.</span></li><li>Los turistas <b class="v">vienen</b> solo en verano. <span class="cue">Con «espero que»</span><input class="w" type="text" data-a="vengan" aria-label="respuesta"><span class="en"> I turisti vengono solo d’estate.</span></li><li>Noto <b class="v">es</b> una joya. <span class="cue">Con «me sorprende que»</span><input class="w" type="text" data-a="sea" aria-label="respuesta"><span class="en"> Noto è un gioiello.</span></li><li>El centro <b class="v">necesita</b> más fuentes. <span class="cue">Sin «no» (pienso que…)</span><input class="w" type="text" data-a="necesita" aria-label="respuesta"><span class="en"> Il centro ha bisogno di più fontane.</span></li><li>Las tiendas <b class="v">abren</b> hasta tarde. <span class="cue">Con «me molesta que»</span><input class="w" type="text" data-a="abran" aria-label="respuesta"><span class="en"> I negozi aprono fino a tardi.</span></li><li>La playa <b class="v">está</b> cerca. <span class="cue">Con «dudo que»</span><input class="w" type="text" data-a="esté" aria-label="respuesta"><span class="en"> La spiaggia è vicina.</span></li><li>Todo el mundo <b class="v">puede</b> pasear. <span class="cue">Con «ojalá»</span><input class="w" type="text" data-a="pueda" aria-label="respuesta"><span class="en"> Tutti possono passeggiare.</span></li></ol><button type="button" class="btn" data-check>Comprobar<span class="en"> · Verifica</span></button><p class="fb" aria-live="polite"></p></div></section><section id="s7"><h2><span class="num">7</span>Emparejar columnas<span class="en"> Abbina le colonne</span></h2><p class="sub"><span class="cue">Repaso · 7 min</span> Une cada disparador y verbo con su forma. Toca uno de cada columna.<span class="en b"> Abbina ogni verbo reggente e verbo alla sua forma. Tocca uno per colonna.</span></p><div class="grp" data-u="s7" data-k="mp"><div class="mt"><div class="ml"><button type="button" class="mb" data-a="respire">la ciudad · <b class="v">respirar</b> (quiero que)<span class="en"> respirare</span></button><button type="button" class="mb" data-a="vivan">los vecinos · <b class="v">vivir</b> (ojalá)<span class="en"> vivere</span></button><button type="button" class="mb" data-a="esté">la playa · <b class="v">estar</b> (dudo que)<span class="en"> essere</span></button><button type="button" class="mb" data-a="vengan">los turistas · <b class="v">venir</b> (espero que)<span class="en"> venire</span></button><button type="button" class="mb" data-a="pierda">Taormina · <b class="v">perder</b> (es normal que)<span class="en"> perdere</span></button><button type="button" class="mb" data-a="permita">el ayuntamiento · <b class="v">permitir</b> (no creo que)<span class="en"> permettere</span></button><button type="button" class="mb" data-a="sea">Noto · <b class="v">ser</b> (me sorprende que)<span class="en"> essere</span></button><button type="button" class="mb" data-a="abran">las tiendas · <b class="v">abrir</b> (me molesta que)<span class="en"> aprire</span></button><button type="button" class="mb" data-a="suban">los precios · <b class="v">subir</b> (es una pena que)<span class="en"> salire</span></button><button type="button" class="mb" data-a="pueda">todo el mundo · <b class="v">poder</b> (ojalá)<span class="en"> potere</span></button></div><div class="mr"><button type="button" class="mb">respire</button><button type="button" class="mb">vivan</button><button type="button" class="mb">esté</button><button type="button" class="mb">vengan</button><button type="button" class="mb">pierda</button><button type="button" class="mb">permita</button><button type="button" class="mb">sea</button><button type="button" class="mb">abran</button><button type="button" class="mb">suban</button><button type="button" class="mb">pueda</button></div></div><p class="fb" aria-live="polite"></p></div></section><section id="s8"><h2><span class="num">8</span>Tu conversación oral<span class="en"> La tua conversazione orale</span></h2><p class="sub"><span class="cue">Tarea tipo DELE · 25 min</span> Escribe el guion de una conversación de 100 palabras sobre el turismo en Sicilia, alternando deseos, dudas y valoraciones.<span class="en b"> Scrivi il copione di una conversazione di 100 parole sul turismo in Sicilia, alternando desideri, dubbi e valutazioni.</span></p><div class="box"><p class="bt"><b>Incluye:</b><span class="en"> Includi:</span></p><ul class="ph"><li>Un deseo: «Quiero que…», «Ojalá…».<span class="en"> Un desiderio: quiero che…, magari…</span></li><li>Una duda: «No creo que…», «Dudo que…».<span class="en"> Un dubbio: non credo che…, dubito che…</span></li><li>Una valoración: «Es una pena que…», «Me gusta que…».<span class="en"> Una valutazione: è un peccato che…, mi piace che…</span></li><li>La realidad: «Creo que…» con indicativo.<span class="en"> La realtà: creo che… con l’indicativo.</span></li></ul></div><div class="grp ckgrp" data-u="s8"><label for="hw" class="qw">Guion de la conversación oral</label><textarea id="hw" style="min-height:190px" aria-label="Guion de la conversación oral"></textarea><p class="note"><span id="wc">0 palabras</span></p><label class="ck"><input type="checkbox" id="goal0">3 subjuntivos: <b class="v">sea, tenga, vayan, respire, esté…</b></label><label class="ck"><input type="checkbox" id="goal1">1 disparador de <b class="v">deseo</b>: <b class="v">quiero que, espero que, ojalá…</b></label><label class="ck"><input type="checkbox" id="goal2">1 disparador de <b class="v">duda o valoración</b>: <b class="v">no creo que, es una pena que, me gusta que…</b></label><label class="ck"><input type="checkbox" id="goal3">100 palabras o más</label><button type="button" class="btn alt" id="cp">Texto al portapapeles<span class="en"> · Copia il testo</span></button><p class="fb" id="cpf" aria-live="polite"></p></div><div class="box"><p>En la conversación oral del DELE, alternar subjuntivo e indicativo es la llave del B2: pregunta, duda, valora y desea en la misma intervención.<span class="en b"> Nella prova orale del DELE, alternare congiuntivo e indicativo è la chiave del B2.</span></p></div></section><p class="note">Clase 6 · Daniela · Próxima clase: 30 de noviembre</p></main><script>const $=id=>document.getElementById(id);
+const K='daniela_clase6_v2';let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}};
+const eh=(a,b)=>a+'<span class="en"> · '+b+'</span>';
+const fe=(el,a,b)=>{el.textContent=a;const x=document.createElement('span');x.className='en';x.textContent=' · '+b;el.append(x)};
+const N=s=>s.toLowerCase().replace(/[¿?¡!.,;:«»]/g,'').replace(/\s+/g,' ').trim();
+const F=s=>N(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const DL=(a,b)=>{const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 99;const d=Array.from({length:m+1},(_,i)=>{const r=Array(n+1).fill(0);r[0]=i;return r});for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]};
+const AC=(v,A)=>{const nv=N(v);let best=null,bd=99;for(const a of A){const na=N(a);if(na===nv)return{ok:true,exact:true,val:a};const lim=na.length<=2?0:na.length<=3?1:2;const dist=DL(nv,na);if(dist<=lim&&dist<bd){bd=dist;best=a}}return best?{ok:true,exact:false,val:best}:{ok:false}};
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+S.done=S.done||{};
+const UN=[...document.querySelectorAll('.grp[data-u]')];
+function prog(){const t=UN.length,n=UN.filter(u=>S.done[u.dataset.u]).length,P=$('prog');
+ $('progFill').style.width=(t?n/t*100:0)+'%';$('progN').textContent=(t&&n===t?'✓ ':'')+n+'/'+t;
+ P.setAttribute('aria-valuemax',t);P.setAttribute('aria-valuenow',n);P.toggleAttribute('data-full',t>0&&n===t)}
+function fin(g,ok){if(ok)S.done[g.dataset.u]=1;else delete S.done[g.dataset.u];save();prog()}
+function addSol(el,t,c,it){const s=document.createElement('span');s.className='sol '+c;s.textContent=t;
+ if(it){const x=document.createElement('span');x.className='en';x.textContent=' · '+it;s.append(x)}(el.closest('li')||el.parentNode).append(s)}
+function tally(g,n,t){const fb=g.querySelector('.fb');if(fb)fe(fb,n+' de '+t,n+' su '+t)}
+/* huecos y cambio de tiempo: Comprobar. Lo correcto solo se pone en verde. */
+function chk(g){
+ g.querySelectorAll('.sol').forEach(x=>x.remove());
+ const all=[...g.querySelectorAll('input[data-a]')];let ok=0,tried=0;
+ all.forEach(i=>{i.classList.remove('ok','bad');const v=i.value.trim();
+  if(!v){addSol(i,'Escribe algo, aunque dudes','tip');return}
+  tried++;const A=i.dataset.a.split('|');
+  const m=AC(v,A);if(m.ok){if(!m.exact){i.value=m.val;addSol(i,'Corregido: «'+m.val+'»','tip','Corretto: «'+m.val+'»')}i.classList.add('ok');ok++;return}
+  i.classList.add('bad');const n=(+i.dataset.t||0)+1;i.dataset.t=n;
+  if(A.some(a=>F(a)===F(v)))addSol(i,'Falta una tilde: '+A[0],'');
+  else if(n<2)addSol(i,'Pista: empieza con «'+A[0][0]+'» ('+A[0].length+' letras)','tip');
+  else addSol(i,'→ '+A[0],'')});
+ const fb=g.querySelector('.fb');
+ if(!tried)fe(fb,'Escribe primero.','Scrivi prima.');
+ else if(tried<all.length)fe(fb,'Faltan '+(all.length-tried)+'. Escribe algo en todas.',(all.length-tried)+' mancano. Scrivi qualcosa in tutte.');
+ else tally(g,ok,all.length);
+ if(tried===all.length)fin(g,ok===all.length)}
+document.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>chk(b.closest('.grp')));
+document.querySelectorAll('.grp[data-k=gap] input,.grp[data-k=gap] input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();i.closest('.grp').querySelector('[data-check]').click()}}));
+/* opción múltiple: orden barajado; la opción correcta se pone en verde */
+document.querySelectorAll('.grp[data-k=mcq]').forEach(g=>{
+ const lis=[...g.querySelectorAll('li')];
+ lis.forEach(li=>{const o=li.querySelector('.opts');sh([...o.children]).forEach(b=>o.append(b));
+  o.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled||li.dataset.d)return;
+   if(N(b.textContent)===N(li.dataset.a)){b.classList.add('ok','fx-ok');li.dataset.d=1;li.querySelectorAll('.opt').forEach(x=>x.disabled=true);li.querySelectorAll('.sol').forEach(x=>x.remove());
+    const n=lis.filter(l=>l.dataset.d).length;tally(g,n,lis.length);if(n===lis.length)fin(g,true)}
+   else{b.classList.add('bad','fx-bad');b.disabled=true;li.querySelectorAll('.sol').forEach(x=>x.remove());
+    addSol(b,li.dataset.x||'Prueba otra opción.','',li.dataset.xi)}})})});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||!['1','2','3'].includes(e.key))return;const ae=document.activeElement;if(ae&&(/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)||ae.isContentEditable))return;const pend=[...document.querySelectorAll('.grp[data-k=mcq] li:not([data-d])')];const li=(ae&&ae.closest('.grp[data-k=mcq] li:not([data-d])'))||pend.find(l=>{const r=l.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight})||pend[0];if(!li)return;const b=li.querySelectorAll('.opt')[+e.key-1];if(b&&!b.disabled){e.preventDefault();b.click()}});
+/* encuentra el error: primero la forma correcta, luego valida la palabra elegida */
+document.querySelectorAll('.grp[data-k=sp]').forEach(g=>{
+ const lis=[...g.querySelectorAll('li')];
+ lis.forEach(li=>{const fix=li.querySelector('.fix'),inp=li.querySelector('input');
+  fix.hidden=false;
+  const cb=document.createElement('button');cb.type='button';cb.className='btn alt sp-chk';cb.innerHTML='Comprobar<span class="en"> · Verifica</span>';fix.append(cb);
+  let selW=null;
+  li.querySelectorAll('.wd').forEach(x=>x.setAttribute('aria-pressed','false'));
+  li.querySelector('.words').addEventListener('click',e=>{const b=e.target.closest('.wd');if(!b||b.disabled||li.dataset.d)return;
+   li.querySelectorAll('.wd').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-pressed','false')});
+   b.classList.add('sel');b.setAttribute('aria-pressed','true');selW=b;
+   if(!inp.value.trim())inp.focus()});
+  const evalItem=()=>{if(li.dataset.d)return;
+   li.querySelectorAll('.sol').forEach(x=>x.remove());
+   const v=inp.value.trim();
+   if(!v){addSol(inp,'Escribe primero la forma correcta.','tip','Scrivi prima la forma corretta.');inp.focus();return}
+   const A=inp.dataset.a.split('|');inp.classList.remove('ok','bad');
+   const m=AC(v,A);
+   if(!m.ok){inp.classList.add('bad','fx-bad');const n=(+inp.dataset.t||0)+1;inp.dataset.t=n;
+    addSol(inp,A.some(a=>F(a)===F(v))?'Falta una tilde: '+A[0]:n<2?'Pista: empieza con «'+A[0][0]+'»':'→ '+A[0],'');return}
+   if(!m.exact){inp.value=m.val;addSol(inp,'Corregido: «'+m.val+'»','tip','Corretto: «'+m.val+'»')}
+   inp.classList.add('ok','fx-ok');inp.readOnly=true;
+   if(!selW){addSol(inp,'Ahora elige en la frase la palabra que estaba mal.','tip','Ora scegli nella frase la parola sbagliata.');return}
+   const wi=li.dataset.wi,isW=wi!==undefined?[...li.querySelectorAll('.wd')].indexOf(selW)===+wi:N(selW.textContent)===N(li.dataset.w);
+   selW.classList.remove('sel');selW.setAttribute('aria-pressed','false');
+   if(isW){selW.classList.add('ok');li.dataset.d=1;li.querySelectorAll('.wd').forEach(x=>x.disabled=true);cb.disabled=true;
+    const n=lis.filter(l=>l.dataset.d).length;tally(g,n,lis.length);if(n===lis.length)fin(g,true)}
+   else{selW.classList.add('bad','fx-bad');selW.disabled=true;selW=null;addSol(inp,'La palabra elegida es correcta; busca otra en la frase.','','La parola scelta è corretta; cercane un’altra.')}};
+  cb.addEventListener('click',evalItem);
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();evalItem()}})})});
+/* emparejar columnas */
+document.querySelectorAll('.grp[data-k=mp]').forEach(g=>{
+ const m=g.querySelector('.mt'),R=m.querySelector('.mr'),tot=m.querySelectorAll('.ml .mb').length;let sel=null,n=0;
+ sh([...R.children]).forEach(b=>R.append(b));m.querySelectorAll('.ml .mb').forEach(x=>x.setAttribute('aria-pressed','false'));
+ m.addEventListener('click',e=>{const b=e.target.closest('.mb');if(!b||b.classList.contains('ok'))return;
+  if(b.parentNode.classList.contains('ml')){m.querySelectorAll('.ml .mb').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-pressed','false')});b.classList.add('sel');b.setAttribute('aria-pressed','true');sel=b}
+  else if(sel){if(N(sel.dataset.a)===N(b.textContent)){sel.classList.remove('sel');sel.setAttribute('aria-pressed','false');sel.classList.add('ok','fx-ok');b.classList.add('ok','fx-ok');sel=null;n++;tally(g,n,tot);if(n===tot)fin(g,true)}
+   else{b.classList.add('fx-bad');setTimeout(()=>b.classList.remove('fx-bad'),500)}}})});
+/* tarea escrita */
+const hw=$('hw');
+if(hw){const wc=$('wc'),goal=120,grp=hw.closest('.grp[data-u]'),cp=$('cp');
+ const hp=document.createElement('span');hp.className='hw-prog';hp.setAttribute('aria-hidden','true');hp.innerHTML='<i></i>';wc.after(hp);
+ const hf=hp.firstElementChild;
+ const u=()=>{const c=hw.value.trim().split(/\s+/).filter(Boolean).length;
+  wc.innerHTML=c+' / '+goal+' palabras'+(c>=goal?' ✓':'')+'<span class="en"> · '+c+' / '+goal+' parole</span>';
+  hf.style.width=Math.min(100,Math.round(c/goal*100))+'%';hp.toggleAttribute('data-full',c>=goal)};
+ if(S.hw)hw.value=S.hw;hw.addEventListener('input',()=>{S.hw=hw.value;save();u()});u();
+ document.querySelectorAll('.ck input').forEach(c=>{if(S[c.id])c.checked=true;c.addEventListener('change',()=>{S[c.id]=c.checked;save()})});
+ if(grp){const db=document.createElement('button');db.type='button';db.className='btn';db.id='hwDone';
+  const showD=()=>{const on=!!S.done[grp.dataset.u];db.setAttribute('aria-pressed',on);db.innerHTML=on?'✓ Terminada<span class="en"> · Completata</span>':'Marcar como terminada<span class="en"> · Segna come completata</span>'};
+  db.onclick=()=>{fin(grp,!S.done[grp.dataset.u]);showD()};showD();cp.before(db,' ')}
+ cp.onclick=()=>{const ok=()=>{$('cpf').textContent='Copiado.'},ko=()=>{$('cpf').textContent='Selecciona el texto y copia a mano.'};try{navigator.clipboard.writeText(hw.value).then(ok,ko)}catch(e){ko()}}}
+document.querySelectorAll('input[type=text],textarea').forEach(e=>{e.setAttribute('autocomplete','off');e.setAttribute('autocorrect','off');e.setAttribute('autocapitalize','off');e.spellcheck=(e===hw);if(e===hw)e.lang='es'});
+/* barra rápida de tildes y eñe */
+(()=>{const bar=document.createElement('div');bar.className='acc-bar';bar.hidden=true;bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','Tildes y eñe');
+ ['á','é','í','ó','ú','ü','ñ'].forEach(ch=>{const b=document.createElement('button');b.type='button';b.textContent=ch;b.setAttribute('aria-label','Insertar '+ch);
+  b.addEventListener('pointerdown',e=>e.preventDefault());
+  b.addEventListener('click',()=>{if(!curIn||curIn.readOnly)return;const s=curIn.selectionStart??curIn.value.length,e=curIn.selectionEnd??s;
+   curIn.value=curIn.value.slice(0,s)+ch+curIn.value.slice(e);curIn.setSelectionRange(s+1,s+1);curIn.focus();curIn.dispatchEvent(new Event('input',{bubbles:true}))});
+  bar.appendChild(b)});
+ document.body.appendChild(bar);let curIn=null,ht=0;
+ addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches('input[type=text]:not([readonly]),textarea:not([readonly])')){clearTimeout(ht);curIn=t;bar.hidden=false}});
+ addEventListener('focusout',()=>{ht=setTimeout(()=>{const ae=document.activeElement;if(!ae||(!bar.contains(ae)&&!(ae.matches&&ae.matches('input[type=text]:not([readonly]),textarea:not([readonly])'))))bar.hidden=true},120)});
+})();
+/* idioma y tema */
+const LB=document.querySelectorAll('#lang button');
+function setLang(l){document.body.dataset.lang=l;LB.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));S.lang=l;save()}
+LB.forEach(b=>b.onclick=()=>setLang(b.dataset.lang));setLang(S.lang||'both');
+const root=document.documentElement,TB=$('themeBtn'),TL=$('themeLbl');
+const curTheme=()=>root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+function showTheme(){const d=curTheme()==='dark';TB.setAttribute('aria-pressed',d);TL.innerHTML=d?eh('Modo claro','Chiaro'):eh('Modo oscuro','Scuro')}
+TB.onclick=()=>{const t=curTheme()==='dark'?'light':'dark';root.setAttribute('data-theme',t);S.theme=t;save();showTheme()};
+if(S.theme)root.setAttribute('data-theme',S.theme);showTheme();prog();
+</script><script>/* Menú hamburguesa: salto directo a cada sección (se genera con los h2 de la página) */
+(()=>{const btn=document.getElementById('navBtn'),toc=document.getElementById('toc'),bar=document.querySelector('.bar'),
+ rm=matchMedia('(prefers-reduced-motion: reduce)'),secs=[...document.querySelectorAll('main section[id]')];
+if(!btn||!toc||!bar||!secs.length)return;
+const h=document.createElement('p');h.className='toc-h';h.innerHTML='Ir a un ejercicio<span class="en">Jump to an exercise</span>';toc.appendChild(h);
+const items=secs.map(s=>{const hh=s.querySelector(':scope>h2');if(!hh)return null;
+ const n=hh.querySelector('.num'),en=hh.querySelector('.en'),
+  t=[...hh.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join('').trim(),
+  a=document.createElement('a'),tx=document.createElement('span');
+ a.href='#'+s.id;if(n)a.appendChild(n.cloneNode(true));
+ tx.className='tt';tx.append(t);
+ if(en){const e=document.createElement('span');e.className='en';e.textContent=en.textContent.trim();tx.append(e)}
+ a.appendChild(tx);toc.appendChild(a);return{a,s}}).filter(Boolean);
+const ty=el=>{try{return new DOMMatrix(getComputedStyle(el).transform).m42}catch(e){return 0}},
+ lt=el=>el.getBoundingClientRect().top+scrollY-ty(el),
+ off=()=>bar.offsetHeight+(parseFloat(getComputedStyle(bar).top)||0)+14;
+function set(on){toc.hidden=!on;btn.setAttribute('aria-expanded',on)}
+function mark(){const line=scrollY+off()+40;let c=items[0];items.forEach(i=>{if(lt(i.s)<=line)c=i});
+ items.forEach(i=>i===c?i.a.setAttribute('aria-current','location'):i.a.removeAttribute('aria-current'));return c}
+btn.addEventListener('click',()=>{const on=toc.hidden;let c;if(on)c=mark();set(on);
+ if(on&&c)toc.scrollTop=Math.max(0,c.a.offsetTop-toc.clientHeight/2+c.a.offsetHeight/2)});
+toc.addEventListener('click',e=>{const a=e.target.closest('a'),it=a&&items.find(i=>i.a===a);if(!it)return;
+ e.preventDefault();set(false);btn.focus({preventScroll:true});
+ scrollTo({top:Math.max(0,lt(it.s)-off()),behavior:rm.matches?'auto':'smooth'})});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!toc.hidden){set(false);btn.focus()}});
+addEventListener('pointerdown',e=>{if(!toc.hidden&&!toc.contains(e.target)&&!btn.contains(e.target))set(false)});})();
+</script><script>
+/* Animación y sonido de toda la página (Web Audio, sin archivos). Se engancha a los eventos de los ejercicios sin tocar su lógica. */
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const AC=window.AudioContext||window.webkitAudioContext;
+let ctx=null,on=false;
+const A=[...document.querySelectorAll('.anim')],SB=[...document.querySelectorAll('.anim-snd,#sndBtn')];
+const $=id=>document.getElementById(id);
+const restart=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+
+/* ---- motor de sonido ---- */
+const tone=(o,t,f,g,d,ty,v)=>{const x=ctx.createOscillator(),e=ctx.createGain();x.type=ty||'sine';
+ x.frequency.setValueAtTime(f,t);if(g)x.frequency.exponentialRampToValueAtTime(g,t+d);
+ e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(v||.25,t+.012);e.gain.exponentialRampToValueAtTime(.0001,t+d);
+ x.connect(e);e.connect(o);x.start(t);x.stop(t+d+.03)};
+const SND={
+ pop:(o,t,f)=>tone(o,t,f,f*1.5,.13,'sine',.3),
+ tick:(o,t,f)=>tone(o,t,f,f,.07,'triangle',.18),
+ key:(o,t,f)=>tone(o,t,f,f*.8,.035,'triangle',.06),
+ note:(o,t,f)=>{tone(o,t,f,f,.4,'sine',.26);tone(o,t,f*2,f*2,.25,'sine',.05)},
+ glide:(o,t,f,g,d)=>tone(o,t,f,g,d,'sine',.22),
+ buzz:(o,t)=>tone(o,t,170,110,.28,'sawtooth',.1),
+ nope:(o,t)=>tone(o,t,220,160,.16,'square',.07),
+ fan:(o,t)=>[523,659,784,1047].forEach((f,i)=>SND.note(o,t+i*.09,f))};
+const bus=new WeakMap();
+const mute=k=>{const g=bus.get(k);if(g)try{g.gain.cancelScheduledValues(0);g.gain.value=0}catch(e){}};
+const fire=(list,key)=>{if(!on||!ctx)return;if(ctx.state==='suspended'&&ctx.resume)ctx.resume();
+ if(key)mute(key);const o=ctx.createGain();o.gain.value=.5;o.connect(ctx.destination);if(key)bus.set(key,o);
+ const t0=ctx.currentTime+.03;list.forEach(([t,k,...p])=>SND[k](o,t0+t,...p))};
+const unlock=()=>{if(!on||ctx||!AC)return;try{ctx=new AC();if(ctx.resume)ctx.resume()}catch(e){}};
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,unlock,{capture:true,passive:true}));
+const setSnd=(v,persist)=>{on=v;if(on)unlock();else A.forEach(mute);
+ SB.forEach(b=>b.setAttribute('aria-pressed',String(on)));
+ if(persist){try{S.snd=on?1:0;save()}catch(e){}}};
+if(!AC)SB.forEach(b=>b.hidden=true);
+else{try{if(S.snd)setSnd(true)}catch(e){}}   /* si lo dejaste activado, suena desde tu primer toque */
+
+/* ---- confeti ---- */
+const confetti=el=>{if(RM)return;const r=el.getBoundingClientRect(),w=document.createElement('div');w.className='cf-wrap';
+ w.style.left=(r.left+r.width/2)+'px';w.style.top=(r.top+r.height/2)+'px';
+ const C=['var(--accent)','var(--pur)','var(--amber)','var(--ok)','var(--family)'];
+ for(let k=0;k<22;k++){const c=document.createElement('i'),an=-Math.PI/2+(Math.random()-.5)*2.2,d=60+Math.random()*110;
+  c.className='cf';
+  c.style.cssText='--c:'+C[k%5]+';--dx:'+(Math.cos(an)*d).toFixed(0)+'px;--up:'+(Math.sin(an)*d).toFixed(0)+'px;--fall:'+(Math.sin(an)*d+90+Math.random()*60).toFixed(0)+'px;--rot:'+Math.round(Math.random()*720-360)+'deg;animation-delay:'+(Math.random()*.08).toFixed(2)+'s';
+  w.append(c)}
+ document.body.append(w);setTimeout(()=>w.remove(),1600)};
+
+/* ---- animaciones explicativas de la sección P ---- */
+const ATL=[
+ [[0.15,'pop',440],[0.5,'tick',660],[1.05,'note',523],[1.4,'tick',660],[1.95,'note',659]],
+ [[0.15,'tick',600],[0.5,'pop',440],[0.9,'pop',523],[1.4,'pop',659],[2.0,'note',784]],
+ [[0.15,'pop',392],[0.56,'tick',680],[1.12,'pop',587],[1.6,'note',784]]];
+const runAnim=a=>{a.classList.remove('play');void a.offsetWidth;a.classList.add('play');fire(ATL[A.indexOf(a)]||[],a)};
+if(!RM){
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){runAnim(e.target);io.unobserve(e.target)}}),{threshold:.2});
+  A.forEach(a=>{a.classList.add('ready');io.observe(a)})}
+ document.querySelectorAll('.anim-re').forEach(b=>b.addEventListener('click',()=>runAnim(b.closest('.anim'))));
+}
+SB.forEach(b=>b.addEventListener('click',()=>{setSnd(!on,true);
+ if(on){const a=b.closest('.anim');if(a&&!RM)runAnim(a);else fire([[0,'note',784],[.1,'note',1047]])}}));
+
+/* ---- Comprobar: huecos, mensajes y progreso ---- */
+const NOTES=[523,587,659,784,880,988,1047,1175];
+const fxCheck=b=>{
+ const grp=b.closest('.grp')||b.closest('section'),ins=[...grp.querySelectorAll('input[data-a],input[data-q]')];
+ let ok=0,bad=0,perfect=0;const list=[];
+ ins.forEach((i,n)=>{
+  i.classList.remove('fx-ok','fx-bad');
+  const isBad=i.classList.contains('bad'),isOk=i.classList.contains('ok'),isSeen=i.classList.contains('seen');
+  if(!isBad&&!isOk&&!isSeen)return;
+  if(!RM){i.style.setProperty('--i',n);restart(i,isBad?'fx-bad':'fx-ok')}
+  if(isBad){bad++;list.push([n*.1,'buzz'])}else{ok++;if(isOk)perfect++;list.push([n*.1,'note',NOTES[n%8]])}});
+ const fb=grp.querySelector('.fb');if(fb&&!RM)restart(fb,'fx-fb');
+ if(!ok&&!bad)list.push([0,'nope']);
+ else if(!bad&&perfect===ins.length){list.push([ins.length*.1+.1,'fan']);confetti(b)}
+ fire(list)};
+
+/* ---- progreso de la clase ---- */
+const PNe=$('progN'),PGe=$('prog');
+if(PNe&&PGe){
+ const rd=()=>{const m=(PNe.textContent||'').match(/(\d+)\/(\d+)/);return m?[+m[1],+m[2]]:[0,0]};let pv=rd();
+ new MutationObserver(()=>{const c=rd();
+  if(c[0]>pv[0]){if(!RM)restart(PGe,'fx-pulse');const full=c[1]>0&&c[0]===c[1];
+   fire(full?[[.7,'fan'],[1.1,'note',1319]]:[[.6,'note',880],[.72,'note',1175]]);if(full)confetti(PGe)}
+  pv=c}).observe(PNe,{childList:true,characterData:true,subtree:true})}
+
+/* ---- clics: comprobar, ayudas bloqueadas, tapar, botones ---- */
+document.addEventListener('click',e=>{
+ const t=e.target;if(!t.closest)return;
+ const chk=t.closest('[data-check]');if(chk){fxCheck(chk);return}
+ const sum=t.closest('summary');
+ if(sum){if(e.defaultPrevented&&sum.parentNode.matches('details[data-lock]')){if(!RM)restart(sum,'fx-bad');fire([[0,'buzz']])}return}
+ const cv=t.closest('[data-hide],[data-cover]');
+ if(cv){const covered=cv.getAttribute('aria-pressed')==='true';
+  if(!covered&&!RM){const sec=cv.closest('section'),tg=cv.hasAttribute('data-hide')?[cv.closest('.grp').querySelector('details.ref[data-lock]')]:[...sec.querySelectorAll('.cv')];
+   tg.forEach(x=>{if(x)restart(x,'fx-in')})}
+  fire([[0,'glide',covered?700:300,covered?300:700,.2]]);return}
+ if(t.closest('#ld')){fire([[0,'glide',300,700,.22]]);return}
+ if(t.closest('#clr')){setTimeout(()=>{const m=$('rmsg');if(m&&/vaciado/i.test(m.textContent))fire([[0,'glide',700,200,.35]])},0);return}
+ if(t.closest('.seg button,#themeBtn,#navBtn,.toc a'))fire([[0,'tick',700]])});
+
+/* ---- ayudas y respuestas que se abren ---- */
+addEventListener('toggle',e=>{const d=e.target;if(!d||d.tagName!=='DETAILS'||!d.open)return;
+ if(!RM)[...d.children].forEach(c=>{if(c.tagName!=='SUMMARY'){c.style.animation='none';void c.offsetWidth;c.style.animation=''}});
+ fire([[0,'glide',380,760,.22]])},true);
+
+/* ---- casillas ---- */
+addEventListener('change',e=>{const c=e.target;if(!c.matches||!c.matches('.ck input[type=checkbox]'))return;
+ const lab=c.closest('.ck');if(!RM)restart(lab,'fx-pop');
+ if(!c.checked){fire([[0,'tick',500]]);return}
+ const grp=c.closest('.ckgrp')||c.closest('section'),all=[...grp.querySelectorAll('.ck input[type=checkbox]')];
+ if(all.every(x=>x.checked)){fire([[0,'pop',660],[.1,'fan']]);confetti(lab)}else fire([[0,'pop',660]])});
+
+/* ---- teclear ---- */
+let lk=0;addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches('input.g,input.w,textarea'))return;
+ const n=performance.now();if(n-lk<45)return;lk=n;fire([[0,'key',900+Math.random()*500]])});
+
+/* ---- copiar la tarea ---- */
+const cpf=$('cpf');if(cpf)new MutationObserver(()=>{if(/^Copiado/.test(cpf.textContent)){if(!RM)restart(cpf,'fx-fb');fire([[0,'note',784],[.1,'note',988]])}}).observe(cpf,{childList:true,characterData:true,subtree:true});
+
+/* ---- entrada escalonada y número de sección ---- */
+if(!RM&&'IntersectionObserver' in window){
+ const cs=[...document.querySelectorAll('ol.ex:not(#redo):not(#nw),.dlg,.strip,ul.ph,.map')].filter(c=>!c.closest('.anim'));
+ const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('fx-show');io2.unobserve(e.target)}}),{threshold:.1});
+ cs.forEach(c=>{[...c.children].forEach((k,i)=>k.style.setProperty('--i',Math.min(i,10)));c.classList.add('fx-hide');io2.observe(c)});
+ const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('fx-num');io3.unobserve(e.target)}}),{threshold:.05});
+ document.querySelectorAll('main section').forEach(x=>io3.observe(x))}
+})();
+</script>
+</body></html>
