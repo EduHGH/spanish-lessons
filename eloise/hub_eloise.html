@@ -526,6 +526,101 @@
         rpNotes: {}
       };
 
+      function computeOrderPicks(it) {
+        const target = norm((it.ok || '').split('|')[0]).replace(/\s+/g, ' ').trim();
+        const used = new Set();
+        const picks = [];
+        let rem = target;
+        while (picks.length < it.pieces.length) {
+          let matchedIdx = -1;
+          for (let i = 0; i < it.pieces.length; i++) {
+            if (used.has(i)) continue;
+            const p = norm(it.pieces[i]).replace(/\s+/g, ' ').trim();
+            if (rem === p || rem.startsWith(p + ' ')) {
+              matchedIdx = i;
+              rem = rem.slice(p.length).trim();
+              break;
+            }
+          }
+          if (matchedIdx === -1) break;
+          used.add(matchedIdx);
+          picks.push(matchedIdx);
+        }
+        return picks;
+      }
+
+      function seedDefaultProgress() {
+        state.answers = {};
+        state.checked = {};
+        state.reviewAnswers = {};
+        state.reviewChecked = false;
+        state.pairState = {};
+        state.orderPicks = {};
+        state.itemChecked = {};
+        state.branchState = {};
+        state.openDlgAnswers = {};
+        state.openDlgChecked = {};
+        state.flippedCards = {};
+        state.vtHidden = {};
+        state.vtRevealed = {};
+        state.rpNotes = {};
+
+        CLASSES.slice(0, 5).forEach(cls => {
+          (cls.flashcards || []).forEach(fc => { state.flippedCards[fc.id] = true; });
+          (cls.gaps || []).forEach(it => {
+            state.answers[it.id] = it.answer;
+            state.itemChecked[it.id] = true;
+          });
+          state.checked[cls.num + '_gap'] = true;
+
+          (cls.selects || []).forEach(it => { state.answers[it.id] = it.answer; });
+          state.checked[cls.num + '_sel'] = true;
+
+          (cls.order || []).forEach(it => {
+            state.orderPicks[it.id] = computeOrderPicks(it);
+          });
+
+          if (cls.pairs && cls.pairs.length) {
+            const matched = {};
+            const rightOrder = cls.pairs.map((_, i) => i);
+            cls.pairs.forEach((_, i) => { matched[i] = i; });
+            state.pairState[cls.num] = { selectedLeft: null, selectedRight: null, matched, wrongPair: null, rightOrder };
+          }
+
+          if (cls.sort && cls.sort.items) {
+            cls.sort.items.forEach(it => { state.answers[it.id] = Number(it.bucketIdx); });
+          }
+
+          if (cls.branchingDialogue && cls.branchingDialogue.nodes) {
+            const nodes = cls.branchingDialogue.nodes;
+            let cur = 'start';
+            const history = [];
+            let guard = 0;
+            while (nodes[cur] && nodes[cur].choices && nodes[cur].choices.length > 0 && guard < 10) {
+              guard++;
+              const node = nodes[cur];
+              const ch = node.choices.find(c => c.ok) || node.choices[0];
+              history.push({ prompt: node.prompt, en: node.en, fr: node.fr, choiceText: ch.text, feedback: ch.feedback, ok: !!ch.ok });
+              cur = ch.next;
+            }
+            state.branchState[cls.num] = { current: cur, history };
+          }
+
+          if (cls.openDialogue && cls.openDialogue.turns) {
+            cls.openDialogue.turns.forEach((t, ti) => {
+              const k = `${cls.num}_od_${ti}`;
+              state.openDlgAnswers[k] = t.sampleAnswer || (t.keywords && t.keywords[0]) || 'Sí, claro.';
+              state.openDlgChecked[k] = true;
+            });
+          }
+
+          if (cls.rolePlay) {
+            state.rpNotes[cls.num] = (cls.patternSentence && cls.patternSentence.es) || 'Completado';
+          }
+        });
+        state.activeIdx = 5; // Clase 06 (siguiente clase por hacer)
+      }
+
       const STORAGE_KEY = 'eloise_hub_progress_v1';
       function saveState() {
         try {
@@ -554,7 +649,7 @@
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return;
+          if (!raw) { seedDefaultProgress(); return; }
           const saved = JSON.parse(raw);
           if (!saved || typeof saved !== 'object') return;
           const keys = ['lang', 'activeIdx', 'answers', 'checked', 'reviewAnswers', 'reviewChecked', 'pairState', 'orderPicks', 'itemChecked', 'branchState', 'openDlgAnswers', 'openDlgChecked', 'flippedCards', 'vtHidden', 'vtRevealed', 'fcFilter', 'rpNotes'];
@@ -2190,9 +2285,9 @@
         if (e.target.closest('#btn-confirm-reset')) {
           const modal = document.getElementById('reset-confirm-modal');
           if (modal) modal.classList.add('hidden');
-          state.answers = {}; state.checked = {}; state.reviewAnswers = {}; state.pairState = {}; state.orderPicks = {}; state.itemChecked = {};
-          state.branchState = {}; state.openDlgAnswers = {}; state.openDlgChecked = {}; state.flippedCards = {}; state.vtHidden = {}; state.vtRevealed = {}; state.fcFilter = 'all'; state.rpNotes = {}; try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
-          state.reviewChecked = false; state.openDropdown = null; state.navCollapsed = true; state.courseMapCollapsed = true; state.activeIdx = 0;
+          try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+          state.fcFilter = 'all'; state.openDropdown = null; state.navCollapsed = true; state.courseMapCollapsed = true;
+          seedDefaultProgress();
           renderAll(); return;
         }
 
