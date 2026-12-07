@@ -429,7 +429,7 @@
             <p class="text-label-lg text-light-on-surface-variant">Tu % de acierto acumulado en todo el curso según el tipo de ejercicio.</p>
             <div class="flex flex-col gap-1">
               <div class="flex justify-between text-label-lg">
-                <span class="text-light-on-surface-variant">Huecos escritos</span>
+                <span class="text-light-on-surface-variant inline-flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full shrink-0" style="background-color: #4A5D4E"></span><span>Huecos escritos</span></span>
                 <span id="eng-gap-acc" class=" text-label-mono tabular-nums">—</span>
               </div>
               <div class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
@@ -438,7 +438,7 @@
             </div>
             <div class="flex flex-col gap-1">
               <div class="flex justify-between text-label-lg">
-                <span class="text-light-on-surface-variant">Píldoras táctiles</span>
+                <span class="text-light-on-surface-variant inline-flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full shrink-0" style="background-color: #15803D"></span><span>Píldoras táctiles</span></span>
                 <span id="eng-sel-acc" class=" text-label-mono tabular-nums">—</span>
               </div>
               <div class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
@@ -1955,17 +1955,33 @@
         if (clsProgEl) clsProgEl.textContent = `${stats.clsDone} / ${stats.clsTotal}`;
         if (clsBarEl) clsBarEl.style.width = `${stats.clsTotal ? Math.round((stats.clsDone / stats.clsTotal) * 100) : 0}%`;
         const bdEl = document.getElementById('eng-cls-breakdown');
+        const FMT_COLORS = {
+          'Tarjetas': '#D97706',
+          'Tarjetas volteantes': '#D97706',
+          'Huecos': '#4A5D4E',
+          'Huecos escritos': '#4A5D4E',
+          'Píldoras': '#15803D',
+          'Píldoras táctiles': '#15803D',
+          'Ordenar': '#0369A1',
+          'Ordenar frases': '#0369A1',
+          'Emparejar': '#7C3AED',
+          'Clasificar': '#BE185D',
+          'Diálogo ramificado': '#0F766E',
+          'Diálogo abierto': '#8C3B1F',
+          'Role-play': '#4338CA'
+        };
         if (bdEl && stats.clsBreakdown) {
           bdEl.innerHTML = stats.clsBreakdown.map(item => {
             const pct = item.total ? Math.round((item.done / item.total) * 100) : 0;
+            const col = FMT_COLORS[item.label] || '#8C3B1F';
             return `
               <div class="flex flex-col gap-0.5">
                 <div class="flex justify-between text-label-mono text-light-on-surface-variant">
-                  <span>${item.label}</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full shrink-0" style="background-color: ${col}"></span><span>${item.label}</span></span>
                   <span class="tabular-nums font-semibold">${item.done} / ${item.total}</span>
                 </div>
                 <div class="w-full h-1.5 rounded-full bg-light-surface-container-highest overflow-hidden">
-                  <div class="h-full bg-light-primary transition-all duration-300" style="width: ${pct}%"></div>
+                  <div class="h-full transition-all duration-300" style="width: ${pct}%; background-color: ${col}"></div>
                 </div>
               </div>
             `;
@@ -1980,17 +1996,20 @@
         document.getElementById('eng-sel-bar').style.width = `${stats.selAcc || 0}%`;
         const otherFmtEl = document.getElementById('eng-other-formats');
         if (otherFmtEl && stats.otherFormats) {
-          otherFmtEl.innerHTML = stats.otherFormats.map(f => `
-            <div class="flex flex-col gap-1">
-              <div class="flex justify-between text-label-lg">
-                <span class="text-light-on-surface-variant">${f.label}</span>
-                <span class=" text-label-mono tabular-nums">${f.acc === null ? '—' : f.acc + '%'}</span>
+          otherFmtEl.innerHTML = stats.otherFormats.map(f => {
+            const col = FMT_COLORS[f.label] || '#8C3B1F';
+            return `
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-label-lg">
+                  <span class="text-light-on-surface-variant inline-flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full shrink-0" style="background-color: ${col}"></span><span>${f.label}</span></span>
+                  <span class=" text-label-mono tabular-nums">${f.acc === null ? '—' : f.acc + '%'}</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+                  <div class="h-full transition-all duration-300" style="width: ${f.acc || 0}%; background-color: ${col}"></div>
+                </div>
               </div>
-              <div class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
-                <div class="h-full bg-light-primary transition-all duration-300" style="width: ${f.acc || 0}%"></div>
-              </div>
-            </div>
-          `).join('');
+            `;
+          }).join('');
         }
 
         document.getElementById('eng-affinity-msg').textContent = stats.mode === 'scaffold_pills'
