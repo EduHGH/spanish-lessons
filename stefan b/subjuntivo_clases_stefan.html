@@ -134,7 +134,7 @@
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-sol selection:text-light-on-surface">
   <div id="sr-status" class="sr-only" aria-live="polite"></div>
-  <div id="app" class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div id="app" class="min-h-screen flex flex-col">
     <!-- Top Editorial Header -->
     <header class="bg-hero-brown text-light-on-primary border-b border-light-outline-variant">
       <div class="max-w-7xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
@@ -545,7 +545,7 @@
 
     <!-- Reset Confirmation Modal -->
     <div id="reset-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-      <div class="w-full max-w-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-6 flex flex-col gap-4 max-h-[795px] overflow-y-auto" data-stitch-vh="max-h-[795px]===max-h-[90vh]">
+      <div class="w-full max-w-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
         <div class="flex items-start gap-3">
           <span class="shrink-0 w-10 h-10 rounded-full bg-light-error-container text-light-error flex items-center justify-center font-bold text-lg" aria-hidden="true">!</span>
           <div class="flex flex-col gap-1">
@@ -603,8 +603,31 @@
         vtRevealed: {},
         rpNotes: {},
         modelStep: {},
-        readingRevealed: {}
+        readingRevealed: {},
+        orderShuffle: {}
       };
+
+      function getOrderShuffle(it) {
+        state.orderShuffle = state.orderShuffle || {};
+        const n = (it.pieces || []).length;
+        const saved = state.orderShuffle[it.id];
+        if (Array.isArray(saved) && saved.length === n) return saved;
+        const idx = Array.from({ length: n }, (_, i) => i);
+        if (n > 1) {
+          const target = norm((it.ok || '').split('|')[0]).replace(/\s+/g, ' ').trim();
+          const revStr = norm([...it.pieces].reverse().join(' ')).replace(/\s+/g, ' ').trim();
+          for (let attempt = 0; attempt < 8; attempt++) {
+            for (let i = n - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [idx[i], idx[j]] = [idx[j], idx[i]];
+            }
+            const candidate = norm(idx.map(pi => it.pieces[pi]).join(' ')).replace(/\s+/g, ' ').trim();
+            if (candidate !== target && (n < 3 || candidate !== revStr)) break;
+          }
+        }
+        state.orderShuffle[it.id] = idx;
+        return idx;
+      }
 
       function computeOrderPicks(it) {
         const target = norm((it.ok || '').split('|')[0]).replace(/\s+/g, ' ').trim();
@@ -636,6 +659,7 @@
         state.reviewChecked = false;
         state.pairState = {};
         state.orderPicks = {};
+        state.orderShuffle = {};
         state.itemChecked = {};
         state.branchState = {};
         state.openDlgAnswers = {};
@@ -746,6 +770,7 @@
           (cls.selects || []).forEach(it => { delete state.answers[it.id]; });
           (cls.order || []).forEach(it => {
             if (state.orderPicks) delete state.orderPicks[it.id];
+            if (state.orderShuffle) delete state.orderShuffle[it.id];
             delete state.answers[it.id + '_rev'];
           });
           if (state.pairState) delete state.pairState[cls.num];
@@ -796,6 +821,7 @@
             reviewChecked: state.reviewChecked,
             pairState: state.pairState,
             orderPicks: state.orderPicks,
+            orderShuffle: state.orderShuffle,
             itemChecked: state.itemChecked,
             branchState: state.branchState,
             openDlgAnswers: state.openDlgAnswers,
@@ -817,7 +843,7 @@
           if (!raw) { seedDefaultProgress(); return; }
           const saved = JSON.parse(raw);
           if (!saved || typeof saved !== 'object') return;
-          const keys = ['lang', 'activeIdx', 'answers', 'checked', 'reviewAnswers', 'reviewChecked', 'pairState', 'orderPicks', 'itemChecked', 'branchState', 'openDlgAnswers', 'openDlgChecked', 'flippedCards', 'vtHidden', 'vtRevealed', 'fcFilter', 'rpNotes', 'readingRevealed', 'sprintResults'];
+          const keys = ['lang', 'activeIdx', 'answers', 'checked', 'reviewAnswers', 'reviewChecked', 'pairState', 'orderPicks', 'orderShuffle', 'itemChecked', 'branchState', 'openDlgAnswers', 'openDlgChecked', 'flippedCards', 'vtHidden', 'vtRevealed', 'fcFilter', 'rpNotes', 'readingRevealed', 'sprintResults'];
           keys.forEach(k => {
             if (saved[k] !== undefined) state[k] = saved[k];
           });
@@ -2063,7 +2089,8 @@
 
                 <!-- Piece bank -->
                 <div class="flex flex-wrap items-center gap-2">
-                  ${it.pieces.map((p, pi) => {
+                  ${getOrderShuffle(it).map(pi => {
+                    const p = it.pieces[pi];
                     const used = usedSet.has(pi);
                     return `<button type="button" data-pick-order="${it.id}" data-pi="${pi}" ${used ? 'disabled' : ''} class="px-3 py-1.5 rounded-sm border text-label-lg font-semibold transition-colors ${used ? 'bg-light-surface-container border-light-outline-variant text-light-on-surface-variant opacity-40 cursor-default' : 'bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface hover:bg-sol/25 hover:border-warning/30'}">${p}</button>`;
                   }).join('')}
@@ -3345,9 +3372,17 @@
         charMenu.classList.remove('hidden');
         const mw = charMenu.offsetWidth || 360;
         const mh = charMenu.offsetHeight || 46;
-        let top = (typeof anchorY === 'number' ? anchorY - mh - 10 : rect.top - mh - 8);
-        if (top < 8) top = (typeof anchorY === 'number' ? anchorY + 14 : rect.bottom + 8);
-        if (top + mh > window.innerHeight - 8) top = Math.max(8, window.innerHeight - mh - 8);
+        const preferBelow = !!ctxActiveInput.closest('#card-open-dialogue, #card-roleplay');
+        let top;
+        if (preferBelow) {
+          top = (typeof anchorY === 'number' ? anchorY + 14 : rect.bottom + 8);
+          if (top + mh > window.innerHeight - 8) top = (typeof anchorY === 'number' ? anchorY - mh - 10 : rect.top - mh - 8);
+          if (top < 8) top = 8;
+        } else {
+          top = (typeof anchorY === 'number' ? anchorY - mh - 10 : rect.top - mh - 8);
+          if (top < 8) top = (typeof anchorY === 'number' ? anchorY + 14 : rect.bottom + 8);
+          if (top + mh > window.innerHeight - 8) top = Math.max(8, window.innerHeight - mh - 8);
+        }
         let left = (typeof anchorX === 'number' ? anchorX - mw / 2 : rect.left);
         left = Math.max(8, Math.min(left, window.innerWidth - mw - 8));
         charMenu.style.top = `${Math.round(top)}px`;
