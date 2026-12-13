@@ -944,6 +944,7 @@ body input[type=text]:focus,body textarea:focus{border-color:#0969DA}
         limpiarTimers();
         if (modelPlayTimer) { clearInterval(modelPlayTimer); modelPlayTimer = null; }
         claseIdx = newIdx;
+        try { history.replaceState(null, '', '#clase_' + ALL_CLASSES[newIdx].num + '_eloise'); } catch (e) {}
         ejIdx = 0;
         categoriaActiva = 'ejercicio';
         resumenVisible = false;
@@ -3149,6 +3150,16 @@ Any item missed in this class’s exercises appears here to review before finish
       });
 
       renderTodo();
+
+      // Acceso directo por enlace: #clase_07_eloise abre la clase 7
+      function abrirClaseDesdeHash() {
+        const m = location.hash.match(/^#clase_?(\d+)(?:_eloise)?$/i);
+        if (!m) return;
+        const idx = ALL_CLASSES.findIndex((c) => Number(c.num) === Number(m[1]));
+        if (idx >= 0 && idx !== claseIdx) selectClass(idx);
+      }
+      window.addEventListener('hashchange', abrirClaseDesdeHash);
+      abrirClaseDesdeHash();
     })();
   </script>
 
