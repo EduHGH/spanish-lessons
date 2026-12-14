@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="es"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clase de español A1 - Eloïse</title>
+  <title>Curso completo de español — TRAZO ELE</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -241,10 +241,14 @@ body input[type=text]:focus,body textarea:focus{border-color:#0969DA}
   </style>
 </head>
 <body class="bg-arena text-tinta font-body antialiased"><a class="tz-salto" href="#contenedor-ejercicios">Saltar a los ejercicios</a><div id="tz-voz" class="tz-sr" role="status"></div>
-  <div class="min-h-[1024px] p-page-margin max-w-7xl mx-auto flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div id="tz-page-bg" aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+    <img id="tz-page-bg-img" src alt class="w-full h-full object-cover scale-105 blur-md opacity-75 transition-opacity duration-500">
+    <div class="absolute inset-0 bg-arena/30"></div>
+  </div>
+  <div class="relative z-10 min-h-[1024px] p-page-margin max-w-7xl mx-auto flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- HEADER FLOTANTE DE CLASE -->
-    <header class="bg-blanco rounded-md border border-borde-suave shadow-[0_1px_3px_rgba(20,20,18,0.10)] pr-4 pl-[76px] py-3 min-h-[70px] flex flex-wrap items-center gap-gutter-md">
+    <header class="bg-blanco/90 rounded-md border border-borde-suave shadow-[0_1px_3px_rgba(20,20,18,0.10)] pr-4 pl-[76px] py-3 min-h-[70px] flex flex-wrap items-center gap-gutter-md">
       <div class="tz-menu">
         <!-- COMPONENT: button-icon -->
         <button id="btn-menu-ejercicios" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir menú del curso y de la clase" aria-expanded="false" aria-controls="menu-clase" class="w-[44px] h-[44px] rounded-[12px] bg-[#EAE8DF] text-tinta flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-[#E0DDD2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-foco">
@@ -277,7 +281,6 @@ body input[type=text]:focus,body textarea:focus{border-color:#0969DA}
         <button id="btn-lang-es-en" type="button" aria-pressed="false" class="tz-toggle-btn">
           Español + inglés
         </button>
-        <button id="btn-lang-es-fr" type="button" aria-pressed="false" class="tz-toggle-btn">Español + francés</button>
       </div>
 
       <!-- Progreso de la clase -->
@@ -672,9 +675,13 @@ body input[type=text]:focus,body textarea:focus{border-color:#0969DA}
       const ALL_CLASSES = JSON.parse(document.getElementById('all-classes-data').textContent);
       const CLASS_PHOTOS = JSON.parse(document.getElementById('class-photos-data').textContent);
 
-      function getClassPhotoHtml(cls, emptyAlt = false) {
+      function getClassPhotoSrc(cls) {
         const num = String(cls.num || '01').padStart(2, '0');
-        const src = CLASS_PHOTOS[num] || CLASS_PHOTOS['01'];
+        return CLASS_PHOTOS[num] || CLASS_PHOTOS['01'];
+      }
+
+      function getClassPhotoHtml(cls, emptyAlt = false) {
+        const src = getClassPhotoSrc(cls);
         const alt = emptyAlt ? '' : (cls.title || 'Escena de la clase').replace(/"/g, '&quot;');
         return `<img src="${src}" alt="${alt}" class="w-full h-full object-cover" />`;
       }
@@ -760,10 +767,6 @@ body input[type=text]:focus,body textarea:focus{border-color:#0969DA}
         const corrItems = [];
         const seenSol = new Set();
         function pushCorr(mala, solucion, en) {
-          const QUITAR = ["Para mí, el plan está bastante claro.", "¿Me lo puedes repetir para anotarlo?", "No te escucho (cuando falla el audio)", "¿Conocen a Pablo?", "¿Puede ayudarme, Marta?", "¿Podemos abrir la puerta, por favor?", "Normalmente sales a las seis.", "¿A qué hora salgo de casa?", "Todos los días se levanta a las siete.", "Tomo el desayuno", "Le envío el informe, Pablo.", "Envía el informe en PDF.", "Cordialmente (como cierre único)", "Tengo que revisar los pedidos.", "Mañana vais a hablar con Ana.", "¿Voy a enviar el correo hoy?", "En la oficina voy a hablar bajo.", "Ana va a viajar a París.", "Hoy has enviado diez pedidos.", "Todavía no hemos hecho la llamada.", "Esta semana han tenido dos retrasos.", "¿Has terminado ya la reunión?", "¿Ya ha enviado la confirmación?", "¿Podéis enviarme el pedido, por favor?", "Primero vas a revisar los datos.", "¿Tiene talla mediana?", "De primero quieres la sopa.", "De primero, quieres la sopa de verduras.", "De postre, prefieres el flan casero.", "¿Me pone una caña?", "¿Qué línea tiene que coger?", "Coger (en LatAm cuidado)", "Je suis à Paris", "Mon équipe → Mi equipo (masc.)", "On Monday = En lunes"];
-          const CAMBIAR = {"Soy lista para la reunión (si quieres decir 'ready')": ["Soy lista para la reunión.", "Estoy lista para la reunión."], "Hay la sala libre / En la sala están cuatro sillas": ["Hay la sala libre.", "Hay una sala libre."], "Il y a les dossiers sur la table → Hay los informes": ["Hay los informes en la mesa.", "Hay informes en la mesa."], "Son mi colegas / Nuestra equipo": ["Son mi colegas.", "Son mis colegas."], "La mía jefa": ["La mía jefa se llama Ana.", "Mi jefa se llama Ana."], "La reunión es en lunes a diez": ["La reunión es en lunes a diez.", "La reunión es el lunes a las diez."], "Can I have…? = ¿Puedo tener el informe?": ["¿Puedo tener el informe?", "¿Me puedes pasar el informe, por favor?"], "Voy al trabajo con el metro / Levanto a las siete": ["Levanto a las siete.", "Me levanto a las siete."], "Je vais à pied → en pie": ["Voy en pie.", "Voy a pie."], "Voy enviar el informe / Tengo llamar a Ana": ["Voy enviar el informe.", "Voy a enviar el informe."], "Je dois appeler → Debo que llamar": ["Debo que llamar.", "Tengo que llamar."], "he vista / hemos enviadas": ["He vista el correo.", "He visto el correo."], "I have lived here for two years (si sigues aquí)": ["He vivido aquí para dos años.", "Vivo aquí desde hace dos años."], "Hemos cerrados el mes y vamos revisar mañana": ["Hemos cerrados el mes.", "Hemos cerrado el mes."], "En conclusión, yo pienso que es bien": ["En resumen, creo que es bien.", "En resumen, creo que está bien."], "Quiero un kilo tomates / ¿Cuánto cuesta estos?": ["Quiero un kilo tomates.", "Quiero un kilo de tomates."], "Un autre sac → Un otro saco": ["Un otra bolsa, por favor.", "Otra bolsa, por favor."], "Una mesa por dos / Para primero quiero sopa": ["Una mesa por dos, por favor.", "Una mesa para dos, por favor."], "¿Me das hacer un café? / Quiero una cerveza pequeña (muy frío)": ["¿Me das hacer un café?", "¿Me pones un café?"], "Un café au lait = Un café al leche": ["Un café al leche.", "Un café con leche."], "El metro está cerca mi casa / Giras a derecha": ["El metro está cerca mi casa.", "El metro está cerca de mi casa."], "Prendre le métro → Tomar la metro": ["Voy a tomar la metro.", "Voy a tomar el metro."]};
-          if (QUITAR.includes(mala)) return;
-          if (CAMBIAR[mala]) { [mala, solucion] = CAMBIAR[mala]; en = ''; }
           const key = normalizar(solucion);
           if (!mala || !solucion || seenSol.has(key) || corrItems.length >= 15) return;
           seenSol.add(key);
@@ -808,18 +811,13 @@ body input[type=text]:focus,body textarea:focus{border-color:#0969DA}
             consigna: 'Escribe una frase para la situación de esta clase (' + c.shortTitle + ') usando expresiones clave.',
             gramatica: (c.explanation.formulaChips || []).slice(0, 3),
             vocabulario: fcVocab.slice(0, 3),
-            solucion: c.patternSentence.es,
-            en: 'Write a sentence for this class situation using key expressions.',
-            fr: 'Écris une phrase pour la situation de ce cours avec les expressions clés.',
-            modelo: c.patternSentence
+            solucion: c.patternSentence.es
           },
           {
             consigna: 'Redacta una pregunta o respuesta natural para tu compañero usando los marcadores de la clase.',
             gramatica: (c.explanation.markers || []).slice(0, 3),
             vocabulario: fcFrases.slice(0, 3),
-            solucion: c.explanation.culturalExample || c.patternSentence.es,
-            en: 'Write a natural question or answer for your partner using the class markers.',
-            fr: 'Écris une question ou une réponse naturelle pour ton camarade avec les mots clés du cours.'
+            solucion: c.explanation.culturalExample || c.patternSentence.es
           }
         ];
 
@@ -944,7 +942,6 @@ body input[type=text]:focus,body textarea:focus{border-color:#0969DA}
         limpiarTimers();
         if (modelPlayTimer) { clearInterval(modelPlayTimer); modelPlayTimer = null; }
         claseIdx = newIdx;
-        try { history.replaceState(null, '', '#clase_' + ALL_CLASSES[newIdx].num + '_eloise'); } catch (e) {}
         ejIdx = 0;
         categoriaActiva = 'ejercicio';
         resumenVisible = false;
@@ -991,6 +988,8 @@ body input[type=text]:focus,body textarea:focus{border-color:#0969DA}
         document.getElementById('pattern-en').textContent = c.patternSentence.en;
         const heroArtEl = document.getElementById('cls-hero-art');
         if (heroArtEl) heroArtEl.innerHTML = getClassPhotoHtml(c);
+        const pageBgImgEl = document.getElementById('tz-page-bg-img');
+        if (pageBgImgEl) pageBgImgEl.src = getClassPhotoSrc(c);
 
         // Model text
         modelContainerEl.innerHTML = '';
@@ -1069,14 +1068,11 @@ body input[type=text]:focus,body textarea:focus{border-color:#0969DA}
       }
 
       function renderIdiomaToggle() {
-        const conIngles = idiomaApoyo !== 'es';
+        const conIngles = idiomaApoyo === 'es-en';
         btnLangEsEl.setAttribute('aria-pressed', conIngles ? 'false' : 'true');
-        btnLangEsEnEl.setAttribute('aria-pressed', idiomaApoyo === 'es-en');
+        btnLangEsEnEl.setAttribute('aria-pressed', conIngles ? 'true' : 'false');
         btnLangEsEl.className = !conIngles ? 'tz-toggle-btn is-active' : 'tz-toggle-btn';
-        const bfr = document.getElementById('btn-lang-es-fr');
-        bfr.setAttribute('aria-pressed', idiomaApoyo === 'es-fr');
-        bfr.className = idiomaApoyo === 'es-fr' ? 'tz-toggle-btn is-active' : 'tz-toggle-btn';
-        btnLangEsEnEl.className = idiomaApoyo === 'es-en' ? 'tz-toggle-btn is-active' : 'tz-toggle-btn';
+        btnLangEsEnEl.className = conIngles ? 'tz-toggle-btn is-active' : 'tz-toggle-btn';
 
         tituloEnEl.hidden = !conIngles;
         ['pattern-en', 'model-en', 'model-fijate-en', 'exp-formula-en', 'exp-markers-en', 'exp-cultural-en', 'gram-left-en', 'gram-right-en'].forEach((id) => {
@@ -1090,7 +1086,7 @@ body input[type=text]:focus,body textarea:focus{border-color:#0969DA}
         if (!resumenVisible) return;
 
         const completadas = getCompletadas();
-        const conIngles = idiomaApoyo !== 'es';
+        const conIngles = idiomaApoyo === 'es-en';
         const totalFrasesGlobal = ejercicios.reduce((acc, ej) => acc + ej.frases.length, 0);
         const frasesHechas = completadas.size;
         let ejerciciosCompletos = 0;
@@ -1251,7 +1247,7 @@ body input[type=text]:focus,body textarea:focus{border-color:#0969DA}
       }
 
       function crearTarjetaEjercicio(ej, cardEjIdx) {
-        const conIngles = idiomaApoyo !== 'es';
+        const conIngles = idiomaApoyo === 'es-en';
         const enInfo = TRADUCCIONES_EN[ej.id] || {};
 
         const card = document.createElement('section');
@@ -2055,7 +2051,7 @@ body input[type=text]:focus,body textarea:focus{border-color:#0969DA}
               }
             });
 
-            toolbar.append(btnHint, btnSend);
+            toolbar.append(btnHint, btnVoz, est, btnSend);
             replyBox.append(ta, toolbar);
             wrap.appendChild(replyBox);
           }
@@ -2149,10 +2145,7 @@ body input[type=text]:focus,body textarea:focus{border-color:#0969DA}
             qP.textContent = f.before + ' ___ ' + f.after;
             const opts = document.createElement('div');
             opts.className = 'flex flex-wrap gap-2';
-            const malas = f.opciones.filter((o) => o !== f.correcta);
-            const dos = [f.correcta, malas[Math.floor(Math.random() * malas.length)]];
-            if (Math.random() < 0.5) dos.reverse();
-            dos.forEach((op) => {
+            f.opciones.forEach((op) => {
               const b = document.createElement('button');
               b.type = 'button';
               b.className = 'tz-opt';
@@ -2269,14 +2262,6 @@ body input[type=text]:focus,body textarea:focus{border-color:#0969DA}
             consP.className = 'tz-frase text-tinta';
             consP.textContent = es.consigna;
 
-            const trad = document.createElement('p');
-            trad.className = 'font-label text-label-sm text-tinta-suave';
-            trad.hidden = idiomaApoyo === 'es';
-            trad.lang = idiomaApoyo === 'es-fr' ? 'fr' : 'en';
-            trad.textContent = idiomaApoyo === 'es-fr' ? es.fr : es.en;
-            /* es.modelo ya viene en el idioma activo en .en */
-            if (es.modelo) trad.textContent += ' ' + (idiomaApoyo === 'es-fr' ? 'Exemple : « ' + es.modelo.en : 'Example: “' + es.modelo.en) + (idiomaApoyo === 'es-fr' ? ' »' : '”');
-
             const chipsWrap = document.createElement('div');
             chipsWrap.className = 'flex flex-wrap gap-1.5';
             const allKws = [...es.gramatica, ...es.vocabulario];
@@ -2316,7 +2301,7 @@ body input[type=text]:focus,body textarea:focus{border-color:#0969DA}
               }, 1000);
             });
 
-            body.append(consP, trad, chipsWrap, ta, pill);
+            body.append(consP, chipsWrap, ta, pill);
             row.appendChild(body);
             listaBox.appendChild(row);
           });
@@ -2494,7 +2479,7 @@ body input[type=text]:focus,body textarea:focus{border-color:#0969DA}
       function renderGramatica() {
         if (gramAnimTimer) { clearInterval(gramAnimTimer); gramAnimTimer = null; }
         const g = ALL_CLASSES[claseIdx].grammarSection;
-        const conIngles = idiomaApoyo !== 'es';
+        const conIngles = idiomaApoyo === 'es-en';
 
         renderGramDiagrama(g, conIngles);
 
@@ -2705,7 +2690,7 @@ body input[type=text]:focus,body textarea:focus{border-color:#0969DA}
 
       function renderTarjetasVocabulario() {
         const flashcards = ALL_CLASSES[claseIdx].flashcards;
-        const conIngles = idiomaApoyo !== 'es';
+        const conIngles = idiomaApoyo === 'es-en';
         document.getElementById('vocab-subtitulo').textContent = conIngles ? 'Pulsa para voltear · Tap to flip' : 'Pulsa una tarjeta para ver su ejemplo en contexto';
         const vocabGridEl = document.getElementById('tarjetas-vocabulario');
         vocabGridEl.innerHTML = '';
@@ -2766,7 +2751,7 @@ body input[type=text]:focus,body textarea:focus{border-color:#0969DA}
 
       function renderErroresFrecuentes() {
         const exp = ALL_CLASSES[claseIdx].explanation;
-        const conIngles = idiomaApoyo !== 'es';
+        const conIngles = idiomaApoyo === 'es-en';
         document.getElementById('errores-subtitulo').textContent = conIngles ? 'Atención en clase · Common mistakes' : 'Atención en clase';
         const erroresListaEl = document.getElementById('lista-errores-frecuentes');
         erroresListaEl.innerHTML = '';
@@ -2797,7 +2782,7 @@ body input[type=text]:focus,body textarea:focus{border-color:#0969DA}
       }
 
       function renderBancoErrores() {
-        const conIngles = idiomaApoyo !== 'es';
+        const conIngles = idiomaApoyo === 'es-en';
         const errores = Array.from(getErroresClase().values());
         const errEye = document.getElementById('err-lang-eyebrow');
         const errTitle = document.getElementById('err-lang-title');
@@ -2952,79 +2937,8 @@ body input[type=text]:focus,body textarea:focus{border-color:#0969DA}
         if (window.renderTrazoExtras) window.renderTrazoExtras(window.__trazoInitCtx);
       }
 
-      const EN_ORIG = new WeakMap();
-      function cambiarDatos(o, fr) {
-        if (!o || typeof o !== 'object') return;
-        if (!EN_ORIG.has(o)) EN_ORIG.set(o, Object.assign({}, o));
-        const orig = EN_ORIG.get(o);
-        Object.keys(orig).forEach((k) => {
-          if (typeof orig[k] === 'object') return cambiarDatos(o[k], fr);
-          const m = k === 'en' ? 'fr' : (/En$/.test(k) ? k.slice(0, -2) + 'Fr' : null);
-          if (m && m in orig) o[k] = fr ? orig[m] : orig[k];
-        });
-      }
-      function ponerIdioma(modo) {
-        if (modo === idiomaApoyo) return;
-        idiomaApoyo = modo;
-        cambiarDatos(ALL_CLASSES, modo === 'es-fr');
-        ejercicios = buildEjerciciosForClass(ALL_CLASSES[claseIdx]);
-        renderTodo();
-        traducir();
-      }
-      const FR = `Multiple choice=Choix multiple
-Choose the correct form for each sentence.=Choisis la bonne forme pour chaque phrase.
-Fill in the blanks=Complète les trous
-Write the missing word in each sentence.=Écris le mot qui manque dans chaque phrase.
-Word order=Ordre des mots
-Tap the pieces in order to build each sentence.=Touche les éléments dans l’ordre pour former la phrase.
-Match columns=Relie les colonnes
-Match each item on the left with its pair on the right.=Associe chaque élément de gauche à celui de droite.
-Categorize=Classe par catégories
-Drag or tap each phrase to place it in the right column.=Fais glisser ou touche chaque phrase pour la placer.
-Sentence correction=Correction de phrases
-Fix the sentence using natural Spanish.=Corrige la phrase en espagnol naturel.
-Branching dialogue=Dialogue à choix
-Choose your reply to continue the conversation.=Choisis ta réponse pour continuer.
-Open dialogue=Dialogue ouvert
-Reply in each turn using the suggested key words.=Réponds à chaque tour avec les mots clés.
-Reading comprehension=Compréhension écrite
-Read the passage and answer the questions.=Lis le texte et réponds aux questions.
-Sprint · 1 min=Sprint · 1 min
-Answer as many sentences as you can in 60 seconds.=Réponds à un maximum de phrases en 60 secondes.
-Live role-play=Jeu de rôle en direct
-Read each prompt and write your reply.=Lis chaque réplique et écris ta réponse.
-Free writing=Écriture libre
-Write a sentence for each situation using the class vocabulary.=Écris une phrase pour chaque situation avec le vocabulaire du cours.
-Class completed=Cours terminé
-Progress summary=Bilan des progrès
-Common mistakes=Erreurs fréquentes
-Tap to flip=Touche pour retourner
-Review · error bank=Révision · banque d’erreurs
-Sentences to review before finishing.=Phrases à revoir avant de finir.
-Any item missed in this class’s exercises appears here to review before finishing.=Les erreurs de ce cours apparaissent ici pour les revoir avant de finir.`
-        .split('\n').map((l) => l.split('=')).sort((a, b) => b[0].length - a[0].length);
-      const TXT_ORIG = new WeakMap();
-      function traducirNodo(n) {
-        let t = n.nodeValue;
-        if (idiomaApoyo === 'es-fr') {
-          FR.forEach(([en, fr]) => { if (en !== fr) t = t.split(en).join(fr); });
-          if (t !== n.nodeValue) { TXT_ORIG.set(n, n.nodeValue); n.nodeValue = t; }
-        } else if (TXT_ORIG.has(n)) { n.nodeValue = TXT_ORIG.get(n); TXT_ORIG.delete(n); }
-      }
-      function traducir() {
-        const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: (n) => /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName) ? 2 : 1 });
-        while (w.nextNode()) traducirNodo(w.currentNode);
-        document.querySelectorAll('[lang="en"],[lang="fr"]').forEach((e) => { e.lang = idiomaApoyo === 'es-fr' ? 'fr' : 'en'; });
-      }
-      let pendiente = false;
-      new MutationObserver(() => {
-        if (idiomaApoyo !== 'es-fr' || pendiente) return;
-        pendiente = true;
-        queueMicrotask(() => { traducir(); pendiente = false; });
-      }).observe(document.body, { childList: true, subtree: true, characterData: true });
-      btnLangEsEl.addEventListener('click', () => ponerIdioma('es'));
-      btnLangEsEnEl.addEventListener('click', () => ponerIdioma('es-en'));
-      document.getElementById('btn-lang-es-fr').addEventListener('click', () => ponerIdioma('es-fr'));
+      btnLangEsEl.addEventListener('click', () => { if (idiomaApoyo !== 'es') { idiomaApoyo = 'es'; renderTodo(); } });
+      btnLangEsEnEl.addEventListener('click', () => { if (idiomaApoyo !== 'es-en') { idiomaApoyo = 'es-en'; renderTodo(); } });
 
       function cerrarMenuClase() {
         menuClaseEl.setAttribute('hidden', '');
@@ -3150,16 +3064,6 @@ Any item missed in this class’s exercises appears here to review before finish
       });
 
       renderTodo();
-
-      // Acceso directo por enlace: #clase_07_eloise abre la clase 7
-      function abrirClaseDesdeHash() {
-        const m = location.hash.match(/^#clase_?(\d+)(?:_eloise)?$/i);
-        if (!m) return;
-        const idx = ALL_CLASSES.findIndex((c) => Number(c.num) === Number(m[1]));
-        if (idx >= 0 && idx !== claseIdx) selectClass(idx);
-      }
-      window.addEventListener('hashchange', abrirClaseDesdeHash);
-      abrirClaseDesdeHash();
     })();
   </script>
 
@@ -3246,7 +3150,7 @@ else if(dentro&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();
     });
 
     // 2. Consulta rápida de verbos
-    renderTablaConsulta(c, idiomaApoyo !== 'es');
+    renderTablaConsulta(c, idiomaApoyo === 'es-en');
 
     // 3. Progreso real + Curva
     let totalVocabUpToNow = 0;
@@ -3344,11 +3248,11 @@ else if(dentro&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();
   document.getElementById('tz-tabla-mas').addEventListener('click', () => {
     verbRowLimit = verbRowLimit === 4 ? 6 : 4;
     document.getElementById('tz-tabla-mas').textContent = verbRowLimit === 6 ? 'Ver menos personas' : 'Ver todas las personas';
-    if (latestCtx) renderTablaConsulta(latestCtx.ALL_CLASSES[latestCtx.claseIdx], latestCtx.idiomaApoyo !== 'es');
+    if (latestCtx) renderTablaConsulta(latestCtx.ALL_CLASSES[latestCtx.claseIdx], latestCtx.idiomaApoyo === 'es-en');
   });
   document.getElementById('tz-tabla-otro').addEventListener('click', () => {
     verbIdx++;
-    if (latestCtx) renderTablaConsulta(latestCtx.ALL_CLASSES[latestCtx.claseIdx], latestCtx.idiomaApoyo !== 'es');
+    if (latestCtx) renderTablaConsulta(latestCtx.ALL_CLASSES[latestCtx.claseIdx], latestCtx.idiomaApoyo === 'es-en');
   });
 
   // Calendario de primera interacción por clase
@@ -3512,154 +3416,4 @@ else if(dentro&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();
 })();
 </script>
 
-<style id="a11y-minimal">
-html{background:#FBEFC2}
-body{min-height:100vh;background:linear-gradient(180deg,#FFF6D2 0%,#FBEFC2 50%,#F7E5A6 100%) fixed}
-body section,body header{box-shadow:none!important;border-radius:0!important;background:transparent!important}
-body section[class*="bg-blanco"],body header{border:0!important;border-bottom:1px solid #D5D3C9!important}
-body #resumen-final{border:2px solid #1A7F37!important}
-.tz-pizarra{background:transparent!important}
-.tz-sticky-green,.tz-sticky-lav,.tz-sticky-yel,#sec-explicacion .grid>div{background:#F9F8F4!important}
-section span.bg-marcador{background:transparent!important;text-decoration:underline 2px;text-underline-offset:4px}
-body .tz-opt,body #tz-tildes button{border-color:#77756C}
-body .tz-ok{border-color:#1A7F37}body .tz-no{border-color:#CF222E}
-.tz-tab.is-active{border-bottom-color:#141412}
-.tz-tab.is-done:not(.is-active){border-bottom-color:#1A7F37}
-body [role=group] button,body .tz-toggle-btn{min-height:44px}
-#tz-extra{align-self:center;padding:0 18px;border:1px solid #77756C;border-radius:8px;background:#FEFEFE}
-</style>
-<script>
-(()=>{
-const main=document.querySelector('main');if(!main)return;
-/* Todo el contenido dentro de <main> */
-let p=main.previousElementSibling;
-while(p&&p.tagName!=='HEADER'){const q=p.previousElementSibling;main.prepend(p);p=q;}
-/* Material secundario plegado */
-const extra=['section[aria-label^="Contexto"]','#sec-presentacion-trazo','#sec-conversacion-trazo','#sec-progreso-calendario']
- .map(q=>document.querySelector(q)).filter(Boolean);
-const b=document.createElement('button');b.type='button';b.id='tz-extra';
-const ver=v=>{extra.forEach(e=>e.style.display=v?'':'none');b.setAttribute('aria-expanded',v);b.textContent=v?'Ocultar material extra':'Ver material extra';};
-b.onclick=()=>ver(b.getAttribute('aria-expanded')!=='true');
-main.append(b);ver(false);
-document.getElementById('menu-clase')?.addEventListener('click',()=>ver(true),true);
-/* Nombre accesible para los huecos de escritura */
-let n=0;
-const nombrar=()=>main.querySelectorAll('input,textarea').forEach(i=>{
- if(i.labels?.length||i.hasAttribute('aria-label')||i.hasAttribute('aria-labelledby'))return;
- const c=(i.closest('li,p')||i.parentElement).textContent.replace(/\s+/g,' ').trim().slice(0,160);
- i.setAttribute('aria-label','Respuesta '+(++n)+(c?': '+c:''));
-});
-nombrar();new MutationObserver(nombrar).observe(main,{childList:true,subtree:true});
-})();
-</script>
-<style>
-#sec-agenda{padding:20px;border-bottom:1px solid #D5D3C9}
-#sec-agenda summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
-#sec-agenda ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px 16px;padding:4px 0 14px}
-#sec-agenda small{display:block;font-size:13px;color:#55544E}
-#sec-agenda .en,#sec-agenda .fr,body[data-apoyo=en] #sec-agenda .fr,body[data-apoyo=fr] #sec-agenda .en{display:none}
-body[data-apoyo=en] #sec-agenda small.en,body[data-apoyo=fr] #sec-agenda small.fr{display:block}
-</style>
-<script>
-(()=>{
-const t=(es,en,fr)=>`<li><span lang="es">${es}</span><small class="en" lang="en">${en}</small><small class="fr" lang="fr">${fr}</small></li>`;
-const lista=x=>x.split(';').map(r=>t(...r.split('|'))).join('');
-const num='uno,dos,tres,cuatro,cinco,seis,siete,ocho,nueve,diez,once,doce,trece,catorce,quince,dieciséis,diecisiete,dieciocho,diecinueve,veinte,veintiuno,veintidós,veintitrés,veinticuatro,veinticinco,veintiséis,veintisiete,veintiocho,veintinueve,treinta,treinta y uno'.split(',');
-const bloque=(titulo,items)=>`<details><summary>${titulo}</summary><ul>${items}</ul></details>`;
-const sec=document.createElement('section');sec.id='sec-agenda';sec.setAttribute('aria-labelledby','agenda-t');
-sec.innerHTML='<h2 id="agenda-t" class="font-headline text-headline-md">Vocabulario de la agenda</h2>'
-+bloque('Días de la semana',lista('lunes|Monday|lundi;martes|Tuesday|mardi;miércoles|Wednesday|mercredi;jueves|Thursday|jeudi;viernes|Friday|vendredi;sábado|Saturday|samedi;domingo|Sunday|dimanche'))
-+bloque('Meses','enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre'.split(',').map(m=>`<li>${m}</li>`).join(''))
-+bloque('Días del mes (1–31)',num.map((n,i)=>`<li><b>${i+1}</b> ${n}</li>`).join(''))
-+bloque('Las horas (1–12)',num.slice(0,12).map((n,i)=>`<li><b>${i+1}:00</b> ${i?'Son las '+n:'Es la una'}</li>`).join('')+lista('y cuarto|quarter past|et quart;y media|half past|et demie;menos cuarto|quarter to|moins le quart;en punto|o’clock|pile'))
-+bloque('Momentos del día',lista('por la mañana|in the morning|le matin;a mediodía|at noon|à midi;por la tarde|in the afternoon / evening|l’après-midi;por la noche|at night|le soir, la nuit;de madrugada|in the small hours|au petit matin;a las ocho de la mañana|at 8 a.m.|à huit heures du matin'))
-+bloque('Cuándo',lista('hoy|today|aujourd’hui;mañana|tomorrow|demain;pasado mañana|the day after tomorrow|après-demain;ayer|yesterday|hier;la semana que viene|next week|la semaine prochaine;el fin de semana|the weekend|le week-end;una cita|an appointment|un rendez-vous;una reunión|a meeting|une réunion'));
-document.getElementById('sec-verbos').parentElement.after(sec);
-[['btn-lang-es',''],['btn-lang-es-en','en'],['btn-lang-es-fr','fr']].forEach(([id,v])=>document.getElementById(id).addEventListener('click',()=>document.body.dataset.apoyo=v));
-})();
-</script>
-<style>
-body[data-apoyo=en] [data-en]::after{content:" · " attr(data-en);font-weight:400;font-size:.7em;color:#55544E}
-body[data-apoyo=fr] [data-fr]::after{content:" · " attr(data-fr);font-weight:400;font-size:.7em;color:#55544E}
-.tz-bar{font-size:14px;color:#55544E;margin-top:6px}
-</style>
-<script>
-(()=>{
-const D=JSON.parse(document.getElementById('all-classes-data').textContent);
-const T={'A tener en cuenta':['Keep in mind','À retenir'],'Estructura clave':['Key structure','Structure clé'],'Fórmulas clave':['Key formulas','Formules clés'],'Marcadores clave':['Key markers','Mots clés'],'Nota cultural':['Cultural note','Note culturelle'],'Gramática de la clase':['Class grammar','Grammaire du cours'],'Presente':['Present tense','Présent'],'Verbos más utilizados':['Most used verbs','Verbes les plus utilisés'],'Tarjetas de clase':['Class flashcards','Cartes du cours'],'Errores frecuentes':['Common mistakes','Erreurs fréquentes'],'Un modelo':['A model','Un modèle'],'▶ Animar flujo':['Animate flow','Animer le schéma'],'▶ Animar diagrama':['Animate diagram','Animer le diagramme'],'Persona':['Person','Personne'],'Ejemplo':['Example','Exemple'],'Vocabulario de la agenda':['Diary vocabulary','Vocabulaire de l’agenda']};
-Object.assign(T,{"Frase modelo · Patrones clave": ["Model sentence · Key patterns", "Phrase modèle · Structures clés"], "▶ Destacar en orden": ["Highlight in order", "Surligner dans l’ordre"], "Ver todos": ["Show all", "Tout voir"], "Reiniciar": ["Reset", "Réinitialiser"], "Fíjate": ["Notice", "Observe"], "Repaso del curso": ["Course review", "Révision du cours"], "Lo nuevo en tu español": ["What’s new in your Spanish", "Du nouveau dans ton espagnol"], "Pulsa cualquier clase para saltar a ella": ["Tap any class to jump to it", "Touche un cours pour y aller"], "Consulta rápida de verbos": ["Quick verb check", "Verbes en un coup d’œil"], "¿Cómo conjugo el verbo clave de hoy?": ["How do I conjugate today’s key verb?", "Comment conjuguer le verbe du jour ?"], "Forma": ["Form", "Forme"], "Ver todas las personas": ["Show all persons", "Voir toutes les personnes"], "Siguiente verbo →": ["Next verb", "Verbe suivant"], "Ejercicios hechos": ["Exercises done", "Exercices faits"], "Precisión": ["Accuracy", "Précision"], "Tarjetas del curso": ["Course flashcards", "Cartes du cours"], "Errores a repasar": ["Errors to review", "Erreurs à revoir"], "En tu banco activo": ["In your error bank", "Dans ta banque d’erreurs"], "Tu panel de la semana": ["Your weekly dashboard", "Ton tableau de la semaine"], "Calculado con tu avance real": ["Based on your real progress", "Calculé selon tes progrès"], "Ver errores": ["See errors", "Voir les erreurs"], "Avance por clase (17 clases)": ["Progress by class (17 classes)", "Progrès par cours (17 cours)"], "Primera interacción por clase": ["First activity per class", "Première activité par cours"], "Diciembre": ["December", "Décembre"], "Todavía no hay interacciones registradas. Empieza un ejercicio o abre otra clase para guardar la fecha de hoy.": ["No activity yet. Start an exercise or open another class to save today’s date.", "Aucune activité pour l’instant. Commence un exercice ou ouvre un autre cours pour enregistrer la date."]});
-const CTX=[["First day in Madrid and at bioMérieux: you learn to introduce yourself naturally.", "Premier jour à Madrid et chez bioMérieux : tu apprends à te présenter naturellement."], ["After introducing yourself, you give your opinion in the first logistics meetings.", "Après les présentations, tu donnes ton avis aux premières réunions de logistique."], ["You look for colleagues in the office and ask what they are doing.", "Tu cherches des collègues au bureau et demandes ce qu’ils font."], ["You handle quick phone calls when people speak fast.", "Tu gères des appels rapides quand on parle vite."], ["From asking for clarification to describing your office and logistics materials.", "Après les demandes de précision, tu décris ton bureau et le matériel logistique."], ["You use the free room and your office report to introduce your boss Ana and your team.", "Avec la salle libre et le rapport, tu présentes ta cheffe Ana et ton équipe."], ["With the team introduced, you set up real meetings in the company diary.", "L’équipe présentée, tu fixes de vraies réunions à l’agenda."], ["In those meetings, you make polite requests depending on who you speak to.", "Pendant ces réunions, tu formules des demandes polies selon l’interlocuteur."], ["You bring those requests into your daily routine and compare it with colleagues.", "Tu intègres ces demandes à ta routine et la compares avec tes collègues."], ["You turn your routine tasks into clear, direct work emails.", "Tu transformes tes tâches en e-mails professionnels clairs et directs."], ["With the emails sent, you plan work and deadlines in a follow-up meeting.", "Les e-mails envoyés, tu organises le travail et les délais en réunion de suivi."], ["You say what you have done this week using the present perfect.", "Tu racontes au passé composé ce que tu as fait cette semaine."], ["End of the work block: opinion, diary, emails and progress in your final meeting.", "Fin du bloc travail : avis, agenda, e-mails et avancement dans ta réunion finale."], ["You leave the office for Madrid: shopping with polite, practical questions.", "Tu sors dans Madrid : des achats avec politesse et questions pratiques."], ["From the shops to dinner in La Latina, ordering and sharing preferences.", "Des boutiques au dîner à La Latina : commander et dire ses préférences."], ["After dinner, you order naturally in a Madrid bar.", "Après le dîner, tu commandes naturellement dans un bar de Madrid."], ["End of the Madrid block: you get around and solve everyday problems.", "Fin du bloc Madrid : tu te déplaces et résous les imprévus du quotidien."]];
-Object.assign(T,{"Acuerdo": ["Agreement", "Accord"], "Adjunto": ["Attachment", "Pièce jointe"], "Camino": ["Route", "Chemin"], "Cercano (tú)": ["Informal", "Familier"], "Cierre": ["Closing", "Clôture"], "Cuenta": ["Bill", "Addition"], "Deletrear": ["Spelling", "Épeler"], "Dirección": ["Address", "Adresse"], "Duda": ["Doubt", "Doute"], "Días": ["Days", "Jours"], "Equipo": ["Team", "Équipe"], "Esta semana": ["This week", "Cette semaine"], "Estado": ["Status", "État"], "Formal (usted)": ["Formal", "Formel"], "Hace tiempo": ["Time ago", "Depuis"], "Hora exacta": ["Exact time", "Heure exacte"], "Impresión": ["Impression", "Impression"], "Inicio–Fin": ["Start–End", "Début–Fin"], "Llamar": ["Calling", "Appeler"], "Mañana": ["Tomorrow / morning", "Demain / matin"], "Menú": ["Menu", "Menu"], "Motivo": ["Reason", "Motif"], "Más despacio": ["Slower", "Plus lentement"], "No entiendo": ["I don’t understand", "Je ne comprends pas"], "Nombre": ["Name", "Nom"], "Obligación": ["Obligation", "Obligation"], "Oficina": ["Office", "Bureau"], "Opinión": ["Opinion", "Avis"], "Opinión neutra": ["Neutral opinion", "Avis neutre"], "Orden": ["Order", "Commande"], "Origen": ["Origin", "Origine"], "Pedir": ["Requesting", "Demander"], "Plan próximo": ["Next plan", "Prochain plan"], "Plural": ["Plural", "Pluriel"], "Por correo": ["By email", "Par e-mail"], "Precio y pago": ["Price and payment", "Prix et paiement"], "Presentación": ["Introduction", "Présentation"], "Reserva": ["Booking", "Réservation"], "Saludo": ["Greeting", "Salutation"], "Señalar": ["Pointing", "Désigner"], "Siguiente paso": ["Next step", "Étape suivante"], "Singular": ["Singular", "Singulier"], "Suave": ["Soft", "Nuancé"], "Trabajo": ["Work", "Travail"], "Transporte": ["Transport", "Transport"], "Ubicación": ["Location", "Lieu"], "Presente de indicativo": ["Present indicative", "Présent de l’indicatif"], "Ocultar al azar": ["Hide at random", "Masquer au hasard"], "Ocultar todas": ["Hide all", "Tout masquer"], "Mostrar": ["Show", "Afficher"], "Modelo regular en presente (-ar / -er / -ir)": ["Regular present model", "Modèle régulier au présent"], "Presente de indicativo: Verbos esenciales para presentarte, decir tu origen y hablar de tu trabajo.": ["Key verbs to introduce yourself and talk about your origin and job.", "Verbes clés pour te présenter, dire ton origine et parler de ton travail."]});
-const PAR={"añadir tarea": ["add task", "ajouter une tâche"], "caminando": ["walking", "à pied"], "cerrar plan": ["fix a plan", "fixer le plan"], "compañero/a de equipo": ["teammate", "collègue"], "empresa": ["company", "entreprise"], "grande": ["large", "grand"], "impersonal": ["impersonal", "impersonnel"], "lugar/empresa": ["place/company", "lieu/entreprise"], "origen": ["origin", "origine"], "sonido / audio": ["sound", "son"], "yo salgo": ["I go out", "je sors"], "muy útil en tiendas y oficina": ["handy in shops and at work", "utile au magasin et au bureau"]};
-const ORIG=new WeakMap();
-const parentesis=()=>{
- const m=document.body.dataset.apoyo,root=document.getElementById('sec-gramatica');if(!root)return;
- const w=document.createTreeWalker(root,4);let n;
- while((n=w.nextNode())){
-  let o=ORIG.get(n);if(!o||n.nodeValue!==o.puesto)o={base:n.nodeValue};
-  const t=m?o.base.replace(/\(([^)]*)\)/g,(x,k)=>PAR[k]?'('+k+' · '+PAR[k][m==='en'?0:1]+')':x):o.base;
-  if(t!==n.nodeValue)n.nodeValue=t;o.puesto=t;ORIG.set(n,o);
- }
-};
-Object.assign(T,{"Cargo": ["Job title", "Poste"], "Ciudad": ["City", "Ville"], "Confirmar dato": ["Confirm a detail", "Confirmer une donnée"], "De postre": ["Dessert", "En dessert"], "De primero": ["Starter", "En entrée"], "De segundo": ["Main course", "En plat"], "Departamento": ["Department", "Service"], "Día": ["Day", "Jour"], "Estar (lugar/estado)": ["Estar (place/state)", "Estar (lieu/état)"], "Estar (ubicación)": ["Estar (location)", "Estar (lieu)"], "Formal": ["Formal", "Formel"], "Hacer / salir / empezar": ["Do / go out / start", "Faire / sortir / commencer"], "Hay (existencia)": ["There is / are", "Il y a"], "Hora": ["Time", "Heure"], "Indicar": ["Pointing out", "Indiquer"], "Informal": ["Informal", "Familier"], "Informal (tú)": ["Informal", "Familier"], "Informar de lo hecho": ["Reporting what’s done", "Rendre compte"], "Invitar y pagar": ["Treating and paying", "Inviter et payer"], "Ir": ["Go", "Aller"], "Levantarse": ["Get up", "Se lever"], "Los dos": ["Both", "Les deux"], "Marcador de tiempo": ["Time marker", "Marqueur de temps"], "Material de oficina": ["Office supplies", "Fournitures de bureau"], "Matiz / Duda": ["Nuance / doubt", "Nuance / doute"], "Mes": ["Month", "Mois"], "Necesidad general": ["General need", "Besoin général"], "Necesidad y ayuda": ["Need and help", "Besoin et aide"], "Opinar": ["Giving opinions", "Donner son avis"], "Opinión crítica": ["Critical opinion", "Avis critique"], "Opinión positiva": ["Positive opinion", "Avis positif"], "Pagar": ["Paying", "Payer"], "Participio irregular": ["Irregular participle", "Participe irrégulier"], "Participio regular": ["Regular participle", "Participe régulier"], "Pedir con cortesía": ["Polite request", "Demande polie"], "Pedir repetición": ["Asking to repeat", "Faire répéter"], "Pedir ritmo lento": ["Asking to slow down", "Demander de ralentir"], "Plan": ["Plan", "Projet"], "Posesivo": ["Possessive", "Possessif"], "Preguntar": ["Asking", "Interroger"], "Quedar": ["Arranging to meet", "Se donner rendez-vous"], "Ser (identidad/origen)": ["Ser (identity/origin)", "Ser (identité/origine)"], "Tener (posesión)": ["Tener (possession)", "Tener (possession)"]});
-Object.assign(T,{"Pulsa las palabras abajo en orden...": ["Tap the words below in order...", "Touche les mots ci-dessous dans l’ordre..."], "Escribe aquí la frase corregida...": ["Write the corrected sentence here...", "Écris ici la phrase corrigée..."], "Escribe tu frase aquí...": ["Write your sentence here...", "Écris ta phrase ici..."], "Escribe tu intervención para el role-play...": ["Write your role-play line...", "Écris ta réplique..."], "Escribe tu respuesta según el texto...": ["Answer according to the text...", "Réponds d’après le texte..."], "▶ Empezar minuto": ["Start the minute", "Lancer la minute"], "Cerrar resumen": ["Close summary", "Fermer le bilan"], "Ver resumen final": ["See final summary", "Voir le bilan"], "Reiniciar respuestas de esta clase": ["Reset this class’s answers", "Réinitialiser les réponses"], "Repetir clase": ["Repeat class", "Refaire le cours"], "Repetir ↺": ["Repeat", "Recommencer"], "Clases del curso (17)": ["Course classes (17)", "Cours (17)"], "Secciones de la clase actual": ["Sections of this class", "Sections de ce cours"], "Frases para repasar antes de cerrar": ["Sentences to review before finishing", "Phrases à revoir avant de finir"], "Cuando falles una frase en los ejercicios de la clase, aparece aquí para repetirla al final de la clase.": ["Missed sentences appear here to repeat at the end.", "Les phrases ratées apparaissent ici pour les refaire à la fin."], "Todos los elementos colocados. Pulsa uno dentro de una columna para moverlo.": ["All items placed. Tap one to move it.", "Tout est placé. Touche un élément pour le déplacer."], "✓ Conversación completada": ["Conversation completed", "Conversation terminée"]});
-const pintar=()=>{
- const lg=document.body.dataset.apoyo;
- document.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(i=>{
-  const es=i.dataset.ph||(i.dataset.ph=i.placeholder),v=T[es];
-  i.placeholder=lg&&v?es+' / '+v[lg==='en'?0:1]:es;
- });
- parentesis();
- const n=parseInt(document.getElementById('clase-badge-num').textContent,10)-1;
- const k=document.getElementById('clase-contexto');
- if(k&&CTX[n]){k.dataset.en=CTX[n][0];k.dataset.fr=CTX[n][1];}
- document.querySelectorAll('h2,h3,h4,th,button,span,p,strong,div,small').forEach(e=>{
-  if(e.id==='clase-contexto'||e.children.length)return;const v=T[e.textContent.trim().replace(/^\d+ · /,'')]
-  if(v){e.dataset.en=v[0];e.dataset.fr=v[1];}else if(e.dataset.en){delete e.dataset.en;delete e.dataset.fr;}
- });
- const c=D[parseInt(document.getElementById('clase-badge-num').textContent,10)-1];
- const m=document.body.dataset.apoyo;
- [['exp-formula-en','formulaBarSub'],['exp-markers-en','markersBarSub'],['exp-formula-rule','schemaBarSub']].forEach(([id,k])=>{
-  const a=document.getElementById(id);if(!a)return;
-  let x=document.getElementById('bar-'+k);
-  if(!x){x=document.createElement('p');x.id='bar-'+k;x.className='tz-bar';a.parentElement.append(x);}
-  const txt=m&&c?c.explanation[k][m]:'';
-  if(x.textContent!==txt)x.textContent=txt;x.hidden=!txt;
- });
-};
-document.querySelectorAll('[id^="btn-lang"]').forEach(b=>b.addEventListener('click',()=>setTimeout(pintar)));
-document.addEventListener('click',()=>setTimeout(pintar));
-new MutationObserver(()=>setTimeout(pintar)).observe(document.getElementById('clase-titulo'),{childList:true,characterData:true,subtree:true});
-pintar();
-})();
-</script>
-<style id="texto-legible">
-:where(button){font-size:1rem}
-body .text-\[12px\],body .text-\[13px\],body .text-\[14px\],body .text-\[15px\]{font-size:.875rem!important;line-height:1.45!important}
-body .text-label-sm,body .text-mono-sm,body .tz-bar,body #sec-agenda small,body .tz-toggle-btn,body .tz-tab,body .text-xs,body .text-sm,body .tz-cal-day{font-size:.875rem!important;line-height:1.45!important}
-body .text-label-lg,body p,body li,body td,body th,body input,body textarea,body .tz-opt{font-size:max(1em,1rem)}
-body p.text-label-sm{font-size:.875rem!important}
-body [data-en]::after,body [data-fr]::after{font-size:max(.75em,.875rem)!important}
-body svg text{font-size:14px}
-</style>
-<style>
-body[data-apoyo=en] [data-den]::after{content:" · " attr(data-den);font-size:.875rem}
-body[data-apoyo=fr] [data-dfr]::after{content:" · " attr(data-dfr);font-size:.875rem}
-</style>
-<script>
-(()=>{
-const R=[
-[/^(\d+) de (\d+) en la clase (\d+)$/,'$1 of $2 in class $3','$1 sur $2 dans le cours $3'],
-[/^Completa un ejercicio para medir$/,'Complete an exercise to measure','Fais un exercice pour mesurer'],
-[/^(\d+) aciertos de (\d+)$/,'$1 correct out of $2','$1 réussites sur $2'],
-[/^(\d+) de (\d+) clases con actividad$/,'$1 of $2 classes with activity','$1 cours sur $2 avec activité'],
-[/^(\d+) de (\d+)$/,'$1 of $2','$1 sur $2'],
-[/^(\d+) de (\d+) ejercicios · (\d+) tarjetas · Clase (\d+) de (\d+)$/,'$1/$2 exercises · $3 cards · Class $4/$5','$1/$2 exercices · $3 cartes · Cours $4/$5']];
-const ids=['tz-stat-hechos-sub','tz-stat-precision-sub','tz-stat-clases-sub','tz-curva-total','tz-contador-palabras'];
-const run=()=>ids.forEach(id=>{const e=document.getElementById(id);if(!e)return;const t=e.textContent.trim(),r=R.find(x=>x[0].test(t));
- if(r){e.dataset.den=t.replace(r[0],r[1]);e.dataset.dfr=t.replace(r[0],r[2]);}else{delete e.dataset.den;delete e.dataset.dfr;}});
-new MutationObserver(run).observe(document.body,{childList:true,subtree:true,characterData:true});
-run();
-})();
-</script>
 </body></html>
