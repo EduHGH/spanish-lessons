@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elise · Clase de repaso (Clases 1–22)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:        #FBF7EE;
+  --paper-raised: #FFFFFF;
+  --paper-alt:    #F3ECDA;
+  --ink:          #23291F;
+  --ink-soft:     #565F52;
+  --ink-faint:    #8B9184;
+  --line:         rgba(35,41,31,0.12);
+  --line-strong:  rgba(35,41,31,0.22);
+
+  --b1:      #2F6FED;  --b1-soft: #EAF1FE;  --b1-line: #C6D9FC;
+  --ok:      #2E9E6B;  --ok-soft: #E9F6EF;  --ok-line: #BEE6D3;
+  --amber:   #DB8A2E;  --amber-soft: #FCF1E1; --amber-line: #F3D9AF;
+  --family:  #B5502E;  --family-soft: #FBEBE3; --family-line: #EFC9B4;
+
+  --accent:      #B5502E;
+  --accent-soft: #FBEBE3;
+  --accent-line: #EFC9B4;
+
+  --f-display: 'Fraunces', Georgia, serif;
+  --f-body:    'IBM Plex Sans', system-ui, sans-serif;
+  --f-data:    'IBM Plex Mono', monospace;
+
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+
+  --shadow-1: 0 1px 2px rgba(35,41,31,0.05), 0 1px 8px rgba(35,41,31,0.04);
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  margin:0;
+  background: var(--paper);
+  background-image: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  line-height:1.6;
+}
+::selection{ background: var(--accent-soft); }
+code{ font-family: var(--f-data); background: var(--paper-alt); padding:1px 5px; border-radius:5px; font-size:.9em; }
+
+/* ---------- FLOATING NAV MENU (TOP LEFT) ---------- */
+.floating-nav{
+  position:fixed; top:18px; left:18px; z-index:55;
+}
+.nav-toggle-wrap{
+  display:flex; padding:3px;
+  background: var(--paper-raised); border:1px solid var(--line-strong); border-radius:999px; box-shadow: var(--shadow-1);
+}
+.nav-toggle-btn{
+  font-family: var(--f-data); font-size:11.5px; letter-spacing:.04em; border:none; background:none;
+  color: var(--ink-soft); padding:6px 13px; border-radius:999px; cursor:pointer;
+  transition: background .15s ease, color .15s ease;
+  display:inline-flex; align-items:center; gap:7px;
+}
+.nav-toggle-btn[aria-expanded="true"]{ background: var(--accent); color:#fff; }
+.nav-toggle-btn svg{ width:14px; height:14px; flex:none; }
+.nav-drawer{
+  position:absolute; top:calc(100% + 8px); left:0; width:290px; max-width:calc(100vw - 36px);
+  background: var(--paper-raised); border:1px solid var(--line-strong); border-radius: var(--r-md);
+  box-shadow: 0 10px 28px rgba(35,41,31,0.14); padding:10px;
+  display:none;
+}
+.nav-drawer.open{ display:block; }
+.nav-drawer-head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:4px 8px 8px; margin-bottom:6px; border-bottom:1px dashed var(--line);
+  font-family: var(--f-data); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color: var(--ink-faint);
+}
+.nav-top-link{
+  font-family: var(--f-data); font-size:10.5px; color: var(--accent); text-decoration:none; font-weight:600;
+}
+.nav-top-link:hover{ text-decoration:underline; }
+.nav-links{ display:grid; gap:3px; }
+.nav-link{
+  display:flex; align-items:center; gap:10px; padding:7px 9px; border-radius: var(--r-sm);
+  text-decoration:none; color: var(--ink); font-size:13px; font-weight:500;
+  transition: background .12s ease, color .12s ease;
+}
+.nav-link:hover{ background: var(--paper-alt); color: var(--accent); }
+.nav-badge{
+  font-family: var(--f-data); font-size:10.5px; font-weight:600; color:#fff; background: var(--accent);
+  width:22px; height:22px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; flex:none;
+}
+.nav-link-sub{ display:block; font-size:11px; color: var(--ink-faint); font-weight:400; line-height:1.25; }
+
+/* ---------- TOP FLOATING CONTROLS (SFX + ES/EN) ---------- */
+.top-controls{
+  position:fixed; top:18px; right:18px; z-index:50; display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end;
+}
+.i18n-toggle, .sfx-toggle{
+  display:flex; gap:2px; padding:3px;
+  background: var(--paper-raised); border:1px solid var(--line-strong); border-radius:999px; box-shadow: var(--shadow-1);
+}
+.i18n-toggle button, .sfx-toggle button{
+  font-family: var(--f-data); font-size:11.5px; letter-spacing:.04em; border:none; background:none;
+  color: var(--ink-soft); padding:6px 12px; border-radius:999px; cursor:pointer; transition: background .15s ease, color .15s ease;
+  display:inline-flex; align-items:center; gap:6px;
+}
+.i18n-toggle button[aria-pressed="true"], .sfx-toggle button[aria-pressed="true"]{ background: var(--accent); color:#fff; }
+.sfx-toggle svg{ width:14px; height:14px; flex:none; }
+.i18n-toggle .sub{ opacity:.75; font-size:.85em; }
+body.i18n-hidden .en{ display:none; }
+.en{ display:block; font-size:0.84em; opacity:0.65; margin-top:2px; font-style:normal; font-family: var(--f-body); }
+.en.inline{ display:inline; margin-top:0; margin-left:6px; }
+
+/* ---------- HEADER ---------- */
+header{ padding:44px 24px 28px; max-width:820px; margin:0 auto; }
+.header-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:24px; }
+.eyebrow{
+  font-family: var(--f-data); font-size:12px; letter-spacing:.14em;
+  text-transform:uppercase; color: var(--accent); margin:0 0 10px;
+  display:flex; align-items:center; gap:10px;
+}
+.eyebrow .dot{ width:6px; height:6px; border-radius:50%; background: var(--accent); }
+h1{
+  font-family: var(--f-display); font-weight:600;
+  font-size:clamp(32px,5.4vw,48px); line-height:1.06;
+  margin:0; letter-spacing:-.015em;
+}
+h1 em{ font-style:italic; color: var(--accent); }
+.level-badge{
+  font-family: var(--f-display); font-weight:700; font-style:normal;
+  font-size:clamp(30px,5.5vw,46px); line-height:1; color: var(--accent);
+  letter-spacing:-.02em; flex:none; margin-top:4px; white-space:nowrap;
+  background: var(--accent-soft); border:1px solid var(--accent-line);
+  padding:8px 16px; border-radius: var(--r-md);
+}
+.lede{ font-size:15.5px; color: var(--ink-soft); max-width:62ch; margin:16px 0 0; }
+.lede .en{ margin-top:6px; }
+
+.meta-row{
+  display:grid; grid-template-columns:repeat(4,auto); column-gap:32px; row-gap:16px;
+  margin-top:28px; font-family: var(--f-data); font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  color: var(--ink); font-weight:600;
+}
+.meta-row strong{
+  display:block; color: var(--ink-faint); font-size:11px; font-weight:500;
+  font-family: var(--f-data); letter-spacing:.06em; text-transform:uppercase; margin-top:3px;
+}
+@media (max-width:640px){
+  .header-top{ flex-direction:column; gap:10px; }
+  .meta-row{ grid-template-columns:1fr 1fr; column-gap:24px; }
+}
+
+/* ---------- PROGRESS RIBBON ---------- */
+.progress-strip{
+  max-width:820px; margin:0 auto 28px; padding:0 24px;
+}
+.progress-box{
+  background: var(--paper-raised); border:1px solid var(--line); border-radius: var(--r-md);
+  padding:12px 18px; display:flex; align-items:center; gap:16px; box-shadow: var(--shadow-1);
+}
+.progress-label{ font-family: var(--f-data); font-size:11.5px; color: var(--ink-soft); white-space:nowrap; }
+.progress-track{ flex:1; height:7px; background: var(--paper-alt); border-radius:99px; overflow:hidden; border:1px solid var(--line); }
+.progress-fill{ height:100%; width:0%; background: var(--ok); transition: width .35s ease; }
+.progress-count{ font-family: var(--f-data); font-size:12px; font-weight:600; color: var(--ok); white-space:nowrap; }
+
+/* ---------- MAIN & BLOCKS ---------- */
+main{ max-width:820px; margin:0 auto; padding:4px 24px 100px; }
+section.block{ margin-bottom:48px; scroll-margin-top:76px; }
+.block-head{ display:flex; align-items:baseline; gap:12px; margin-bottom:18px; }
+.time-tag{
+  font-family: var(--f-data); font-size:11px; color: var(--ink-faint);
+  background: var(--paper-alt); padding:3px 10px; border-radius:999px; margin-left:auto; flex:none;
+}
+.block-num{
+  font-family: var(--f-data); font-size:12px; color:#fff; background: var(--accent);
+  width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  flex:none; font-weight:600;
+}
+.block-head h2{ font-family: var(--f-display); font-weight:500; font-style:italic; font-size:22px; margin:0; }
+
+.panel{
+  background: var(--paper-raised); border:1px solid var(--line); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1); padding:24px 26px;
+}
+.intro-text{ margin:0 0 18px; font-size:14.5px; color: var(--ink-soft); }
+
+.note{
+  margin-top:18px; padding:14px 16px; background: var(--accent-soft); border:1px solid var(--accent-line);
+  border-radius: var(--r-md); font-size:14px; color: var(--ink-soft);
+}
+.note strong{ color: var(--ink); }
+
+/* ---------- FRASE ANCLA (mesh) ---------- */
+.mesh-surface{ position:relative; overflow:hidden; isolation:isolate; }
+.mesh-surface::before, .mesh-surface::after, .mesh-surface .mesh-blob{
+  content:""; position:absolute; border-radius:50%; filter: blur(46px);
+  z-index:-1; animation: mesh-drift 22s ease-in-out infinite alternate; pointer-events:none;
+}
+.mesh-surface::before{ width:60%; height:60%; top:-10%; left:-10%; background: var(--accent); opacity:.14; }
+.mesh-surface::after{ width:50%; height:50%; bottom:-15%; right:-5%; background: var(--b1); opacity:.11; animation-delay:-7s; }
+.mesh-surface .mesh-blob{ width:40%; height:40%; top:30%; right:20%; background: var(--ok); opacity:.10; animation-delay:-14s; }
+@keyframes mesh-drift{
+  0%{ transform: translate(0,0) scale(1); }
+  50%{ transform: translate(6%,-4%) scale(1.08); }
+  100%{ transform: translate(-4%,5%) scale(.96); }
+}
+@media (prefers-reduced-motion: reduce){ .mesh-surface::before,.mesh-surface::after,.mesh-surface .mesh-blob{ animation:none; } }
+
+.phrase-card{ padding:28px 32px; border-radius: var(--r-lg); border:1px solid var(--line); text-align:center; background: var(--paper-raised); }
+.phrase-eyebrow{ font-family: var(--f-data); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color: var(--ink-faint); margin:0 0 10px; }
+.phrase-main{ font-family: var(--f-display); font-size:clamp(19px,3.2vw,25px); font-style:italic; margin:0 0 10px; color: var(--ink); line-height:1.35; }
+.phrase-sub{ font-size:13.5px; color: var(--ink-soft); margin:0 auto; max-width:52ch; }
+
+/* ---------- 4 PILLARS MAP ---------- */
+.pillars-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media (max-width:640px){ .pillars-grid{ grid-template-columns:1fr; } }
+.pillar-card{
+  border-radius: var(--r-md); padding:18px 20px; border:1px solid;
+  background: var(--paper-raised);
+}
+.pillar-card.p-b1{ background: var(--b1-soft); border-color: var(--b1-line); }
+.pillar-card.p-ok{ background: var(--ok-soft); border-color: var(--ok-line); }
+.pillar-card.p-amber{ background: var(--amber-soft); border-color: var(--amber-line); }
+.pillar-card.p-family{ background: var(--family-soft); border-color: var(--family-line); }
+.pillar-tag{
+  font-family: var(--f-data); font-size:10.5px; text-transform:uppercase; letter-spacing:.06em;
+  display:inline-block; margin-bottom:6px; font-weight:600;
+}
+.p-b1 .pillar-tag{ color: var(--b1); }
+.p-ok .pillar-tag{ color: var(--ok); }
+.p-amber .pillar-tag{ color: var(--amber); }
+.p-family .pillar-tag{ color: var(--family); }
+.pillar-card h3{ font-family: var(--f-display); font-size:17px; margin:0 0 8px; color: var(--ink); }
+.pillar-card ul{ margin:0; padding-left:18px; font-size:13.5px; color: var(--ink-soft); }
+.pillar-card li{ margin-bottom:6px; }
+.pillar-card li strong{ color: var(--ink); }
+
+/* ---------- MULTIPLE CHOICE QUIZ ---------- */
+.exercise{ margin-bottom:18px; padding-bottom:16px; border-bottom:1px dashed var(--line); }
+.exercise:last-of-type{ margin-bottom:0; padding-bottom:0; border-bottom:none; }
+.ex-meta{ font-family: var(--f-data); font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color: var(--ink-faint); margin-bottom:4px; }
+.ex-sentence{ font-size:15.5px; margin-bottom:10px; color: var(--ink); }
+.ex-options{ display:flex; flex-wrap:wrap; gap:8px; }
+.opt-btn{
+  font-family: var(--f-body); font-size:14px; background: var(--paper-raised);
+  border:1.5px solid var(--line); color: var(--ink); padding:7px 16px; border-radius:999px;
+  cursor:pointer; transition: all .15s ease;
+}
+.opt-btn:hover:not(:disabled){ border-color: var(--ink-faint); }
+.opt-btn.picked{ background: var(--b1-soft); border-color: var(--b1); color: var(--b1); font-weight:600; }
+.opt-btn.correct{ background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight:600; }
+.opt-btn.wrong{ background: var(--family-soft); border-color: var(--family); color: var(--family); font-weight:600; }
+.opt-btn:disabled{ cursor:default; }
+.ex-fb{ font-size:13px; margin-top:8px; color: var(--ink-soft); display:none; }
+.ex-fb.show{ display:block; }
+
+.check-bar{
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  margin-top:22px; padding-top:18px; border-top:1px dashed var(--line); flex-wrap:wrap;
+}
+.btn-primary{
+  font-family: var(--f-body); font-weight:600; font-size:14px; color:#fff; background: var(--accent);
+  border:none; padding:11px 22px; border-radius:999px; cursor:pointer; transition: transform .1s ease;
+}
+.btn-primary:hover{ transform: translateY(-1px); }
+.score-text{ font-family: var(--f-data); font-size:13px; color: var(--ink-faint); }
+.btn-ghost{
+  font-family: var(--f-body); font-weight:600; font-size:13px; color: var(--ink-soft); background:none;
+  border:1.5px solid var(--line); padding:9px 18px; border-radius:999px; cursor:pointer;
+}
+.btn-ghost:hover{ border-color: var(--ink-faint); }
+
+/* ---------- DETECTIVE DE ERRORES ---------- */
+.detective-item{
+  background: var(--paper-alt); border:1px solid var(--line); border-radius: var(--r-md);
+  padding:14px 18px; margin-bottom:12px;
+}
+.detective-sentence{ font-size:15.5px; line-height:1.9; }
+.d-word{
+  display:inline-block; padding:1px 5px; border-radius:6px; cursor:pointer;
+  transition: background .15s ease; border:1px solid transparent;
+}
+.d-word:hover{ background: var(--paper-raised); border-color: var(--line-strong); }
+.d-word.found{ background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight:600; text-decoration: line-through; }
+.d-word.nope{ background: var(--family-soft); border-color: var(--family-line); }
+.detective-fb{ font-size:13px; color: var(--ok); margin-top:6px; display:none; font-weight:500; }
+.detective-fb.show{ display:block; }
+.detective-fix{
+  display:none; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px;
+}
+.detective-fix.show{ display:flex; }
+.detective-input{
+  font-family: var(--f-body); font-size:14px; color: var(--ink); background: var(--paper-raised);
+  border:1.5px solid var(--line-strong); border-radius: var(--r-sm); padding:6px 10px; min-width:170px;
+}
+.detective-input:focus{ outline:none; border-color: var(--accent); }
+.detective-input.ok{ border-color: var(--ok); background: var(--ok-soft); color: var(--ok); font-weight:600; }
+.detective-input.bad{ border-color: var(--family); background: var(--family-soft); }
+.detective-check{
+  font-family: var(--f-body); font-size:13px; font-weight:600; color:#fff; background: var(--accent);
+  border:none; padding:7px 14px; border-radius:999px; cursor:pointer;
+}
+
+/* ---------- FILL GAPS ---------- */
+.fill-block{
+  font-family: var(--f-display); font-size:15.5px; line-height:2.15; color: var(--ink);
+  background: var(--paper-alt); border:1px solid var(--line); border-radius: var(--r-md);
+  padding:20px 22px;
+}
+.fill-block p{ margin:0 0 12px; }
+.fill-block p:last-child{ margin-bottom:0; }
+.fill-block .en{ font-family: var(--f-body); font-size:0.78em; line-height:1.4; margin:2px 0 10px; }
+.gap-select{
+  font-family: var(--f-data); font-size:13.5px; background: var(--paper-raised);
+  border:none; border-bottom:2px solid var(--accent-line); color: var(--ink);
+  padding:3px 6px; margin:0 2px; border-radius:4px 4px 0 0; cursor:pointer;
+}
+.gap-select:focus{ outline:none; border-bottom-color: var(--accent); }
+.gap-select.correct{ border-bottom-color: var(--ok); color: var(--ok); font-weight:600; }
+.gap-select.wrong{ border-bottom-color: var(--family); color: var(--family); font-weight:600; }
+
+/* ---------- ORDENA LA FRASE ---------- */
+.order-item{
+  background: var(--paper-alt); border:1px solid var(--line); border-radius: var(--r-md);
+  padding:16px 18px; margin-bottom:14px;
+}
+.order-item:last-of-type{ margin-bottom:0; }
+.order-num{ font-family: var(--f-data); font-size:11px; font-weight:600; color: var(--accent); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+.order-bank{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+.order-slot{
+  min-height:44px; border:1.5px dashed var(--line-strong); border-radius: var(--r-sm);
+  padding:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; background: var(--paper-raised);
+}
+.order-chip{
+  font-family: var(--f-body); font-size:13.5px; font-weight:600; background: var(--paper-raised);
+  border:1.5px solid var(--line); color: var(--ink); padding:5px 12px; border-radius:999px;
+  cursor:pointer; transition: all .15s ease; user-select:none;
+}
+.order-chip:hover{ border-color: var(--accent-line); }
+.order-chip.used{ background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.order-feedback{ font-size:12.5px; color: var(--ink-faint); margin-top:8px; font-family: var(--f-data); }
+.order-item.correct .order-slot{ border-color: var(--ok); border-style:solid; background: var(--ok-soft); }
+.order-item.wrong .order-slot{ border-color: var(--family); border-style:solid; background: var(--family-soft); }
+
+/* ---------- ROLEPLAY ---------- */
+.roleplay-panel{ background: var(--ok-soft); border:1px solid var(--ok-line); border-radius: var(--r-lg); padding:26px 28px; }
+.roleplay-panel .block-num{ background: var(--ok); }
+.scene-setup{
+  display:flex; gap:14px; align-items:flex-start; background: var(--paper-raised);
+  border:1px solid var(--ok-line); border-radius: var(--r-md); padding:14px 16px; margin-bottom:20px;
+}
+.scene-icon{ font-size:22px; flex:none; }
+.scene-text{ font-size:14px; color: var(--ink-soft); }
+.scene-text strong{ color: var(--ink); }
+.dialogue{ display:flex; flex-direction:column; gap:14px; }
+.line{ display:flex; gap:12px; align-items:flex-start; }
+.line-avatar{
+  flex:none; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-family: var(--f-display); font-weight:600; font-size:14px; color:#fff;
+}
+.line.friend .line-avatar{ background: var(--ink-faint); }
+.line.you .line-avatar{ background: var(--ok); }
+.line-body{ flex:1; }
+.line-name{ font-family: var(--f-data); font-size:11px; text-transform:uppercase; letter-spacing:.05em; color: var(--ink-faint); margin:0 0 4px; }
+.line-bubble{ background: var(--paper-raised); border:1px solid var(--line); border-radius: var(--r-md); padding:12px 14px; font-size:14.5px; color: var(--ink); }
+.line-input{
+  width:100%; font-family: var(--f-body); font-size:14.5px; color: var(--ink); background:#fff;
+  border:1px solid var(--ok-line); border-radius: var(--r-sm); padding:10px 12px; resize:vertical; min-height:46px; margin-top:2px;
+}
+.line-input:focus{ outline:none; border-color: var(--ok); }
+.line-hint{ font-family: var(--f-data); font-size:11px; color: var(--ink-faint); margin-top:5px; }
+
+/* ---------- TIMER & SELF-CHECK & FINAL TASK ---------- */
+.timer-card{
+  background: var(--paper-alt); border:1px solid var(--line); border-radius: var(--r-md);
+  padding:18px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.timer-display{ font-family: var(--f-data); font-size:28px; font-weight:600; color: var(--accent); min-width:86px; }
+.timer-controls{ display:flex; gap:8px; flex-wrap:wrap; }
+
+.check-list{ display:grid; gap:10px; margin-top:14px; }
+.check-item{
+  display:flex; align-items:flex-start; gap:12px; background: var(--paper-alt);
+  border:1px solid var(--line); border-radius: var(--r-md); padding:12px 14px; cursor:pointer;
+}
+.check-item input{ margin-top:4px; accent-color: var(--ok); width:16px; height:16px; cursor:pointer; }
+.check-item span{ font-size:14px; color: var(--ink); }
+
+.task-panel{ background: var(--family-soft); border:1px solid var(--family-line); border-radius: var(--r-lg); padding:26px 28px; }
+.task-panel .block-num{ background: var(--family); }
+textarea#final-task{
+  width:100%; min-height:120px; font-family: var(--f-body); font-size:15px; color: var(--ink);
+  background: var(--paper-raised); border:1px solid var(--family-line); border-radius: var(--r-md);
+  padding:14px 16px; resize:vertical; margin-top:14px;
+}
+textarea#final-task:focus{ outline:none; border-color: var(--family); }
+.task-footer{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; flex-wrap:wrap; }
+#task-count{ font-family: var(--f-data); font-size:12.5px; color: var(--ink-faint); }
+.saved-flag{ font-family: var(--f-data); font-size:12px; color: var(--ok); opacity:0; transition: opacity .3s ease; }
+.saved-flag.show{ opacity:1; }
+
+/* ---------- SPRINT CONTRARRELOJ ---------- */
+.sprint-bar{
+  display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  background: var(--amber-soft); border:1px solid var(--amber-line); border-radius: var(--r-md);
+  padding:14px 18px; margin-bottom:16px;
+}
+.sprint-clock{ font-family: var(--f-data); font-size:26px; font-weight:600; color: var(--amber); min-width:86px; }
+.sprint-stats{ font-family: var(--f-data); font-size:12.5px; color: var(--ink-soft); }
+.sprint-progress-track{
+  height:6px; background: var(--paper-alt); border-radius:99px; overflow:hidden;
+  border:1px solid var(--line); margin-bottom:16px;
+}
+.sprint-progress-fill{ height:100%; width:0%; background: var(--amber); transition: width .2s ease; }
+.sprint-stage{
+  background: var(--paper-alt); border:1px solid var(--line); border-radius: var(--r-lg);
+  padding:28px 24px; text-align:center; min-height:220px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+}
+.sprint-tag{
+  font-family: var(--f-data); font-size:11px; text-transform:uppercase; letter-spacing:.06em;
+  color: var(--amber); background: var(--amber-soft); border:1px solid var(--amber-line);
+  padding:3px 10px; border-radius:999px;
+}
+.sprint-q{
+  font-family: var(--f-display); font-size:clamp(20px,3vw,26px); font-weight:500;
+  color: var(--ink); line-height:1.3; max-width:34ch;
+}
+.sprint-btns{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; width:100%; }
+.sprint-btn{
+  font-family: var(--f-body); font-size:15px; font-weight:600; background: var(--paper-raised);
+  border:1.5px solid var(--line-strong); color: var(--ink); padding:12px 24px; border-radius:999px;
+  cursor:pointer; transition: all .15s ease; min-width:180px;
+}
+.sprint-btn:hover:not(:disabled){ border-color: var(--amber); transform: translateY(-1px); }
+.sprint-btn.ok{ background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.sprint-btn.bad{ background: var(--family-soft); border-color: var(--family); color: var(--family); }
+.sprint-btn:disabled{ cursor:default; }
+.sprint-fb{ font-family: var(--f-data); font-size:12.5px; min-height:18px; color: var(--ink-soft); }
+.sprint-missed{ text-align:left; width:100%; max-height:260px; overflow-y:auto; margin-top:8px; display:grid; gap:6px; }
+.sprint-missed-item{ font-size:13px; background: var(--paper-raised); border:1px solid var(--line); border-radius: var(--r-sm); padding:8px 12px; }
+</style>
+</head>
+<body id="top">
+
+<nav class="floating-nav" id="floating-nav" aria-label="Menú de ejercicios">
+  <div class="nav-toggle-wrap">
+    <button type="button" class="nav-toggle-btn" id="btn-nav" aria-expanded="false" aria-controls="nav-drawer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+      <span>Ejercicios</span>
+    </button>
+  </div>
+  <div class="nav-drawer" id="nav-drawer" role="region" aria-label="Enlaces a ejercicios">
+    <div class="nav-drawer-head">
+      <span>Ir a bloque</span>
+      <a href="#top" class="nav-top-link">↑ Arriba</a>
+    </div>
+    <div class="nav-links">
+      <a href="#bloque-01" class="nav-link"><span class="nav-badge">01</span><span>El mapa de tu viaje<span class="nav-link-sub">Resumen Clases 1–22</span></span></a>
+      <a href="#bloque-02" class="nav-link"><span class="nav-badge">02</span><span>Reto 1 · ¿Qué forma encaja?<span class="nav-link-sub">15 frases · Opción múltiple</span></span></a>
+      <a href="#bloque-03" class="nav-link"><span class="nav-badge">03</span><span>Reto 2 · Detective de errores<span class="nav-link-sub">15 frases · Corregir escribiendo</span></span></a>
+      <a href="#bloque-04" class="nav-link"><span class="nav-badge">04</span><span>Reto 3 · Tu historia en español<span class="nav-link-sub">15 huecos · Desplegables</span></span></a>
+      <a href="#bloque-05" class="nav-link"><span class="nav-badge">05</span><span>Reto 4 · Reconstruye 15 frases<span class="nav-link-sub">15 frases · Ordenar fichas</span></span></a>
+      <a href="#bloque-06" class="nav-link"><span class="nav-badge">06</span><span>Reto 5 · Sprint contrarreloj<span class="nav-link-sub">5 min · 75 preguntas</span></span></a>
+      <a href="#bloque-07" class="nav-link"><span class="nav-badge">07</span><span>Videollamada de Navidad<span class="nav-link-sub">15 turnos · Simulación</span></span></a>
+      <a href="#bloque-08" class="nav-link"><span class="nav-badge">08</span><span>Monólogo y autoevaluación<span class="nav-link-sub">1:00 oral · Checklist</span></span></a>
+      <a href="#bloque-09" class="nav-link"><span class="nav-badge">★</span><span>Tarea para casa<span class="nav-link-sub">Mensaje de fin de año</span></span></a>
+    </div>
+  </div>
+</nav>
+
+<div class="top-controls">
+  <div class="sfx-toggle" role="group" aria-label="Efectos de sonido">
+    <button type="button" id="btn-sfx" aria-pressed="true" title="Activar o desactivar efectos de sonido">
+      <svg id="sfx-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="sfx-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <span id="sfx-label">Sonido ON</span>
+    </button>
+  </div>
+  <div class="i18n-toggle" role="group" aria-label="Idioma de ayuda">
+    <button type="button" id="btn-es" aria-pressed="false">ES</button>
+    <button type="button" id="btn-esen" aria-pressed="true">ES <span class="sub">+ EN</span></button>
+  </div>
+</div>
+
+<header>
+  <div class="header-top">
+    <div>
+      <p class="eyebrow"><span class="dot"></span> Programa de Elise · Repaso integral · Clases 1–22</p>
+      <h1>Todo tu camino, <em>de la A a la Navidad</em></h1>
+    </div>
+    <div class="level-badge">A1 → A2</div>
+  </div>
+  <p class="lede">
+    Hoy paramos a mirar todo lo que ya sabes hacer: desde presentarte y hablar de tu trabajo en el internado hasta contar recuerdos en pasado, pedir aclaraciones, decir precios y horas, y usar <em>lo, la, los, las</em> hablando de la Navidad colombiana.
+    <span class="en">Today we pause to see everything you can already do: from introducing yourself and talking about your boarding school job to telling past stories, asking for clarification, saying prices and times, and using <em>lo, la, los, las</em> when talking about Colombian Christmas.</span>
+  </p>
+  <div class="meta-row">
+    <div>Fecha <strong>Dic 2026</strong></div>
+    <div>Duración <strong>50 minutos</strong></div>
+    <div>Cobertura <strong>Clases 1 – 22 (L1–L8)</strong></div>
+    <div>Enfoque <strong>Repaso comunicativo</strong></div>
+  </div>
+</header>
+
+<div class="progress-strip">
+  <div class="progress-box">
+    <span class="progress-label">Progreso del repaso</span>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <span class="progress-count" id="progress-count">0 / 5 retos</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- FRASE ANCLA -->
+  <section class="block">
+    <div class="phrase-card mesh-surface">
+      <div class="mesh-blob"></div>
+      <p class="phrase-eyebrow">Frase ancla del repaso · Anchor sentence</p>
+      <p class="phrase-main">«Hace unos meses apenas me presentaba, y hoy ya hablo de mi rutina, mis recuerdos, mis planes y hasta de los buñuelos de Navidad.»</p>
+      <p class="phrase-sub">
+        22 clases de herramientas reales para hablar con David y su familia.
+        <span class="en">22 classes of real tools for talking with David and his family.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- BLOQUE 1: MAPA DE LAS CLASES 1-22 -->
+  <section class="block" id="bloque-01">
+    <div class="block-head">
+      <span class="block-num">01</span>
+      <h2>El mapa de tu viaje (Clases 1–22)</h2>
+      <span class="time-tag">6 min</span>
+    </div>
+    <div class="panel">
+      <p class="intro-text">
+        Todo lo que hemos trabajado se organiza en cuatro grandes bloques. Repásalos de un vistazo antes de empezar los retos.
+        <span class="en">Everything we have covered fits into four main blocks. Review them at a glance before starting the challenges.</span>
+      </p>
+      <div class="pillars-grid">
+        <div class="pillar-card p-b1">
+          <span class="pillar-tag">L1–L2 · L7 · Presente y rutina</span>
+          <h3>Quién soy y qué hago</h3>
+          <ul>
+            <li><strong>Ser vs Estar:</strong> <em>Soy de Inglaterra</em> / <em>Estoy emocionada</em>.</li>
+            <li><strong>Rutina y reflexivos:</strong> <em>Me levanto, trabajo, cuido a los chicos</em>.</li>
+            <li><strong>Cambio vocálico (C.20):</strong> <em>quiero, puedo, duermo, pido</em> (¡<em>nosotros</em> no cambia!).</li>
+            <li><strong>Irregulares en «yo» (C.21):</strong> <em>hago, pongo, salgo, traigo, sé, conozco</em> (<em>saber</em> = datos/habilidades; <em>conocer</em> = personas/lugares).</li>
+          </ul>
+        </div>
+
+        <div class="pillar-card p-ok">
+          <span class="pillar-tag">L4 · Pasado y narración</span>
+          <h3>Contar historias</h3>
+          <ul>
+            <li><strong>Pretérito (eventos):</strong> <em>Fui a Colombia, conocí a su familia, hice, estuve</em>.</li>
+            <li><strong>Imperfecto (escena y hábitos):</strong> <em>Cuando era niña, vivía en Inglaterra, estaba nerviosa</em>.</li>
+            <li><strong>Secuencia:</strong> <em>primero, luego, después, al final, de repente</em>.</li>
+          </ul>
+        </div>
+
+        <div class="pillar-card p-amber">
+          <span class="pillar-tag">L3 · L5–L6 · Conversación real</span>
+          <h3>Opinar, comparar y reparar</h3>
+          <ul>
+            <li><strong>Planes:</strong> <em>Voy a viajar</em> (ir a + inf.) · <em>Estoy aprendiendo</em> (gerundio).</li>
+            <li><strong>Opiniones y comparativos:</strong> <em>Creo que, me parece que</em> · <em>más... que, tan... como, mejor que</em>.</li>
+            <li><strong>Consejos:</strong> <em>Deberías / podrías descansar</em> · <em>Tienes que...</em></li>
+            <li><strong>Reparación (C.16):</strong> <em>¿Puedes repetir más despacio? No entendí. Es como un...</em></li>
+          </ul>
+        </div>
+
+        <div class="pillar-card p-family">
+          <span class="pillar-tag">L7–L8 · Vida práctica y Navidad</span>
+          <h3>Números, hora y pronombres</h3>
+          <ul>
+            <li><strong>Precios y fechas (C.18):</strong> <em>doscientas libras, el 5 de agosto, tengo... años</em>.</li>
+            <li><strong>La hora y quedar (C.19):</strong> <em>Es la una / Son las diez y media</em> · <em>¿Quedamos?</em> · <em>también / tampoco</em>.</li>
+            <li><strong>Navidad y pronombres (C.22):</strong> <em>¿Los buñuelos? Los hace mi suegra</em> (<em>lo, la, los, las</em> delante del verbo).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 2: PRÁCTICA GUIADA MIXTA (15) -->
+  <section class="block" id="bloque-02">
+    <div class="block-head">
+      <span class="block-num">02</span>
+      <h2>Reto 1 · ¿Qué forma encaja? (15 frases)</h2>
+      <span class="time-tag">10 min</span>
+    </div>
+    <div class="panel" id="quiz-panel">
+      <p class="intro-text">
+        Quince preguntas mezclando todos los temas de la clase 1 a la 22. Elige la opción correcta y comprueba.
+        <span class="en">Fifteen questions mixing every topic from class 1 to 22. Pick the right option and check.</span>
+      </p>
+
+      <div class="exercise" data-ans="Estoy" data-fb="Las emociones temporales van con estar: «Estoy muy emocionada».">
+        <div class="ex-meta">Clase 1 y 10 · Ser vs Estar y emociones</div>
+        <div class="ex-sentence">1. Hoy ____ muy emocionada por la videollamada con la familia.</div>
+        <div class="ex-options">
+          <button type="button" class="opt-btn">Soy</button>
+          <button type="button" class="opt-btn">Estoy</button>
+          <button type="button" class="opt-btn">Tengo</button>
+        </div>
+        <div class="ex-fb"></div>
+      </div>
+
+      <div class="exercise" data-ans="cariñosa" data-fb="Con «ser» describimos el carácter de la familia; «madre» es femenino: «es muy cariñosa».">
+        <div class="ex-meta">Clase 2 · Familia y descripción</div>
+        <div class="ex-sentence">2. La madre de David es muy ____ y siempre me recibe con un abrazo.</div>
+        <div class="ex-options">
+          <button type="button" class="opt-btn">cariñosa</button>
+          <button type="button" class="opt-btn">cariñoso</button>
+          <button type="button" class="opt-btn">cariñosas</button>
+        </div>
+        <div class="ex-fb"></div>
+      </div>
+
+      <div class="exercise" data-ans="me levanto" data-fb="Verbo reflexivo en 1.ª persona: «me levanto» a las siete.">
+        <div class="ex-meta">Clase 3 · Rutina diaria y reflexivos</div>
+        <div class="ex-sentence">3. En el internado, normalmente ____ a las siete de la mañana.</div>
+        <div class="ex-options">
+          <button type="button" class="opt-btn">levanto</button>
+          <button type="button" class="opt-btn">me levanto</button>
+          <button type="button" class="opt-btn">se levanta</button>
+        </div>
+        <div class="ex-fb"></div>
+      </div>
+
+      <div class="exercise" data-ans="Me gustaría" data-fb="Para pedir con cortesía en un restaurante: «Me gustaría / Quisiera probar el ajiaco».">
+        <div class="ex-meta">Clase 4 · Restaurantes y pedidos</div>
+        <div class="ex-sentence">4. Por favor, camarero, ____ probar la sopa típica de Bogotá.</div>
+        <div class="ex-options">
+          <button type="button" class="opt-btn">Me gustaría</button>
+          <button type="button" class="opt-btn">Me gusto</button>
+          <button type="button" class="opt-btn">Gusto</button>
+        </div>
+        <div class="ex-fb"></div>
+      </div>
+
+      <div class="exercise" data-ans="voy a viajar" data-fb="Para planes próximos usamos ir a + infinitivo: «voy a viajar».">
+        <div class="ex-meta">Clase 5 · Planes con ir a + infinitivo</div>
+        <div class="ex-sentence">5. El año que viene ____ a Colombia otra vez con David.</div>
+        <div class="ex-options">
+          <button type="button" class="opt-btn">voy viajar</button>
+          <button type="button" class="opt-btn">voy a viajar</button>
+          <button type="button" class="opt-btn">fui a viajar</button>
+        </div>
+        <div class="ex-fb"></div>
+      </div>
+
+      <div class="exercise" data-ans="conocí" data-fb="Evento concreto y terminado en el pasado: pretérito («conocí»).">
+        <div class="ex-meta">Clase 6 y 7 · Pretérito indefinido</div>
+        <div class="ex-sentence">6. El año pasado fui a Colombia y ____ a los padres de David.</div>
+        <div class="ex-options">
+          <button type="button" class="opt-btn">conocía</button>
+          <button type="button" class="opt-btn">conocí</button>
+          <button type="button" class="opt-btn">conozco</button>
+        </div>
+        <div class="ex-fb"></div>
+      </div>
+
+      <div class="exercise" data-ans="vivía" data-fb="Hábito o situación de fondo en el pasado: imperfecto («vivía»).">
+        <div class="ex-meta">Clase 8 y 9 · Imperfecto y narración</div>
+        <div class="ex-sentence">7. Cuando era niña, ____ en un pueblo pequeño en Inglaterra.</div>
+        <div class="ex-options">
+          <button type="button" class="opt-btn">viví</button>
+          <button type="button" class="opt-btn">vivía</button>
+          <button type="button" class="opt-btn">vivo</button>
+        </div>
+        <div class="ex-fb"></div>
+      </div>
+
+      <div class="exercise" data-ans="mejor que" data-fb="El comparativo de bueno es «mejor que» (nunca «más bueno»).">
+        <div class="ex-meta">Clase 11 y 12 · Opiniones y comparativos</div>
+        <div class="ex-sentence">8. Creo que ahora hablo español mucho ____ en la clase 1.</div>
+        <div class="ex-options">
+          <button type="button" class="opt-btn">más bueno que</button>
+          <button type="button" class="opt-btn">mejor que</button>
+          <button type="button" class="opt-btn">tan mejor como</button>
+        </div>
+        <div class="ex-fb"></div>
+      </div>
+
+      <div class="exercise" data-ans="Deberías" data-fb="Para dar un consejo suave: «Deberías / Podrías + infinitivo».">
+        <div class="ex-meta">Clase 13 · Consejos</div>
+        <div class="ex-sentence">9. Si vas a conocer a su familia, ____ llevar un regalo pequeño.</div>
+        <div class="ex-options">
+          <button type="button" class="opt-btn">Deberías</button>
+          <button type="button" class="opt-btn">Debías</button>
+          <button type="button" class="opt-btn">Deber</button>
+        </div>
+        <div class="ex-fb"></div>
+      </div>
+
+      <div class="exercise" data-ans="estoy aprendiendo" data-fb="Acción en curso ahora mismo: estar + gerundio («estoy aprendiendo»).">
+        <div class="ex-meta">Clase 14 y 15 · Presente continuo y conectores</div>
+        <div class="ex-sentence">10. La verdad es que ahora ____ muchas palabras colombianas nuevas.</div>
+        <div class="ex-options">
+          <button type="button" class="opt-btn">estoy aprendiendo</button>
+          <button type="button" class="opt-btn">estoy aprender</button>
+          <button type="button" class="opt-btn">aprendiendo</button>
+        </div>
+        <div class="ex-fb"></div>
+      </div>
+
+      <div class="exercise" data-ans="¿puedes repetir" data-fb="Para pedir aclaración cuando hablan rápido: «¿puedes repetir más despacio?».">
+        <div class="ex-meta">Clase 16 · Aclaración y reparación</div>
+        <div class="ex-sentence">11. Perdona, ____ más despacio? Es que no entendí bien.</div>
+        <div class="ex-options">
+          <button type="button" class="opt-btn">¿puedes repetir</button>
+          <button type="button" class="opt-btn">¿puedo repetir</button>
+          <button type="button" class="opt-btn">¿qué significa</button>
+        </div>
+        <div class="ex-fb"></div>
+      </div>
+
+      <div class="exercise" data-ans="doscientas" data-fb="«Libra» es femenino, así que las centenas concuerdan: «doscientas libras».">
+        <div class="ex-meta">Clase 18 · Números y género</div>
+        <div class="ex-sentence">12. El abono del tren a Londres cuesta ____ libras al mes.</div>
+        <div class="ex-options">
+          <button type="button" class="opt-btn">doscientos</button>
+          <button type="button" class="opt-btn">doscientas</button>
+          <button type="button" class="opt-btn">dos cientos</button>
+        </div>
+        <div class="ex-fb"></div>
+      </div>
+
+      <div class="exercise" data-ans="Es la una" data-fb="Con la una se usa siempre singular: «Es la una y cuarto».">
+        <div class="ex-meta">Clase 19 · La hora y quedar</div>
+        <div class="ex-sentence">13. ____ y cuarto en Inglaterra, pero en Colombia son las ocho.</div>
+        <div class="ex-options">
+          <button type="button" class="opt-btn">Son la una</button>
+          <button type="button" class="opt-btn">Es la una</button>
+          <button type="button" class="opt-btn">Son las una</button>
+        </div>
+        <div class="ex-fb"></div>
+      </div>
+
+      <div class="exercise" data-ans="preferimos" data-fb="En «nosotros» y «vosotros» la vocal de la raíz NO cambia: «preferimos».">
+        <div class="ex-meta">Clase 20 · Cambio vocálico</div>
+        <div class="ex-sentence">14. En la residencia, nosotros ____ cenar a las seis y media.</div>
+        <div class="ex-options">
+          <button type="button" class="opt-btn">prefierimos</button>
+          <button type="button" class="opt-btn">preferimos</button>
+          <button type="button" class="opt-btn">prefieren</button>
+        </div>
+        <div class="ex-fb"></div>
+      </div>
+
+      <div class="exercise" data-ans="Los" data-fb="«Buñuelos» es masculino plural → «Los hace mi suegra».">
+        <div class="ex-meta">Clase 21 y 22 · Saber/conocer y lo, la, los, las</div>
+        <div class="ex-sentence">15. Conozco los buñuelos de Nochebuena, pero no sé hacerlos; ____ hace mi suegra.</div>
+        <div class="ex-options">
+          <button type="button" class="opt-btn">Las</button>
+          <button type="button" class="opt-btn">Lo</button>
+          <button type="button" class="opt-btn">Los</button>
+        </div>
+        <div class="ex-fb"></div>
+      </div>
+
+      <div class="check-bar">
+        <button type="button" class="btn-primary" id="check-quiz">Comprobar respuestas</button>
+        <span class="score-text" id="quiz-score">0 / 15 respondidas</span>
+        <button type="button" class="btn-ghost" id="reset-quiz">Reiniciar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 3: DETECTIVE DE ERRORES (15) -->
+  <section class="block" id="bloque-03">
+    <div class="block-head">
+      <span class="block-num">03</span>
+      <h2>Reto 2 · Detective de errores (15 frases)</h2>
+      <span class="time-tag">9 min</span>
+    </div>
+    <div class="panel" id="detective-panel">
+      <p class="intro-text">
+        En cada frase hay <strong>una palabra equivocada</strong> (errores típicos de las clases 1 a 22). Púlsala y luego escribe la palabra correcta.
+        <span class="en">Each sentence has <strong>one wrong word</strong> (classic traps from classes 1–22). Click it and then type the correct word.</span>
+      </p>
+
+      <div class="detective-item" data-target="0" data-fix="estoy" data-fb="¡Exacto! Las emociones van con estar: «Estoy muy contenta hoy». (Clase 1 y 10)">
+        <div class="detective-sentence">
+          1. <span class="d-word">Soy</span> <span class="d-word">muy</span> <span class="d-word">contenta</span> <span class="d-word">hoy</span> <span class="d-word">porque</span> <span class="d-word">es</span> <span class="d-word">Navidad.</span>
+        </div>
+        <div class="detective-fb"></div>
+      </div>
+
+      <div class="detective-item" data-target="1" data-fix="mis" data-fb="¡Exacto! «Hermanos» es plural: «mis hermanos». (Clase 2)">
+        <div class="detective-sentence">
+          2. <span class="d-word">Todos</span> <span class="d-word">mi</span> <span class="d-word">hermanos</span> <span class="d-word">viven</span> <span class="d-word">cerca</span> <span class="d-word">de</span> <span class="d-word">Londres.</span>
+        </div>
+        <div class="detective-fb"></div>
+      </div>
+
+      <div class="detective-item" data-target="3" data-fix="me" data-fb="¡Exacto! Con «yo» el verbo reflexivo lleva «me»: «me acuesto». (Clase 3)">
+        <div class="detective-sentence">
+          3. <span class="d-word">Después</span> <span class="d-word">del</span> <span class="d-word">turno</span> <span class="d-word">se</span> <span class="d-word">acuesto</span> <span class="d-word">a</span> <span class="d-word">las</span> <span class="d-word">once.</span>
+        </div>
+        <div class="detective-fb"></div>
+      </div>
+
+      <div class="detective-item" data-target="2" data-fix="gustaría|gusta" data-fb="¡Exacto! «Me gustaría pedir la cuenta». (Clase 4)">
+        <div class="detective-sentence">
+          4. <span class="d-word">Camarero,</span> <span class="d-word">me</span> <span class="d-word">gustan</span> <span class="d-word">pedir</span> <span class="d-word">la</span> <span class="d-word">cuenta,</span> <span class="d-word">por</span> <span class="d-word">favor.</span>
+        </div>
+        <div class="detective-fb"></div>
+      </div>
+
+      <div class="detective-item" data-target="3" data-fix="voy a" data-fb="¡Exacto! Siempre falta «a» entre ir y el infinitivo: «voy a visitar». (Clase 5)">
+        <div class="detective-sentence">
+          5. <span class="d-word">El</span> <span class="d-word">próximo</span> <span class="d-word">mes</span> <span class="d-word">voy</span> <span class="d-word">visitar</span> <span class="d-word">a</span> <span class="d-word">mis</span> <span class="d-word">padres.</span>
+        </div>
+        <div class="detective-fb"></div>
+      </div>
+
+      <div class="detective-item" data-target="4" data-fix="hice" data-fb="¡Exacto! «Hacer» es irregular en pretérito: «hice». (Clase 6 y 7)">
+        <div class="detective-sentence">
+          6. <span class="d-word">Ayer</span> <span class="d-word">por</span> <span class="d-word">la</span> <span class="d-word">tarde</span> <span class="d-word">hací</span> <span class="d-word">una</span> <span class="d-word">videollamada</span> <span class="d-word">con</span> <span class="d-word">David.</span>
+        </div>
+        <div class="detective-fb"></div>
+      </div>
+
+      <div class="detective-item" data-target="4" data-fix="jugaba" data-fb="¡Exacto! Hábito en el pasado usa imperfecto: «Cuando era niña, jugaba». (Clase 8 y 9)">
+        <div class="detective-sentence">
+          7. <span class="d-word">Cuando</span> <span class="d-word">era</span> <span class="d-word">niña,</span> <span class="d-word">siempre</span> <span class="d-word">jugué</span> <span class="d-word">en</span> <span class="d-word">el</span> <span class="d-word">jardín.</span>
+        </div>
+        <div class="detective-fb"></div>
+      </div>
+
+      <div class="detective-item" data-target="3" data-fix="mejor" data-fb="¡Exacto! El comparativo correcto de «bueno» es «mejor que». (Clase 11 y 12)">
+        <div class="detective-sentence">
+          8. <span class="d-word">Mi</span> <span class="d-word">español</span> <span class="d-word">es</span> <span class="d-word">bueno</span> <span class="d-word">que</span> <span class="d-word">en</span> <span class="d-word">la</span> <span class="d-word">clase</span> <span class="d-word">1.</span>
+        </div>
+        <div class="detective-fb"></div>
+      </div>
+
+      <div class="detective-item" data-target="3" data-fix="deberías" data-fb="¡Exacto! Con «tú» el consejo es «deberías practicar». (Clase 13)">
+        <div class="detective-sentence">
+          9. <span class="d-word">Si</span> <span class="d-word">quieres</span> <span class="d-word">mejorar,</span> <span class="d-word">debería</span> <span class="d-word">practicar</span> <span class="d-word">un</span> <span class="d-word">poco</span> <span class="d-word">cada</span> <span class="d-word">día.</span>
+        </div>
+        <div class="detective-fb"></div>
+      </div>
+
+      <div class="detective-item" data-target="3" data-fix="puedes|¿puedes" data-fb="¡Exacto! Para pedir que repitan contigo en «tú»: «¿puedes repetir?». (Clase 14–16)">
+        <div class="detective-sentence">
+          10. <span class="d-word">Perdona,</span> <span class="d-word">no</span> <span class="d-word">entendí,</span> <span class="d-word">¿puedo</span> <span class="d-word">repetir</span> <span class="d-word">más</span> <span class="d-word">despacio?</span>
+        </div>
+        <div class="detective-fb"></div>
+      </div>
+
+      <div class="detective-item" data-target="3" data-fix="doscientas" data-fb="¡Exacto! «Libra» es femenino: «doscientas libras». (Clase 18)">
+        <div class="detective-sentence">
+          11. <span class="d-word">El</span> <span class="d-word">abono</span> <span class="d-word">cuesta</span> <span class="d-word">doscientos</span> <span class="d-word">libras</span> <span class="d-word">al</span> <span class="d-word">mes.</span>
+        </div>
+        <div class="detective-fb"></div>
+      </div>
+
+      <div class="detective-item" data-target="0" data-fix="es" data-fb="¡Exacto! Con la una se usa singular: «Es la una y media». (Clase 19)">
+        <div class="detective-sentence">
+          12. <span class="d-word">Son</span> <span class="d-word">la</span> <span class="d-word">una</span> <span class="d-word">y</span> <span class="d-word">media</span> <span class="d-word">de</span> <span class="d-word">la</span> <span class="d-word">tarde.</span>
+        </div>
+        <div class="detective-fb"></div>
+      </div>
+
+      <div class="detective-item" data-target="4" data-fix="queremos" data-fb="¡Exacto! Con «nosotros» no cambia la raíz: «queremos». (Clase 20)">
+        <div class="detective-sentence">
+          13. <span class="d-word">Los</span> <span class="d-word">tutores</span> <span class="d-word">y</span> <span class="d-word">yo</span> <span class="d-word">quieremos</span> <span class="d-word">descansar</span> <span class="d-word">pronto.</span>
+        </div>
+        <div class="detective-fb"></div>
+      </div>
+
+      <div class="detective-item" data-target="0" data-fix="conozco" data-fb="¡Exacto! Con personas usamos conocer (+ «a»): «Conozco a la hermana de David». (Clase 21)">
+        <div class="detective-sentence">
+          14. <span class="d-word">Sé</span> <span class="d-word">a</span> <span class="d-word">la</span> <span class="d-word">hermana</span> <span class="d-word">de</span> <span class="d-word">David</span> <span class="d-word">muy</span> <span class="d-word">bien.</span>
+        </div>
+        <div class="detective-fb"></div>
+      </div>
+
+      <div class="detective-item" data-target="2" data-fix="la" data-fb="¡Exacto! «Natilla» es femenino singular: «La preparamos el 24». (Clase 22)">
+        <div class="detective-sentence">
+          15. <span class="d-word">¿La</span> <span class="d-word">natilla?</span> <span class="d-word">Lo</span> <span class="d-word">preparamos</span> <span class="d-word">todos</span> <span class="d-word">el</span> <span class="d-word">24.</span>
+        </div>
+        <div class="detective-fb"></div>
+      </div>
+
+      <div class="check-bar">
+        <span class="score-text" id="detective-score">0 / 15 corregidas</span>
+        <button type="button" class="btn-ghost" id="reset-detective">Reiniciar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 4: HISTORIA COMPLETA (15 HUECOS) -->
+  <section class="block" id="bloque-04">
+    <div class="block-head">
+      <span class="block-num">04</span>
+      <h2>Reto 3 · Tu historia en español (15 huecos)</h2>
+      <span class="time-tag">8 min</span>
+    </div>
+    <div class="panel">
+      <p class="intro-text">
+        Completa el texto eligiendo la forma correcta en cada hueco. Recorre los quince puntos clave desde la clase 1 hasta la Navidad.
+        <span class="en">Complete the text by choosing the right form in each gap. It covers 15 key points from class 1 to Christmas.</span>
+      </p>
+
+      <div class="fill-block" id="fill-block">
+        <p>
+          Me llamo Elise y
+          <select class="gap-select" data-ans="soy">
+            <option value="">—</option><option>soy</option><option>estoy</option>
+          </select>
+          de Inglaterra. Tengo una hermana que es muy
+          <select class="gap-select" data-ans="simpática">
+            <option value="">—</option><option>simpático</option><option>simpática</option>
+          </select>.
+          Trabajo como <em>house parent</em> en un internado: normalmente
+          <select class="gap-select" data-ans="me levanto">
+            <option value="">—</option><option>levanto</option><option>me levanto</option>
+          </select>
+          temprano,
+          <select class="gap-select" data-ans="empiezo">
+            <option value="">—</option><option>empezo</option><option>empiezo</option>
+          </select>
+          mi turno por la tarde y los chicos
+          <select class="gap-select" data-ans="duermen">
+            <option value="">—</option><option>dormen</option><option>duermen</option>
+          </select>
+          a las diez. Cuando quiero ir a Londres, el billete cuesta
+          <select class="gap-select" data-ans="quince">
+            <option value="">—</option><option>quince</option><option>cinco diez</option>
+          </select>
+          libras y
+          <select class="gap-select" data-ans="salgo">
+            <option value="">—</option><option>salo</option><option>salgo</option>
+          </select>
+          de casa a la una menos cuarto.
+          <span class="en">My name is Elise and I'm from England. I have a sister who is very nice. I work as a house parent at a boarding school: usually I get up early, start my shift in the afternoon and the pupils sleep at ten. When I want to go to London, the ticket costs £15 and I leave home at a quarter to one.</span>
+        </p>
+
+        <p>
+          El año pasado
+          <select class="gap-select" data-ans="fui">
+            <option value="">—</option><option>fui</option><option>iba</option>
+          </select>
+          a Colombia por primera vez. Cuando llegué,
+          <select class="gap-select" data-ans="estaba">
+            <option value="">—</option><option>estaba</option><option>estuve</option>
+          </select>
+          muy nerviosa, pero
+          <select class="gap-select" data-ans="al final">
+            <option value="">—</option><option>al final</option><option>mientras</option>
+          </select>
+          me sentí parte de la familia. Ya
+          <select class="gap-select" data-ans="conozco">
+            <option value="">—</option><option>sé</option><option>conozco</option>
+          </select>
+          a sus padres y
+          <select class="gap-select" data-ans="creo que">
+            <option value="">—</option><option>creo que</option><option>deberías</option>
+          </select>
+          el español colombiano es más rápido que el de España, así que siempre digo «¿puedes repetir más despacio?» cuando no entiendo.
+          <span class="en">Last year I went to Colombia for the first time. When I arrived I was very nervous, but in the end I felt part of the family. I already know his parents and I think Colombian Spanish is faster than Spain's, so I always say "can you repeat more slowly?" when I don't understand.</span>
+        </p>
+
+        <p>
+          Esta semana ya estoy pensando en Nochebuena: los buñuelos
+          <select class="gap-select" data-ans="los">
+            <option value="">—</option><option>las</option><option>los</option>
+          </select>
+          prepara mi suegra, y la natilla
+          <select class="gap-select" data-ans="la">
+            <option value="">—</option><option>lo</option><option>la</option>
+          </select>
+          vamos a compartir el 24 de diciembre. El próximo año
+          <select class="gap-select" data-ans="voy a">
+            <option value="">—</option><option>voy a</option><option>fui a</option>
+          </select>
+          seguir practicando cada semana.
+          <span class="en">This week I'm already thinking about Christmas Eve: my mother-in-law makes the buñuelos, and we're going to share the natilla on 24 December. Next year I'm going to keep practising every week.</span>
+        </p>
+      </div>
+
+      <div class="check-bar">
+        <button type="button" class="btn-primary" id="check-fill">Comprobar texto</button>
+        <span class="score-text" id="fill-score">0 / 15 huecos</span>
+        <button type="button" class="btn-ghost" id="reset-fill">Reiniciar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 5: ORDENA LA FRASE (15 FRASES) -->
+  <section class="block" id="bloque-05">
+    <div class="block-head">
+      <span class="block-num">05</span>
+      <h2>Reto 4 · Reconstruye 15 frases clave</h2>
+      <span class="time-tag">10 min</span>
+    </div>
+    <div class="panel" id="order-panel">
+      <p class="intro-text">
+        Pulsa las palabras en orden para construir quince frases esenciales de las clases 1–22 (para quitar una palabra, púlsala en el recuadro).
+        <span class="en">Click the words in order to build fifteen essential sentences from classes 1–22 (click a word in the box to remove it).</span>
+      </p>
+
+      <div class="order-item" data-sol="Hola me llamo Elise y soy de Inglaterra">
+        <div class="order-bank"></div><div class="order-slot"></div><div class="order-feedback"></div>
+      </div>
+
+      <div class="order-item" data-sol="La familia de David es muy cariñosa">
+        <div class="order-bank"></div><div class="order-slot"></div><div class="order-feedback"></div>
+      </div>
+
+      <div class="order-item" data-sol="Me levanto temprano y cuido a los chicos">
+        <div class="order-bank"></div><div class="order-slot"></div><div class="order-feedback"></div>
+      </div>
+
+      <div class="order-item" data-sol="Quisiera pedir la cuenta por favor">
+        <div class="order-bank"></div><div class="order-slot"></div><div class="order-feedback"></div>
+      </div>
+
+      <div class="order-item" data-sol="Voy a viajar a Colombia el año que viene">
+        <div class="order-bank"></div><div class="order-slot"></div><div class="order-feedback"></div>
+      </div>
+
+      <div class="order-item" data-sol="El año pasado conocí a toda su familia">
+        <div class="order-bank"></div><div class="order-slot"></div><div class="order-feedback"></div>
+      </div>
+
+      <div class="order-item" data-sol="Cuando era niña vivía en Inglaterra">
+        <div class="order-bank"></div><div class="order-slot"></div><div class="order-feedback"></div>
+      </div>
+
+      <div class="order-item" data-sol="Al final me sentí muy orgullosa">
+        <div class="order-bank"></div><div class="order-slot"></div><div class="order-feedback"></div>
+      </div>
+
+      <div class="order-item" data-sol="Creo que el español es mejor cada día">
+        <div class="order-bank"></div><div class="order-slot"></div><div class="order-feedback"></div>
+      </div>
+
+      <div class="order-item" data-sol="Deberías practicar un poco cada semana">
+        <div class="order-bank"></div><div class="order-slot"></div><div class="order-feedback"></div>
+      </div>
+
+      <div class="order-item" data-sol="Perdona ¿puedes repetir más despacio?">
+        <div class="order-bank"></div><div class="order-slot"></div><div class="order-feedback"></div>
+      </div>
+
+      <div class="order-item" data-sol="El billete cuesta doscientas libras al mes">
+        <div class="order-bank"></div><div class="order-slot"></div><div class="order-feedback"></div>
+      </div>
+
+      <div class="order-item" data-sol="Quedamos a las diez de la noche">
+        <div class="order-bank"></div><div class="order-slot"></div><div class="order-feedback"></div>
+      </div>
+
+      <div class="order-item" data-sol="Sé cocinar pero no conozco el ajiaco">
+        <div class="order-bank"></div><div class="order-slot"></div><div class="order-feedback"></div>
+      </div>
+
+      <div class="order-item" data-sol="Los buñuelos los hace mi suegra">
+        <div class="order-bank"></div><div class="order-slot"></div><div class="order-feedback"></div>
+      </div>
+
+      <div class="check-bar">
+        <button type="button" class="btn-primary" id="check-order">Comprobar frases</button>
+        <span class="score-text" id="order-score">0 / 15 correctas</span>
+        <button type="button" class="btn-ghost" id="reset-order">Reiniciar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 6: SPRINT CONTRARRELOJ (5 MIN · 75 PREGUNTAS) -->
+  <section class="block" id="bloque-06">
+    <div class="block-head">
+      <span class="block-num">06</span>
+      <h2>Reto 5 · Sprint contrarreloj (5 min · 75 preguntas)</h2>
+      <span class="time-tag">5 min</span>
+    </div>
+    <div class="panel" id="sprint-panel">
+      <p class="intro-text">
+        Pulsa <strong>Iniciar 5:00</strong> para empezar. Verás una pregunta cada vez: elige la respuesta correcta para pasar automáticamente a la siguiente hasta completar las 75 (clases 1–22).
+        <span class="en">Press <strong>Start 5:00</strong> to begin. You'll see one question at a time: pick the right answer to advance automatically through all 75 (classes 1–22).</span>
+      </p>
+
+      <div class="sprint-bar">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <div class="sprint-clock" id="sprint-clock">05:00</div>
+          <div class="sprint-stats" id="sprint-stats">Pregunta 0 / 75 · 0 aciertos</div>
+        </div>
+        <div class="timer-controls">
+          <button type="button" class="btn-primary" id="sprint-start">Iniciar 5:00</button>
+          <button type="button" class="btn-ghost" id="sprint-reset">Reiniciar</button>
+        </div>
+      </div>
+
+      <div class="sprint-progress-track"><div class="sprint-progress-fill" id="sprint-progress-fill"></div></div>
+
+      <div class="sprint-stage" id="sprint-stage">
+        <span class="sprint-tag" id="sprint-tag">Listo · Clases 1–22</span>
+        <div class="sprint-q" id="sprint-q">Pulsa «Iniciar 5:00» o elige una opción para empezar el sprint de 75 preguntas.</div>
+        <div class="sprint-btns" id="sprint-btns"></div>
+        <div class="sprint-fb" id="sprint-fb"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 7: SIMULACIÓN CONVERSACIONAL (15 + 15) -->
+  <section class="block" id="bloque-07">
+    <div class="roleplay-panel">
+      <div class="block-head">
+        <span class="block-num">07</span>
+        <h2>Simulación · Videollamada de Navidad (15 turnos)</h2>
+        <span class="time-tag">15 min</span>
+      </div>
+      <div class="scene-setup">
+        <div class="scene-icon">🎄</div>
+        <div class="scene-text">
+          <strong>Situación:</strong> Estás en una videollamada de 15 turnos con la madre de David antes de Nochebuena. Responde a cada pregunta usando todo lo aprendido de la clase 1 a la 22 (se guarda automáticamente).
+          <span class="en">You are on a 15-turn video call with David's mother before Christmas Eve. Reply to each prompt using everything learned from class 1 to 22 (saved automatically).</span>
+        </div>
+      </div>
+
+      <div class="dialogue">
+        <!-- 1 -->
+        <div class="line friend">
+          <div class="line-avatar">M</div>
+          <div class="line-body">
+            <p class="line-name">1 · Madre de David</p>
+            <div class="line-bubble">
+              ¡Hola, Elise! ¡Qué alegría verte! ¿Cómo estás hoy con tanto trabajo antes de Navidad?
+              <span class="en">Hi Elise! So lovely to see you! How are you today with so much work before Christmas?</span>
+            </div>
+          </div>
+        </div>
+        <div class="line you">
+          <div class="line-avatar">E</div>
+          <div class="line-body">
+            <p class="line-name">1 · Tú (Elise)</p>
+            <textarea class="line-input" data-save="rp-1" placeholder="¡Hola! Estoy muy bien / un poco cansada, pero muy emocionada..."></textarea>
+            <div class="line-hint">C.1 y C.10 · Saludo + estar + emoción</div>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="line friend">
+          <div class="line-avatar">M</div>
+          <div class="line-body">
+            <p class="line-name">2 · Madre de David</p>
+            <div class="line-bubble">
+              ¿Y cómo está tu familia en Inglaterra? ¿Cómo es tu hermana?
+              <span class="en">And how is your family in England? What is your sister like?</span>
+            </div>
+          </div>
+        </div>
+        <div class="line you">
+          <div class="line-avatar">E</div>
+          <div class="line-body">
+            <p class="line-name">2 · Tú (Elise)</p>
+            <textarea class="line-input" data-save="rp-2" placeholder="Mi familia está muy bien. Mi hermana es muy simpática y cariñosa..."></textarea>
+            <div class="line-hint">C.2 · Posesivos (mi/mis) + ser + adjetivos</div>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="line friend">
+          <div class="line-avatar">M</div>
+          <div class="line-body">
+            <p class="line-name">3 · Madre de David</p>
+            <div class="line-bubble">
+              ¿A qué hora te levantas normalmente en el internado y a qué hora terminas tu turno?
+              <span class="en">What time do you normally get up at the boarding school and what time do you finish your shift?</span>
+            </div>
+          </div>
+        </div>
+        <div class="line you">
+          <div class="line-avatar">E</div>
+          <div class="line-body">
+            <p class="line-name">3 · Tú (Elise)</p>
+            <textarea class="line-input" data-save="rp-3" placeholder="Me levanto a las... y termino mi turno a las..."></textarea>
+            <div class="line-hint">C.3 y C.19 · Reflexivos (me levanto) + la hora</div>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="line friend">
+          <div class="line-avatar">M</div>
+          <div class="line-body">
+            <p class="line-name">4 · Madre de David</p>
+            <div class="line-bubble">
+              Y los chicos de la residencia, ¿a qué hora duermen y qué prefieren cenar?
+              <span class="en">And the pupils at the boarding house, what time do they sleep and what do they prefer for dinner?</span>
+            </div>
+          </div>
+        </div>
+        <div class="line you">
+          <div class="line-avatar">E</div>
+          <div class="line-body">
+            <p class="line-name">4 · Tú (Elise)</p>
+            <textarea class="line-input" data-save="rp-4" placeholder="Los chicos duermen a las diez y prefieren cenar... Nosotros queremos..."></textarea>
+            <div class="line-hint">C.20 · Cambio vocálico (duermen, prefieren, queremos)</div>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="line friend">
+          <div class="line-avatar">M</div>
+          <div class="line-body">
+            <p class="line-name">5 · Madre de David</p>
+            <div class="line-bubble">
+              ¡Qué bien! Oye, cuando vas al mercado o a un restaurante en Inglaterra, ¿qué te gustaría pedir en Navidad?
+              <span class="en">Great! Hey, when you go to the market or a restaurant in England, what would you like to order at Christmas?</span>
+            </div>
+          </div>
+        </div>
+        <div class="line you">
+          <div class="line-avatar">E</div>
+          <div class="line-body">
+            <p class="line-name">5 · Tú (Elise)</p>
+            <textarea class="line-input" data-save="rp-5" placeholder="Me gustaría pedir... / Quisiera comprar un kilo de..."></textarea>
+            <div class="line-hint">C.4 · Me gustaría / Quisiera + vocabulario de comida</div>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="line friend">
+          <div class="line-avatar">M</div>
+          <div class="line-body">
+            <p class="line-name">6 · Madre de David</p>
+            <div class="line-bubble">
+              ¿Y cuánto cuesta un billete de tren a Londres o un regalo típico allí?
+              <span class="en">And how much does a train ticket to London or a typical gift cost there?</span>
+            </div>
+          </div>
+        </div>
+        <div class="line you">
+          <div class="line-avatar">E</div>
+          <div class="line-body">
+            <p class="line-name">6 · Tú (Elise)</p>
+            <textarea class="line-input" data-save="rp-6" placeholder="El billete cuesta... libras, y el abono cuesta doscientas libras..."></textarea>
+            <div class="line-hint">C.18 · Números, precios y género (libras)</div>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="line friend">
+          <div class="line-avatar">M</div>
+          <div class="line-body">
+            <p class="line-name">7 · Madre de David</p>
+            <div class="line-bubble">
+              ¿Te acuerdas de la primera vez que viniste a Colombia? ¿Qué hiciste y a quién conociste?
+              <span class="en">Do you remember the first time you came to Colombia? What did you do and who did you meet?</span>
+            </div>
+          </div>
+        </div>
+        <div class="line you">
+          <div class="line-avatar">E</div>
+          <div class="line-body">
+            <p class="line-name">7 · Tú (Elise)</p>
+            <textarea class="line-input" data-save="rp-7" placeholder="Sí, el año pasado fui a Colombia, conocí a... e hice..."></textarea>
+            <div class="line-hint">C.6 y C.7 · Pretérito regular e irregular (fui, conocí, hice, estuve)</div>
+          </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="line friend">
+          <div class="line-avatar">M</div>
+          <div class="line-body">
+            <p class="line-name">8 · Madre de David</p>
+            <div class="line-bubble">
+              Y cuando eras niña en Inglaterra, ¿cómo celebrabas la Navidad?
+              <span class="en">And when you were a girl in England, how did you celebrate Christmas?</span>
+            </div>
+          </div>
+        </div>
+        <div class="line you">
+          <div class="line-avatar">E</div>
+          <div class="line-body">
+            <p class="line-name">8 · Tú (Elise)</p>
+            <textarea class="line-input" data-save="rp-8" placeholder="Cuando era niña, vivía en... Siempre jugaba... y al final abríamos los regalos."></textarea>
+            <div class="line-hint">C.8 y C.9 · Imperfecto (era, vivía, jugaba) + conectores (primero, al final)</div>
+          </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="line friend">
+          <div class="line-avatar">M</div>
+          <div class="line-body">
+            <p class="line-name">9 · Madre de David</p>
+            <div class="line-bubble">
+              ¿Qué opinas de la Navidad en Colombia comparada con la de Inglaterra?
+              <span class="en">What do you think about Christmas in Colombia compared to England?</span>
+            </div>
+          </div>
+        </div>
+        <div class="line you">
+          <div class="line-avatar">E</div>
+          <div class="line-body">
+            <p class="line-name">9 · Tú (Elise)</p>
+            <textarea class="line-input" data-save="rp-9" placeholder="Creo que la Navidad en Colombia es más alegre que... / Me parece tan especial como..."></textarea>
+            <div class="line-hint">C.11 y C.12 · Opiniones (creo que, me parece) + comparativos</div>
+          </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="line friend">
+          <div class="line-avatar">M</div>
+          <div class="line-body">
+            <p class="line-name">10 · Madre de David</p>
+            <div class="line-bubble">
+              El próximo año queremos ir a visitarte a Inglaterra. ¿Qué nos recomiendas llevar o hacer?
+              <span class="en">Next year we want to come visit you in England. What do you recommend we bring or do?</span>
+            </div>
+          </div>
+        </div>
+        <div class="line you">
+          <div class="line-avatar">E</div>
+          <div class="line-body">
+            <p class="line-name">10 · Tú (Elise)</p>
+            <textarea class="line-input" data-save="rp-10" placeholder="Deberíais traer ropa de abrigo y podríais visitar Londres..."></textarea>
+            <div class="line-hint">C.13 · Consejos (deberías/deberíais, podrías, tienes que)</div>
+          </div>
+        </div>
+
+        <!-- 11 -->
+        <div class="line friend">
+          <div class="line-avatar">M</div>
+          <div class="line-body">
+            <p class="line-name">11 · Madre de David</p>
+            <div class="line-bubble">
+              ¡Qué buen consejo! Y cuéntame, ¿qué estás haciendo ahora mismo esta semana con tu español y con David?
+              <span class="en">Great advice! And tell me, what are you doing right now this week with your Spanish and with David?</span>
+            </div>
+          </div>
+        </div>
+        <div class="line you">
+          <div class="line-avatar">E</div>
+          <div class="line-body">
+            <p class="line-name">11 · Tú (Elise)</p>
+            <textarea class="line-input" data-save="rp-11" placeholder="La verdad es que estoy aprendiendo mucho y estamos planeando..."></textarea>
+            <div class="line-hint">C.14 y C.15 · Estar + gerundio + conectores (o sea, la verdad es que)</div>
+          </div>
+        </div>
+
+        <!-- 12 -->
+        <div class="line friend">
+          <div class="line-avatar">M</div>
+          <div class="line-body">
+            <p class="line-name">12 · Madre de David</p>
+            <div class="line-bubble">
+              Oye, m'ija, ¿ya tienen listo el <em>aguinaldo</em> y la <em>vuelta</em> de la novena para la Nochebuena?
+              <span class="en">Hey sweetie, do you already have the aguinaldo and the novena thing ready for Christmas Eve? (fast Colombian phrase!)</span>
+            </div>
+          </div>
+        </div>
+        <div class="line you">
+          <div class="line-avatar">E</div>
+          <div class="line-body">
+            <p class="line-name">12 · Tú (Elise)</p>
+            <textarea class="line-input" data-save="rp-12" placeholder="Perdona, ¿puedes repetir más despacio? No entendí qué significa..."></textarea>
+            <div class="line-hint">C.16 · Aclaración y reparación (¿puedes repetir?, ¿qué significa...?)</div>
+          </div>
+        </div>
+
+        <!-- 13 -->
+        <div class="line friend">
+          <div class="line-avatar">M</div>
+          <div class="line-body">
+            <p class="line-name">13 · Madre de David</p>
+            <div class="line-bubble">
+              Jajaja, perdona. ¿Sabes cocinar algún plato colombiano o conoces ya el ajiaco? ¿Con qué frecuencia cocinas?
+              <span class="en">Hahaha, sorry. Do you know how to cook any Colombian dish or do you already know ajiaco? How often do you cook?</span>
+            </div>
+          </div>
+        </div>
+        <div class="line you">
+          <div class="line-avatar">E</div>
+          <div class="line-body">
+            <p class="line-name">13 · Tú (Elise)</p>
+            <textarea class="line-input" data-save="rp-13" placeholder="Conozco el ajiaco, pero no sé prepararlo. A veces hago la cena los domingos..."></textarea>
+            <div class="line-hint">C.21 · Saber vs conocer + hago/salgo + frecuencia (siempre, a veces)</div>
+          </div>
+        </div>
+
+        <!-- 14 -->
+        <div class="line friend">
+          <div class="line-avatar">M</div>
+          <div class="line-body">
+            <p class="line-name">14 · Madre de David</p>
+            <div class="line-bubble">
+              Aquí mañana preparamos los buñuelos y la natilla. ¿Quién prepara la comida de Navidad en tu casa?
+              <span class="en">Here tomorrow we're making buñuelos and natilla. Who prepares the Christmas food at your home?</span>
+            </div>
+          </div>
+        </div>
+        <div class="line you">
+          <div class="line-avatar">E</div>
+          <div class="line-body">
+            <p class="line-name">14 · Tú (Elise)</p>
+            <textarea class="line-input" data-save="rp-14" placeholder="Los buñuelos los haces tú muy ricos. En mi casa, la cena la prepara..."></textarea>
+            <div class="line-hint">C.22 · Pronombres lo, la, los, las delante del verbo</div>
+          </div>
+        </div>
+
+        <!-- 15 -->
+        <div class="line friend">
+          <div class="line-avatar">M</div>
+          <div class="line-body">
+            <p class="line-name">15 · Madre de David</p>
+            <div class="line-bubble">
+              ¡Qué maravilla! Yo no puedo hablar más tarde a las diez, ¿quedamos a las ocho el 24 de diciembre? ¿Qué vas a hacer en Año Nuevo?
+              <span class="en">How wonderful! I can't talk later at ten, shall we meet at eight on 24 December? What are you going to do on New Year's?</span>
+            </div>
+          </div>
+        </div>
+        <div class="line you">
+          <div class="line-avatar">E</div>
+          <div class="line-body">
+            <p class="line-name">15 · Tú (Elise)</p>
+            <textarea class="line-input" data-save="rp-15" placeholder="Yo tampoco puedo a las diez; ¡claro que sí, quedamos a las ocho! En Año Nuevo voy a..."></textarea>
+            <div class="line-hint">C.5 y C.19 · También/tampoco + quedar + ir a + infinitivo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 8: MONÓLOGO + AUTOEVALUACIÓN + TAREA -->
+  <section class="block" id="bloque-08">
+    <div class="block-head">
+      <span class="block-num">08</span>
+      <h2>Monólogo, autoevaluación y tarea final</h2>
+      <span class="time-tag">7 min</span>
+    </div>
+    <div class="panel">
+      <p class="intro-text">
+        Activa el cronómetro de 1 minuto y habla en voz alta conectando cuatro ideas: <strong>tu rutina</strong>, <strong>tu primer viaje a Colombia</strong>, <strong>qué sabes/conoces</strong> y <strong>un plan para Navidad o el año que viene</strong>.
+        <span class="en">Start the 1-minute timer and speak aloud connecting four ideas: your routine, your first trip to Colombia, what you know, and a plan for Christmas or next year.</span>
+      </p>
+
+      <div class="timer-card">
+        <div>
+          <div style="font-family:var(--f-data);font-size:11px;text-transform:uppercase;color:var(--ink-faint);letter-spacing:.06em;">Monólogo oral · Oral monologue</div>
+          <div class="timer-display" id="timer-display">01:00</div>
+        </div>
+        <div class="timer-controls">
+          <button type="button" class="btn-primary" id="timer-start">Iniciar 1:00</button>
+          <button type="button" class="btn-ghost" id="timer-reset">Reiniciar</button>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--f-display);font-size:17px;margin:0 0 6px;">Objetivos logrados (Clases 1–22)</h3>
+      <div class="check-list" id="self-check">
+        <label class="check-item"><input type="checkbox" data-save="chk-1"><span>Distingo <strong>ser / estar</strong> para describirme y expresar emociones.</span></label>
+        <label class="check-item"><input type="checkbox" data-save="chk-2"><span>Cuento historias combinando <strong>pretérito e imperfecto</strong> con conectores.</span></label>
+        <label class="check-item"><input type="checkbox" data-save="chk-3"><span>Pido <strong>aclaraciones</strong> (<em>¿puedes repetir?, ¿qué significa...?</em>) sin quedarme callada.</span></label>
+        <label class="check-item"><input type="checkbox" data-save="chk-4"><span>Digo <strong>precios, fechas y la hora</strong>, y uso <em>también / tampoco</em>.</span></label>
+        <label class="check-item"><input type="checkbox" data-save="chk-5"><span>Uso <strong>verbos con cambio vocálico</strong> (<em>quiero, puedo, duermo</em>) y distingo <em>saber / conocer</em>.</span></label>
+        <label class="check-item"><input type="checkbox" data-save="chk-6"><span>Evito repeticiones con <strong>lo, la, los, las</strong> delante del verbo.</span></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="bloque-09">
+    <div class="task-panel">
+      <div class="block-head">
+        <span class="block-num">★</span>
+        <h2>Tarea para casa · Mensaje de fin de año</h2>
+        <span class="time-tag">En casa</span>
+      </div>
+      <p class="intro-text" style="margin-bottom:6px;">
+        Escribe un párrafo corto (6–8 frases) para David o su familia contando cómo ha sido tu año aprendiendo español y qué planes tienes para Navidad y 2027. Intenta incluir al menos un pasado, un <em>sé/conozco</em>, una hora o fecha y un <em>lo/la/los/las</em>.
+        <span class="en">Write a short paragraph (6–8 sentences) for David or his family about your year learning Spanish and your plans for Christmas and 2027. Try to include at least one past tense, one <em>sé/conozco</em>, one time or date, and one <em>lo/la/los/las</em>.</span>
+      </p>
+      <textarea id="final-task" placeholder="Querida familia: este año he aprendido mucho español... El año pasado fui... En Navidad los buñuelos los..."></textarea>
+      <div class="task-footer">
+        <span id="task-count">0 palabras escritas</span>
+        <span class="saved-flag" id="saved-flag">Guardado ✓</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const STORE_PREFIX = 'elise-repaso-1-22-';
+const completedChallenges = { quiz: false, detective: false, fill: false, order: false, sprint: false };
+
+function updateGlobalProgress(){
+  const count = Object.values(completedChallenges).filter(Boolean).length;
+  document.getElementById('progress-fill').style.width = (count / 5 * 100) + '%';
+  document.getElementById('progress-count').textContent = `${count} / 5 retos`;
+}
+
+// ---------- ES / ES+EN TOGGLE ----------
+const btnEs = document.getElementById('btn-es');
+const btnEsen = document.getElementById('btn-esen');
+function setI18n(showEn){
+  document.body.classList.toggle('i18n-hidden', !showEn);
+  btnEs.setAttribute('aria-pressed', String(!showEn));
+  btnEsen.setAttribute('aria-pressed', String(showEn));
+  try{ localStorage.setItem(STORE_PREFIX + 'en', showEn ? '1' : '0'); }catch(e){}
+}
+btnEs.addEventListener('click', () => setI18n(false));
+btnEsen.addEventListener('click', () => setI18n(true));
+try{
+  if(localStorage.getItem(STORE_PREFIX + 'en') === '0') setI18n(false);
+}catch(e){}
+
+// ---------- SOUND EFFECTS (WEB AUDIO API) ----------
+let sfxEnabled = true;
+let audioCtx = null;
+const btnSfx = document.getElementById('btn-sfx');
+const sfxIconOn = document.getElementById('sfx-icon-on');
+const sfxIconOff = document.getElementById('sfx-icon-off');
+const sfxLabel = document.getElementById('sfx-label');
+
+function setSfx(enabled){
+  sfxEnabled = enabled;
+  btnSfx.setAttribute('aria-pressed', String(enabled));
+  sfxIconOn.style.display = enabled ? 'block' : 'none';
+  sfxIconOff.style.display = enabled ? 'none' : 'block';
+  sfxLabel.textContent = enabled ? 'Sonido ON' : 'Sonido OFF';
+  try{ localStorage.setItem(STORE_PREFIX + 'sfx', enabled ? '1' : '0'); }catch(e){}
+}
+
+function playSfx(type){
+  if(!sfxEnabled) return;
+  const AudioCtor = window.AudioContext || window.webkitAudioContext;
+  if(!AudioCtor) return;
+  try{
+    if(!audioCtx) audioCtx = new AudioCtor();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+
+    const tone = (freq, startOffset, dur, wave = 'sine', vol = 0.08, endFreq = null) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, now + startOffset);
+      if(endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + startOffset + dur);
+      gain.gain.setValueAtTime(0.0001, now + startOffset);
+      gain.gain.linearRampToValueAtTime(vol, now + startOffset + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + startOffset);
+      osc.stop(now + startOffset + dur + 0.02);
+    };
+
+    if(type === 'pick'){
+      tone(520, 0, 0.055, 'sine', 0.05, 620);
+    } else if(type === 'tick'){
+      tone(680, 0, 0.04, 'triangle', 0.045);
+    } else if(type === 'ok'){
+      tone(523.25, 0, 0.11, 'sine', 0.08);
+      tone(659.25, 0.08, 0.16, 'sine', 0.09);
+    } else if(type === 'bad'){
+      tone(220, 0, 0.14, 'triangle', 0.08, 155);
+    } else if(type === 'fanfare'){
+      tone(523.25, 0, 0.1, 'sine', 0.08);
+      tone(659.25, 0.09, 0.1, 'sine', 0.08);
+      tone(783.99, 0.18, 0.12, 'sine', 0.08);
+      tone(1046.5, 0.28, 0.24, 'sine', 0.09);
+    }
+  }catch(e){}
+}
+
+btnSfx.addEventListener('click', () => {
+  setSfx(!sfxEnabled);
+  if(sfxEnabled) playSfx('ok');
+});
+try{
+  if(localStorage.getItem(STORE_PREFIX + 'sfx') === '0') setSfx(false);
+}catch(e){}
+
+// ---------- RETO 1: QUIZ ----------
+const quizExercises = [...document.querySelectorAll('#quiz-panel .exercise')];
+const quizScoreEl = document.getElementById('quiz-score');
+quizExercises.forEach(ex => {
+  ex.querySelectorAll('.opt-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if(btn.disabled) return;
+      ex.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked'));
+      btn.classList.add('picked');
+      playSfx('pick');
+      const pickedCount = quizExercises.filter(e => e.querySelector('.opt-btn.picked')).length;
+      quizScoreEl.textContent = `${pickedCount} / ${quizExercises.length} respondidas`;
+    });
+  });
+});
+
+document.getElementById('check-quiz').addEventListener('click', () => {
+  let ok = 0;
+  quizExercises.forEach(ex => {
+    const ans = ex.dataset.ans;
+    const picked = ex.querySelector('.opt-btn.picked');
+    const fb = ex.querySelector('.ex-fb');
+    ex.querySelectorAll('.opt-btn').forEach(b => {
+      b.disabled = true;
+      if(b.textContent.trim() === ans) b.classList.add('correct');
+    });
+    if(picked){
+      if(picked.textContent.trim() === ans){ ok++; }
+      else { picked.classList.add('wrong'); }
+    }
+    fb.textContent = ex.dataset.fb;
+    fb.classList.add('show');
+  });
+  quizScoreEl.textContent = `${ok} / ${quizExercises.length} correctas`;
+  completedChallenges.quiz = true;
+  updateGlobalProgress();
+  playSfx(ok === quizExercises.length ? 'fanfare' : ok >= 10 ? 'ok' : 'bad');
+});
+
+document.getElementById('reset-quiz').addEventListener('click', () => {
+  quizExercises.forEach(ex => {
+    ex.querySelectorAll('.opt-btn').forEach(b => {
+      b.disabled = false;
+      b.classList.remove('picked', 'correct', 'wrong');
+    });
+    const fb = ex.querySelector('.ex-fb');
+    fb.classList.remove('show');
+    fb.textContent = '';
+  });
+  quizScoreEl.textContent = `0 / ${quizExercises.length} respondidas`;
+  completedChallenges.quiz = false;
+  updateGlobalProgress();
+});
+
+// ---------- RETO 2: DETECTIVE DE ERRORES ----------
+const detItems = [...document.querySelectorAll('#detective-panel .detective-item')];
+const detScoreEl = document.getElementById('detective-score');
+function updateDetScore(){
+  const solved = detItems.filter(i => i.dataset.solved === '1').length;
+  detScoreEl.textContent = `${solved} / ${detItems.length} corregidas`;
+  if(solved === detItems.length){
+    completedChallenges.detective = true;
+    updateGlobalProgress();
+  }
+}
+detItems.forEach(item => {
+  const targetIdx = Number(item.dataset.target);
+  const words = [...item.querySelectorAll('.d-word')];
+  const fb = item.querySelector('.detective-fb');
+  const accepted = (item.dataset.fix || '').split('|').map(s => s.trim().toLowerCase());
+
+  const fixWrap = document.createElement('div');
+  fixWrap.className = 'detective-fix';
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'detective-input';
+  input.placeholder = 'Escribe la palabra correcta...';
+  const checkBtn = document.createElement('button');
+  checkBtn.type = 'button';
+  checkBtn.className = 'detective-check';
+  checkBtn.textContent = 'Comprobar';
+  fixWrap.appendChild(input);
+  fixWrap.appendChild(checkBtn);
+  item.insertBefore(fixWrap, fb);
+
+  const checkFix = () => {
+    if(item.dataset.solved === '1') return;
+    const val = input.value.trim().toLowerCase();
+    if(accepted.includes(val)){
+      input.classList.remove('bad');
+      input.classList.add('ok');
+      input.disabled = true;
+      checkBtn.disabled = true;
+      item.dataset.solved = '1';
+      fb.textContent = item.dataset.fb;
+      fb.classList.add('show');
+      updateDetScore();
+      const solvedCount = detItems.filter(i => i.dataset.solved === '1').length;
+      playSfx(solvedCount === detItems.length ? 'fanfare' : 'ok');
+    } else {
+      input.classList.add('bad');
+      playSfx('bad');
+      setTimeout(() => input.classList.remove('bad'), 450);
+    }
+  };
+  checkBtn.addEventListener('click', checkFix);
+  input.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter'){ e.preventDefault(); checkFix(); }
+  });
+
+  words.forEach((w, idx) => {
+    w.addEventListener('click', () => {
+      if(item.dataset.found === '1') return;
+      if(idx === targetIdx){
+        w.classList.add('found');
+        item.dataset.found = '1';
+        fixWrap.classList.add('show');
+        playSfx('pick');
+        input.focus();
+      } else {
+        w.classList.add('nope');
+        playSfx('bad');
+        setTimeout(() => w.classList.remove('nope'), 450);
+      }
+    });
+  });
+});
+document.getElementById('reset-detective').addEventListener('click', () => {
+  detItems.forEach(item => {
+    item.dataset.found = '0';
+    item.dataset.solved = '0';
+    item.querySelectorAll('.d-word').forEach(w => w.classList.remove('found', 'nope'));
+    const fixWrap = item.querySelector('.detective-fix');
+    const input = item.querySelector('.detective-input');
+    const btn = item.querySelector('.detective-check');
+    fixWrap.classList.remove('show');
+    input.value = '';
+    input.disabled = false;
+    input.classList.remove('ok', 'bad');
+    btn.disabled = false;
+    const fb = item.querySelector('.detective-fb');
+    fb.classList.remove('show');
+    fb.textContent = '';
+  });
+  completedChallenges.detective = false;
+  updateDetScore();
+  updateGlobalProgress();
+});
+
+// ---------- RETO 3: FILL GAPS ----------
+const gapSelects = [...document.querySelectorAll('#fill-block .gap-select')];
+const fillScoreEl = document.getElementById('fill-score');
+gapSelects.forEach(sel => sel.addEventListener('change', () => playSfx('pick')));
+document.getElementById('check-fill').addEventListener('click', () => {
+  let ok = 0;
+  gapSelects.forEach(sel => {
+    sel.classList.remove('correct', 'wrong');
+    if(sel.value === sel.dataset.ans){
+      sel.classList.add('correct');
+      ok++;
+    } else {
+      sel.classList.add('wrong');
+    }
+  });
+  fillScoreEl.textContent = `${ok} / ${gapSelects.length} correctos`;
+  completedChallenges.fill = true;
+  updateGlobalProgress();
+  playSfx(ok === gapSelects.length ? 'fanfare' : ok >= 10 ? 'ok' : 'bad');
+});
+document.getElementById('reset-fill').addEventListener('click', () => {
+  gapSelects.forEach(sel => { sel.value = ''; sel.classList.remove('correct', 'wrong'); });
+  fillScoreEl.textContent = `0 / ${gapSelects.length} huecos`;
+  completedChallenges.fill = false;
+  updateGlobalProgress();
+});
+
+// ---------- RETO 4: ORDENA LA FRASE ----------
+const orderItems = [...document.querySelectorAll('#order-panel .order-item')];
+const orderScoreEl = document.getElementById('order-score');
+
+function shuffle(arr){
+  const a = [...arr];
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function initOrderItem(item, itemIndex){
+  if(!item.querySelector('.order-num')){
+    const numEl = document.createElement('div');
+    numEl.className = 'order-num';
+    numEl.textContent = `Frase ${itemIndex + 1} / ${orderItems.length}`;
+    item.prepend(numEl);
+  }
+  const words = item.dataset.sol.split(' ');
+  const bank = item.querySelector('.order-bank');
+  const slot = item.querySelector('.order-slot');
+  const fb = item.querySelector('.order-feedback');
+  bank.innerHTML = '';
+  slot.innerHTML = '';
+  fb.textContent = '';
+  item.classList.remove('correct', 'wrong');
+
+  shuffle(words).forEach((word, idx) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'order-chip';
+    chip.textContent = word;
+    chip.dataset.idx = idx;
+    chip.addEventListener('click', () => {
+      if(chip.classList.contains('used')) return;
+      chip.classList.add('used');
+      playSfx('pick');
+      const placed = document.createElement('button');
+      placed.type = 'button';
+      placed.className = 'order-chip';
+      placed.textContent = word;
+      placed.addEventListener('click', () => {
+        placed.remove();
+        chip.classList.remove('used');
+        item.classList.remove('correct', 'wrong');
+        fb.textContent = '';
+        playSfx('pick');
+      });
+      slot.appendChild(placed);
+    });
+    bank.appendChild(chip);
+  });
+}
+orderItems.forEach(initOrderItem);
+
+document.getElementById('check-order').addEventListener('click', () => {
+  let ok = 0;
+  orderItems.forEach(item => {
+    const built = [...item.querySelectorAll('.order-slot .order-chip')].map(c => c.textContent).join(' ');
+    const fb = item.querySelector('.order-feedback');
+    item.classList.remove('correct', 'wrong');
+    if(built === item.dataset.sol){
+      item.classList.add('correct');
+      fb.textContent = '✓ ¡Perfecto!';
+      ok++;
+    } else {
+      item.classList.add('wrong');
+      fb.textContent = `Solución: ${item.dataset.sol}`;
+    }
+  });
+  orderScoreEl.textContent = `${ok} / ${orderItems.length} correctas`;
+  completedChallenges.order = true;
+  updateGlobalProgress();
+  playSfx(ok === orderItems.length ? 'fanfare' : ok >= 10 ? 'ok' : 'bad');
+});
+document.getElementById('reset-order').addEventListener('click', () => {
+  orderItems.forEach(initOrderItem);
+  orderScoreEl.textContent = `0 / ${orderItems.length} correctas`;
+  completedChallenges.order = false;
+  updateGlobalProgress();
+});
+
+// ---------- RETO 5: SPRINT CONTRARRELOJ (5 MIN · 75 PREGUNTAS) ----------
+const SPRINT_BANK = [
+  // C.1 Ser / Estar y saludos (1-4)
+  { t:'C.1 · Ser vs Estar', q:'«I am from England»', a:'Soy de Inglaterra', b:'Estoy de Inglaterra', ok:0 },
+  { t:'C.1 · Saludos', q:'«Nice to meet you»', a:'Mucho gusto', b:'Hasta luego', ok:0 },
+  { t:'C.1 · Preguntas', q:'«Where do you live?»', a:'¿Cómo vives?', b:'¿Dónde vives?', ok:1 },
+  { t:'C.1 · Ser vs Estar', q:'«I am at the boarding school»', a:'Soy en el internado', b:'Estoy en el internado', ok:1 },
+  // C.2 Familia y posesivos (5-8)
+  { t:'C.2 · Familia', q:'«My parents-in-law»', a:'mi suegros', b:'mis suegros', ok:1 },
+  { t:'C.2 · Familia', q:'«His/her sister»', a:'su hermana', b:'sus hermana', ok:0 },
+  { t:'C.2 · Descripción', q:'«My mother is affectionate»', a:'Mi madre es cariñosa', b:'Mi madre es cariñoso', ok:0 },
+  { t:'C.2 · Familia', q:'«David’s brother»', a:'el hermano de David', b:'la hermano de David', ok:0 },
+  // C.3 Rutina y reflexivos (9-12)
+  { t:'C.3 · Rutina', q:'«I get up at seven»', a:'me levanto a las siete', b:'levanto a las siete', ok:0 },
+  { t:'C.3 · Rutina', q:'«I go to bed at eleven»', a:'me acuesto a las once', b:'se acuesto a las once', ok:0 },
+  { t:'C.3 · Trabajo', q:'«I look after the students»', a:'cuido a los estudiantes', b:'cuidas a los estudiantes', ok:0 },
+  { t:'C.3 · Presente', q:'«We work together»', a:'trabajamos juntos', b:'trabajan juntos', ok:0 },
+  // C.4 Restaurantes y compras (13-16)
+  { t:'C.4 · Restaurante', q:'«The bill, please»', a:'la carta, por favor', b:'la cuenta, por favor', ok:1 },
+  { t:'C.4 · Restaurante', q:'«I would like to order»', a:'Quisiera pedir', b:'Me gusto pedir', ok:0 },
+  { t:'C.4 · Compras', q:'«A kilo of potatoes»', a:'un kilo de papas', b:'un poco papas', ok:0 },
+  { t:'C.4 · Viajes', q:'«Return ticket»', a:'billete de ida y vuelta', b:'billete de solo ida', ok:0 },
+  // C.5 Ir a + infinitivo (17-19)
+  { t:'C.5 · Planes', q:'«I’m going to call»', a:'voy a llamar', b:'voy llamar', ok:0 },
+  { t:'C.5 · Planes', q:'«Next year»', a:'el año pasado', b:'el año que viene', ok:1 },
+  { t:'C.5 · Planes', q:'«We are going to travel»', a:'vamos a viajar', b:'vamos viajamos', ok:0 },
+  // C.6 Pretérito regular (20-23)
+  { t:'C.6 · Pretérito', q:'«Yesterday I arrived»', a:'Ayer llegué', b:'Ayer llego', ok:0 },
+  { t:'C.6 · Pretérito', q:'«Last week I travelled»', a:'La semana pasada viajé', b:'La semana pasada viajaba', ok:0 },
+  { t:'C.6 · Pretérito', q:'«I met his family»', a:'Conocí a su familia', b:'Conozco a su familia', ok:0 },
+  { t:'C.6 · Pretérito', q:'«Last night we had dinner»', a:'Anoche cenamos', b:'Anoche cenaremos', ok:0 },
+  // C.7 Pretérito irregular (24-27)
+  { t:'C.7 · Pretérito irregular', q:'«Last year I went to Colombia»', a:'fui a Colombia', b:'iba a Colombia', ok:0 },
+  { t:'C.7 · Pretérito irregular', q:'«I had a good time»', a:'tuve un buen rato', b:'tení un buen rato', ok:0 },
+  { t:'C.7 · Pretérito irregular', q:'«I made dinner»', a:'hací la cena', b:'hice la cena', ok:1 },
+  { t:'C.7 · Pretérito irregular', q:'«I was in Bogotá»', a:'estuve en Bogotá', b:'estoy en Bogotá', ok:0 },
+  // C.8 Imperfecto (28-31)
+  { t:'C.8 · Imperfecto', q:'«When I was a girl»', a:'Cuando era niña', b:'Cuando fui niña', ok:0 },
+  { t:'C.8 · Imperfecto', q:'«I used to live in England»', a:'viví en Inglaterra', b:'vivía en Inglaterra', ok:1 },
+  { t:'C.8 · Imperfecto', q:'«I used to play»', a:'jugaba', b:'jugué', ok:0 },
+  { t:'C.8 · Imperfecto', q:'«Before, I didn’t speak Spanish»', a:'Antes no hablaba español', b:'Antes no hablé español', ok:0 },
+  // C.9 Secuencia narrativa (32-34)
+  { t:'C.9 · Conectores', q:'«First... then...»', a:'Primero... luego...', b:'Al final... antes...', ok:0 },
+  { t:'C.9 · Conectores', q:'«Suddenly»', a:'De repente', b:'Después', ok:0 },
+  { t:'C.9 · Conectores', q:'«In the end»', a:'Al final', b:'Mientras', ok:0 },
+  // C.10 Emociones (35-38)
+  { t:'C.10 · Emociones', q:'«I feel nervous»', a:'Soy nerviosa', b:'Estoy nerviosa', ok:1 },
+  { t:'C.10 · Emociones', q:'«I am proud»', a:'Estoy orgullosa', b:'Soy orgullosa', ok:0 },
+  { t:'C.10 · Reacciones', q:'«How great!»', a:'¡Qué bien!', b:'¡Qué mal!', ok:0 },
+  { t:'C.10 · Emociones', q:'«I felt relieved»', a:'Me sentí aliviada', b:'Me sentí nervioso', ok:0 },
+  // C.11 Opiniones (39-41)
+  { t:'C.11 · Opiniones', q:'«I think that...»', a:'Creo que...', b:'Creo de...', ok:0 },
+  { t:'C.11 · Opiniones', q:'«I agree»', a:'Estoy de acuerdo', b:'Soy de acuerdo', ok:0 },
+  { t:'C.11 · Opiniones', q:'«It seems to me that...»', a:'Me parece que...', b:'Me parezco que...', ok:0 },
+  // C.12 Comparativos (42-45)
+  { t:'C.12 · Comparativos', q:'«as big as»', a:'tan grande como', b:'tan grande que', ok:0 },
+  { t:'C.12 · Comparativos', q:'«better than»', a:'más bueno que', b:'mejor que', ok:1 },
+  { t:'C.12 · Comparativos', q:'«more peaceful than»', a:'más tranquila que', b:'más tranquila como', ok:0 },
+  { t:'C.12 · Superlativo', q:'«the hardest thing»', a:'lo más difícil', b:'lo mejor difícil', ok:0 },
+  // C.13 Consejos (46-48)
+  { t:'C.13 · Consejos', q:'«You should rest»', a:'Deberías descansar', b:'Debes descansando', ok:0 },
+  { t:'C.13 · Consejos', q:'«You could bring a gift»', a:'Podrías llevar un regalo', b:'Podrías llevas un regalo', ok:0 },
+  { t:'C.13 · Obligación', q:'«You have to practise»', a:'Tienes que practicar', b:'Tienes practicar', ok:0 },
+  // C.14 Presente continuo (49-51)
+  { t:'C.14 · Gerundio', q:'«We are planning a trip»', a:'estamos planeando', b:'estamos planear', ok:0 },
+  { t:'C.14 · Gerundio', q:'«I am learning Spanish»', a:'estoy aprendiendo', b:'soy aprendiendo', ok:0 },
+  { t:'C.14 · Gerundio', q:'«Soon / shortly»', a:'dentro de poco', b:'hace poco', ok:0 },
+  // C.15 Conectores naturales (52-54)
+  { t:'C.15 · Conectores', q:'«I mean / so...»', a:'o sea', b:'qué va', ok:0 },
+  { t:'C.15 · Reacciones', q:'«Really?!»', a:'¿En serio?', b:'La verdad', ok:0 },
+  { t:'C.15 · Conectores', q:'«The truth is that...»', a:'La verdad es que...', b:'Entonces es que...', ok:0 },
+  // C.16 Aclaración y reparación (55-58)
+  { t:'C.16 · Reparación', q:'«What does it mean?»', a:'¿Cómo se dice?', b:'¿Qué significa?', ok:1 },
+  { t:'C.16 · Reparación', q:'«Can you repeat?»', a:'¿Puedes repetir?', b:'¿Puedo repetir?', ok:0 },
+  { t:'C.16 · Reparación', q:'«More slowly, please»', a:'Más despacio, por favor', b:'Más rápido, por favor', ok:0 },
+  { t:'C.16 · Circunlocución', q:'«I can’t remember the word»', a:'No me acuerdo de la palabra', b:'No entendí la palabra', ok:0 },
+  // C.18 Números, precios y fechas (59-62)
+  { t:'C.18 · Números', q:'«500 pounds»', a:'quinientos libras', b:'quinientas libras', ok:1 },
+  { t:'C.18 · Números', q:'«Two thousand»', a:'dos mil', b:'dos miles', ok:0 },
+  { t:'C.18 · Fechas', q:'«On 5 August»', a:'el cinco de agosto', b:'en el cinco de agosto', ok:0 },
+  { t:'C.18 · Edad', q:'«My sister is 30»', a:'Mi hermana tiene treinta años', b:'Mi hermana es treinta años', ok:0 },
+  // C.19 La hora y quedar (63-66)
+  { t:'C.19 · También / tampoco', q:'«I can’t either»', a:'Yo tampoco', b:'Yo no también', ok:0 },
+  { t:'C.19 · La hora', q:'«It is 1:30»', a:'Es la una y media', b:'Son la una y media', ok:0 },
+  { t:'C.19 · La hora', q:'«Quarter to nine»', a:'las nueve menos cuarto', b:'las nueve y cuarto', ok:0 },
+  { t:'C.19 · Quedar', q:'«Do you fancy a tea?»', a:'¿Te apetece un té?', b:'¿Te apeteces un té?', ok:0 },
+  // C.20 Cambio vocálico (67-69)
+  { t:'C.20 · Cambio vocálico', q:'«We want to eat»', a:'queremos comer', b:'quieremos comer', ok:0 },
+  { t:'C.20 · Cambio vocálico', q:'«They sleep at ten»', a:'duermen a las diez', b:'dormen a las diez', ok:0 },
+  { t:'C.20 · Cambio vocálico', q:'«I start my shift»', a:'empiezo mi turno', b:'empezo mi turno', ok:0 },
+  // C.21 Irregulares en «yo» y saber/conocer (70-72)
+  { t:'C.21 · Saber vs Conocer', q:'«I know David’s mother»', a:'Conozco a la madre de David', b:'Sé a la madre de David', ok:0 },
+  { t:'C.21 · Saber vs Conocer', q:'«I know how to cook»', a:'Sé cocinar', b:'Conozco cocinar', ok:0 },
+  { t:'C.21 · Irregulares «yo»', q:'«I leave home at eight»', a:'Salgo de casa a las ocho', b:'Salo de casa a las ocho', ok:0 },
+  // C.22 Navidad y lo, la, los, las (73-75)
+  { t:'C.22 · Pronombres OD', q:'«¿La natilla? I make it»', a:'Preparo la', b:'La preparo', ok:1 },
+  { t:'C.22 · Pronombres OD', q:'«¿Los buñuelos? My mother-in-law makes them»', a:'Los hace mi suegra', b:'Las hace mi suegra', ok:0 },
+  { t:'C.22 · Pronombres OD', q:'«¿El pesebre? We set it up in December»', a:'Lo montamos en diciembre', b:'La montamos en diciembre', ok:0 }
+];
+
+let sprintSec = 300, sprintTimer = null, sprintIdx = 0, sprintOk = 0, sprintLocked = false, sprintMissed = [];
+const sprintClock = document.getElementById('sprint-clock');
+const sprintStartBtn = document.getElementById('sprint-start');
+const sprintStatsEl = document.getElementById('sprint-stats');
+const sprintFill = document.getElementById('sprint-progress-fill');
+const sprintTagEl = document.getElementById('sprint-tag');
+const sprintQEl = document.getElementById('sprint-q');
+const sprintBtnsEl = document.getElementById('sprint-btns');
+const sprintFbEl = document.getElementById('sprint-fb');
+
+function renderSprintClock(){
+  const m = String(Math.floor(sprintSec / 60)).padStart(2, '0');
+  const s = String(sprintSec % 60).padStart(2, '0');
+  sprintClock.textContent = `${m}:${s}`;
+}
+
+function startSprintTimerIfNeeded(){
+  if(sprintTimer || sprintSec <= 0 || sprintIdx >= SPRINT_BANK.length) return;
+  sprintStartBtn.textContent = 'Pausar';
+  sprintTimer = setInterval(() => {
+    sprintSec--;
+    renderSprintClock();
+    if(sprintSec <= 0){
+      clearInterval(sprintTimer); sprintTimer = null;
+      sprintStartBtn.textContent = '¡Tiempo!';
+      finishSprint('¡Se acabó el tiempo!');
+    }
+  }, 1000);
+}
+
+function finishSprint(headline){
+  if(sprintTimer){ clearInterval(sprintTimer); sprintTimer = null; }
+  sprintTagEl.textContent = headline;
+  sprintQEl.textContent = `${sprintOk} / ${SPRINT_BANK.length} aciertos`;
+  sprintBtnsEl.innerHTML = '';
+  sprintFbEl.innerHTML = '';
+  if(sprintMissed.length){
+    const list = document.createElement('div');
+    list.className = 'sprint-missed';
+    sprintMissed.forEach(m => {
+      const row = document.createElement('div');
+      row.className = 'sprint-missed-item';
+      row.innerHTML = `<strong>${m.q}</strong> → ${m.ans}`;
+      list.appendChild(row);
+    });
+    sprintBtnsEl.appendChild(list);
+  }
+  completedChallenges.sprint = true;
+  updateGlobalProgress();
+  if(sprintSec > 0) sprintStartBtn.textContent = '¡Completado!';
+  playSfx('fanfare');
+}
+
+function renderSprintQuestion(){
+  sprintLocked = false;
+  if(sprintIdx >= SPRINT_BANK.length){
+    sprintFill.style.width = '100%';
+    sprintStatsEl.textContent = `Pregunta ${SPRINT_BANK.length} / ${SPRINT_BANK.length} · ${sprintOk} aciertos`;
+    finishSprint('¡Sprint completado!');
+    return;
+  }
+  const item = SPRINT_BANK[sprintIdx];
+  sprintTagEl.textContent = `${sprintIdx + 1} / ${SPRINT_BANK.length} · ${item.t}`;
+  sprintQEl.textContent = item.q;
+  sprintFbEl.textContent = '';
+  sprintFill.style.width = `${(sprintIdx / SPRINT_BANK.length) * 100}%`;
+  sprintStatsEl.textContent = `Pregunta ${sprintIdx + 1} / ${SPRINT_BANK.length} · ${sprintOk} aciertos`;
+
+  sprintBtnsEl.innerHTML = '';
+  [item.a, item.b].forEach((label, choiceIdx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sprint-btn';
+    btn.textContent = label;
+    btn.addEventListener('click', () => {
+      if(sprintLocked || sprintSec <= 0) return;
+      sprintLocked = true;
+      startSprintTimerIfNeeded();
+      const allBtns = [...sprintBtnsEl.querySelectorAll('.sprint-btn')];
+      allBtns.forEach((b, i) => {
+        b.disabled = true;
+        if(i === item.ok) b.classList.add('ok');
+      });
+      if(choiceIdx === item.ok){
+        sprintOk++;
+        sprintFbEl.textContent = '✓ ¡Correcto!';
+        playSfx('ok');
+      } else {
+        btn.classList.add('bad');
+        const rightAns = item.ok === 0 ? item.a : item.b;
+        sprintMissed.push({ q: item.q, ans: rightAns });
+        sprintFbEl.textContent = `✗ Correcta: ${rightAns}`;
+        playSfx('bad');
+      }
+      sprintIdx++;
+      setTimeout(renderSprintQuestion, 420);
+    });
+    sprintBtnsEl.appendChild(btn);
+  });
+}
+
+renderSprintQuestion();
+
+sprintStartBtn.addEventListener('click', () => {
+  if(sprintIdx >= SPRINT_BANK.length || sprintSec <= 0) return;
+  playSfx('tick');
+  if(sprintTimer){
+    clearInterval(sprintTimer); sprintTimer = null;
+    sprintStartBtn.textContent = 'Continuar';
+    return;
+  }
+  startSprintTimerIfNeeded();
+});
+
+document.getElementById('sprint-reset').addEventListener('click', () => {
+  clearInterval(sprintTimer); sprintTimer = null;
+  sprintSec = 300;
+  sprintIdx = 0;
+  sprintOk = 0;
+  sprintMissed = [];
+  renderSprintClock();
+  sprintStartBtn.textContent = 'Iniciar 5:00';
+  completedChallenges.sprint = false;
+  updateGlobalProgress();
+  renderSprintQuestion();
+});
+
+// ---------- TIMER ----------
+let timerSec = 60, timerId = null;
+const timerDisplay = document.getElementById('timer-display');
+const timerStart = document.getElementById('timer-start');
+function renderTimer(){
+  const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+  const s = String(timerSec % 60).padStart(2, '0');
+  timerDisplay.textContent = `${m}:${s}`;
+}
+timerStart.addEventListener('click', () => {
+  playSfx('tick');
+  if(timerId){
+    clearInterval(timerId); timerId = null;
+    timerStart.textContent = 'Continuar';
+    return;
+  }
+  if(timerSec <= 0) timerSec = 60;
+  timerStart.textContent = 'Pausar';
+  timerId = setInterval(() => {
+    timerSec--;
+    renderTimer();
+    if(timerSec <= 0){
+      clearInterval(timerId); timerId = null;
+      timerStart.textContent = '¡Tiempo!';
+      playSfx('fanfare');
+    }
+  }, 1000);
+});
+document.getElementById('timer-reset').addEventListener('click', () => {
+  clearInterval(timerId); timerId = null;
+  timerSec = 60;
+  renderTimer();
+  timerStart.textContent = 'Iniciar 1:00';
+});
+
+// ---------- AUTOSAVE (ROLEPLAY, CHECKLIST, FINAL TASK) ----------
+document.querySelectorAll('[data-save]').forEach(el => {
+  const key = STORE_PREFIX + el.dataset.save;
+  try{
+    const val = localStorage.getItem(key);
+    if(el.type === 'checkbox'){
+      if(val === '1') el.checked = true;
+      el.addEventListener('change', () => {
+        playSfx(el.checked ? 'ok' : 'pick');
+        try{ localStorage.setItem(key, el.checked ? '1' : '0'); }catch(e){}
+      });
+    } else {
+      if(val) el.value = val;
+      el.addEventListener('input', () => { try{ localStorage.setItem(key, el.value); }catch(e){} });
+    }
+  }catch(e){}
+});
+
+const finalTask = document.getElementById('final-task');
+const taskCount = document.getElementById('task-count');
+const savedFlag = document.getElementById('saved-flag');
+let saveTimer = null;
+function updateTaskCount(){
+  const words = finalTask.value.trim() ? finalTask.value.trim().split(/\s+/).length : 0;
+  taskCount.textContent = `${words} ${words === 1 ? 'palabra escrita' : 'palabras escritas'}`;
+}
+try{
+  const savedTask = localStorage.getItem(STORE_PREFIX + 'final-task');
+  if(savedTask) finalTask.value = savedTask;
+}catch(e){}
+updateTaskCount();
+finalTask.addEventListener('input', () => {
+  updateTaskCount();
+  try{ localStorage.setItem(STORE_PREFIX + 'final-task', finalTask.value); }catch(e){}
+  savedFlag.classList.add('show');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => savedFlag.classList.remove('show'), 1400);
+});
+
+// ---------- FLOATING NAV DRAWER ----------
+const floatingNav = document.getElementById('floating-nav');
+const btnNav = document.getElementById('btn-nav');
+const navDrawer = document.getElementById('nav-drawer');
+function setNavOpen(open){
+  btnNav.setAttribute('aria-expanded', String(open));
+  navDrawer.classList.toggle('open', open);
+}
+btnNav.addEventListener('click', (e) => {
+  e.stopPropagation();
+  playSfx('pick');
+  setNavOpen(!navDrawer.classList.contains('open'));
+});
+navDrawer.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    playSfx('pick');
+    setNavOpen(false);
+  });
+});
+document.addEventListener('click', (e) => {
+  if(!floatingNav.contains(e.target)) setNavOpen(false);
+});
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape') setNavOpen(false);
+});
+</script>
+
+</body>
+</html>
