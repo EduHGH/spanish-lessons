@@ -1710,6 +1710,14 @@ details.rounded-md[open]>summary::after,#tz-ficha[open]>summary::after{transform
 
             let elegidas = [];
             const validTargets = f.correcta.split('|').map((s) => normalizar(s));
+            const ordenBanco = f.piezas.map((_, i) => i);
+            for (let t = 0; t < 10; t++) {
+              for (let i = ordenBanco.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [ordenBanco[i], ordenBanco[j]] = [ordenBanco[j], ordenBanco[i]];
+              }
+              if (ordenBanco.length <= 1 || !validTargets.includes(normalizar(ordenBanco.map((i) => f.piezas[i]).join(' ')))) break;
+            }
 
             function renderOrden() {
               destino.innerHTML = '';
@@ -1734,7 +1742,8 @@ details.rounded-md[open]>summary::after,#tz-ficha[open]>summary::after{transform
                 });
               }
 
-              f.piezas.forEach((pTxt, idx) => {
+              ordenBanco.forEach((idx) => {
+                const pTxt = f.piezas[idx];
                 const usada = elegidas.includes(idx);
                 const b = document.createElement('button');
                 b.type = 'button';
