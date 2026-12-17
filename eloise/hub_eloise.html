@@ -253,9 +253,10 @@ h1,h2{font-family:Newsreader,Georgia,serif;font-weight:500}
 /* barra superior */
 body header.rounded-md{position:sticky;top:0;z-index:40;margin:-24px calc(50% - 50vw) 0;padding:10px max(16px,calc(50vw - 616px));min-height:0;gap:10px 14px;border:0;border-bottom:1px solid rgb(var(--c-borde-suave));border-radius:0;box-shadow:none;background:rgb(var(--c-beige)/.92);backdrop-filter:blur(10px)}
 .tz-menu{position:relative;top:auto;left:auto}
-body .tz-menu>button,#ds-tema{width:44px;height:44px;border-radius:50%;background:rgb(var(--c-blanco));border:1px solid rgb(var(--c-borde-suave));box-shadow:none;flex:none}
-#ds-tema{font-size:20px;color:rgb(var(--c-tinta));cursor:pointer}
+body .tz-menu>button,#ds-tema,#ds-sonido{width:44px;height:44px;border-radius:50%;background:rgb(var(--c-blanco));border:1px solid rgb(var(--c-borde-suave));box-shadow:none;flex:none}
+#ds-tema,#ds-sonido{font-size:20px;color:rgb(var(--c-tinta));cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 #ds-tema::after{content:"☾"}#ds-tema[aria-pressed="true"]::after{content:"☀"}
+#ds-sonido[aria-pressed="false"]{color:rgb(var(--c-tinta-suave));opacity:.78}
 .ds-kicker{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:rgb(var(--c-pendiente))}
 #clase-titulo{font-size:22px;line-height:1.25}
 .tz-toggle-group{background:rgb(var(--c-gris));border:1px solid rgb(var(--c-borde-suave))}
@@ -264,7 +265,7 @@ body .tz-toggle-btn.is-active{background:var(--go);color:#141412;box-shadow:inse
 #progreso-frases{background:rgb(var(--c-blanco));border:1px solid rgb(var(--c-borde-suave));border-radius:99px;padding:8px 14px}
 #progreso-cuadros>*{border-radius:99px}
 #progreso-cuadros .bg-foco,#progreso-cuadros .bg-acierto{background:var(--go);box-shadow:inset 0 0 0 1px #D9AE00}
-#tz-page-bg-img{filter:blur(12px)}
+#tz-page-bg-img{filter:blur(12px);will-change:transform;transform:translate3d(28%,8%,0) scale(1.65)}
 :root[data-theme="dark"] #tz-page-bg-img{opacity:.3}
 /* tarjetas, botones, fichas */
 body section.rounded-md{border-radius:28px;box-shadow:var(--sombra);border:1px solid rgb(var(--c-borde-suave));scroll-margin-top:96px}
@@ -296,7 +297,7 @@ body input[type=text],body textarea{background:rgb(var(--c-blanco));color:rgb(va
 [fill="#F8F8F4"]{fill:rgb(var(--c-marfil))}
 body .tz-opt{border-radius:99px}
 @media(max-width:640px){body header.rounded-md{padding-block:8px;gap:8px}.ds-kicker,#progreso-frases,header [data-component-type="badge"]{display:none}#clase-titulo{font-size:17px}header .tz-menu+div{flex:1 1 calc(100% - 60px)}.tz-menos,.tz-mas{box-sizing:border-box}header #titulo-en{display:none}header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}header h1+span,header .tz-menu+div>div{min-width:0;max-width:100%}#contenedor-ejercicios .flex-1{min-width:0}#contenedor-ejercicios input.flex-1{flex-basis:100%}.tz-toggle-btn{padding-inline:12px}body section.rounded-md{scroll-margin-top:130px}}
-@media print{body header.rounded-md{position:static}#ds-tema{display:none}}
+@media print{body header.rounded-md{position:static}#ds-tema,#ds-sonido{display:none}}
 
 /* === COMPOSICIONES (widget, píldora, compositor, filas plegables) === */
 .tz-widget{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,4fr);border-radius:28px;overflow:hidden;box-shadow:var(--sombra);border:1px solid rgb(var(--c-borde-suave))}
@@ -334,7 +335,7 @@ details.rounded-md[open]>summary::after,#tz-ficha[open]>summary::after{transform
 <body class="bg-arena text-tinta font-body antialiased"><a class="tz-salto" href="#contenedor-ejercicios">Saltar a los ejercicios</a><div id="tz-voz" class="tz-sr" role="status"></div>
   <!-- REGLA: antes de añadir una función, ¿hace más fácil recordar el trabajo principal (español para tu trabajo en Madrid) o le da a Eloïse un segundo trabajo? Si es lo segundo, va a «más adelante». Sin puntos, rachas ni medallas hasta que el vínculo esté ganado. -->
   <div id="tz-page-bg" aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-    <img id="tz-page-bg-img" src alt class="w-full h-full object-cover scale-105 blur-md opacity-75 transition-opacity duration-500">
+    <img id="tz-page-bg-img" src alt class="w-full h-full object-cover blur-md opacity-75 transition-opacity duration-500">
     <div class="absolute inset-0 bg-arena/30"></div>
   </div>
   <div class="relative z-10 min-h-[1024px] p-page-margin max-w-7xl mx-auto flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -380,6 +381,13 @@ details.rounded-md[open]>summary::after,#tz-ficha[open]>summary::after{transform
       </div>
 
       <button id="ds-tema" type="button" aria-label="Modo oscuro" aria-pressed="false"></button>
+      <button id="ds-sonido" type="button" aria-label="Desactivar efectos de sonido" aria-pressed="true" title="Sonido activado">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
 
       <!-- Progreso de la clase -->
       <div id="progreso-frases" role="img" aria-label="Progreso de la clase" class="flex items-center gap-1 shrink-0">
@@ -1615,6 +1623,7 @@ details.rounded-md[open]>summary::after,#tz-ficha[open]>summary::after{transform
             const opts = document.createElement('div');
             opts.className = 'flex flex-wrap items-center gap-2';
             const pill = crearFeedbackPill();
+            let intentosFallidos = 0;
 
             f.opciones.forEach((op) => {
               const btn = document.createElement('button');
@@ -1630,10 +1639,13 @@ details.rounded-md[open]>summary::after,#tz-ficha[open]>summary::after{transform
                 clearTimeout(timersPorFrase['s-' + cardEjIdx + '-' + fIdx]);
                 timersPorFrase['s-' + cardEjIdx + '-' + fIdx] = setTimeout(() => {
                   if (op === f.correcta) {
+                    pill.hidden = true;
                     btn.className = 'tz-opt tz-ok'; btn.textContent = op + ' ✓'; document.getElementById('tz-voz').textContent = 'Correcto: ' + op;
                     marcarCompletada(cardEjIdx, fIdx);
                   } else {
+                    intentosFallidos++;
                     btn.className = 'tz-opt tz-no'; btn.textContent = op + ' ✕'; document.getElementById('tz-voz').textContent = 'Incorrecto: ' + op;
+                    if (intentosFallidos >= 3) actualizarFeedbackPill(pill, false, 'Solución: ' + f.correcta);
                     registrarError(cardEjIdx + '-' + fIdx, cardEjIdx, fIdx, (cardEjIdx + 1) + ' · ' + ej.nombre, f.before + '___' + f.after, op, f.correcta);
                   }
                 }, 1000);
@@ -1666,19 +1678,26 @@ details.rounded-md[open]>summary::after,#tz-ficha[open]>summary::after{transform
             inp.addEventListener('focus', () => { lastActiveInput = inp; });
 
             const pill = crearFeedbackPill();
-            inp.addEventListener('input', () => {
-              clearTimeout(timersPorFrase['h-' + cardEjIdx + '-' + fIdx]);
+            let intentosFallidos = 0;
+            function evaluarHueco() {
               const val = normalizar(inp.value);
               if (!val) { pill.hidden = true; return; }
-              timersPorFrase['h-' + cardEjIdx + '-' + fIdx] = setTimeout(() => {
-                if (val === normalizar(f.correcta)) {
-                  actualizarFeedbackPill(pill, true, '✓ Correcto');
-                  marcarCompletada(cardEjIdx, fIdx);
-                } else {
-                  actualizarFeedbackPill(pill, false, 'Sigue intentando');
-                  registrarError(cardEjIdx + '-' + fIdx, cardEjIdx, fIdx, (cardEjIdx + 1) + ' · ' + ej.nombre, f.antes + '___' + f.despues, inp.value.trim() || '(sin respuesta)', f.correcta);
-                }
-              }, 1000);
+              if (val === normalizar(f.correcta)) {
+                actualizarFeedbackPill(pill, true, '✓ Correcto');
+                marcarCompletada(cardEjIdx, fIdx);
+              } else {
+                intentosFallidos++;
+                actualizarFeedbackPill(pill, false, intentosFallidos >= 3 ? 'Solución: ' + f.correcta : 'Sigue intentando');
+                registrarError(cardEjIdx + '-' + fIdx, cardEjIdx, fIdx, (cardEjIdx + 1) + ' · ' + ej.nombre, f.antes + '___' + f.despues, inp.value.trim() || '(sin respuesta)', f.correcta);
+              }
+            }
+            inp.addEventListener('input', () => { pill.hidden = true; });
+            inp.addEventListener('blur', (e) => {
+              if (e.relatedTarget && e.relatedTarget.closest('#tz-tildes')) return;
+              evaluarHueco();
+            });
+            inp.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter') { e.preventDefault(); inp.blur(); }
             });
 
             line.append(document.createTextNode(f.antes), inp, document.createTextNode(f.despues), pill);
@@ -1761,6 +1780,7 @@ details.rounded-md[open]>summary::after,#tz-ficha[open]>summary::after{transform
               });
             }
 
+            let intentosFallidos = 0;
             function evaluarOrden() {
               clearTimeout(timersPorFrase['o-' + cardEjIdx + '-' + fIdx]);
               if (elegidas.length < f.piezas.length) { pill.hidden = true; return; }
@@ -1770,7 +1790,8 @@ details.rounded-md[open]>summary::after,#tz-ficha[open]>summary::after{transform
                   actualizarFeedbackPill(pill, true, '✓ Orden correcto');
                   marcarCompletada(cardEjIdx, fIdx);
                 } else {
-                  actualizarFeedbackPill(pill, false, 'Revisa el orden');
+                  intentosFallidos++;
+                  actualizarFeedbackPill(pill, false, intentosFallidos >= 3 ? 'Solución: ' + f.correcta.split('|')[0] : 'Revisa el orden');
                   registrarError(cardEjIdx + '-' + fIdx, cardEjIdx, fIdx, (cardEjIdx + 1) + ' · ' + ej.nombre, f.piezas.join(' / '), elegidas.map((i) => f.piezas[i]).join(' '), f.correcta.split('|')[0]);
                 }
               }, 1000);
@@ -1806,17 +1827,20 @@ details.rounded-md[open]>summary::after,#tz-ficha[open]>summary::after{transform
             const colR = document.createElement('div');
             colR.className = 'flex flex-col gap-1.5';
 
-            const rightItems = bloque.pares.map((p) => p[1]).sort((a, b) => a.localeCompare(b));
-            let selLeft = null;
-            const matched = new Set();
+            const rightItems = bloque.pares
+              .map((p, idx) => ({ txt: p[1], origIdx: idx }))
+              .sort((a, b) => a.txt.localeCompare(b.txt));
+            let selLeftIdx = null;
+            const matchedLeft = new Set();
+            const matchedRight = new Set();
             const pill = crearFeedbackPill();
 
             function renderCols() {
               colL.innerHTML = '';
               colR.innerHTML = '';
-              bloque.pares.forEach(([lTxt]) => {
-                const done = matched.has(lTxt);
-                const active = selLeft === lTxt;
+              bloque.pares.forEach(([lTxt], lIdx) => {
+                const done = matchedLeft.has(lIdx);
+                const active = selLeftIdx === lIdx;
                 const b = document.createElement('button');
                 b.type = 'button';
                 b.disabled = done;
@@ -1826,29 +1850,29 @@ details.rounded-md[open]>summary::after,#tz-ficha[open]>summary::after{transform
                     ? 'px-3 py-2 rounded border-2 border-foco bg-beige text-tinta font-label text-label-sm text-left'
                     : 'px-3 py-2 rounded border border-borde bg-marfil text-tinta hover:bg-beige font-label text-label-sm text-left');
                 b.textContent = lTxt;
-                b.addEventListener('click', () => { selLeft = lTxt; pill.hidden = true; renderCols(); });
+                b.addEventListener('click', () => { selLeftIdx = lIdx; pill.hidden = true; renderCols(); });
                 colL.appendChild(b);
               });
 
-              rightItems.forEach((rTxt) => {
-                const pairForR = bloque.pares.find((p) => p[1] === rTxt);
-                const done = pairForR && matched.has(pairForR[0]);
+              rightItems.forEach((rObj, rIdx) => {
+                const done = matchedRight.has(rIdx);
                 const b = document.createElement('button');
                 b.type = 'button';
                 b.disabled = done;
                 b.className = done
                   ? 'px-3 py-2 rounded border border-acierto bg-acierto-fondo text-acierto-texto font-label text-label-sm text-left'
                   : 'px-3 py-2 rounded border border-borde bg-blanco text-tinta hover:bg-beige font-label text-label-sm text-left';
-                b.textContent = rTxt;
+                b.textContent = rObj.txt;
                 b.addEventListener('click', () => {
-                  if (!selLeft) return;
-                  const target = bloque.pares.find((p) => p[0] === selLeft);
-                  if (target && target[1] === rTxt) {
-                    matched.add(selLeft);
-                    selLeft = null;
+                  if (selLeftIdx === null) return;
+                  const target = bloque.pares[selLeftIdx];
+                  if (target && target[1] === rObj.txt) {
+                    matchedLeft.add(selLeftIdx);
+                    matchedRight.add(rIdx);
+                    selLeftIdx = null;
                     renderCols();
                     actualizarFeedbackPill(pill, true, '✓ Pareja correcta');
-                    if (matched.size === bloque.pares.length) {
+                    if (matchedLeft.size === bloque.pares.length) {
                       clearTimeout(timersPorFrase['p-' + cardEjIdx + '-' + fIdx]);
                       timersPorFrase['p-' + cardEjIdx + '-' + fIdx] = setTimeout(() => {
                         actualizarFeedbackPill(pill, true, '✓ Bloque completado');
@@ -2007,20 +2031,27 @@ details.rounded-md[open]>summary::after,#tz-ficha[open]>summary::after{transform
             inp.className = 'flex-1 min-w-[240px] px-3 py-1.5 rounded border border-borde bg-marfil font-body text-body-md text-tinta focus:outline-none focus:border-foco';
             inp.addEventListener('focus', () => { lastActiveInput = inp; });
             const pill = crearFeedbackPill();
+            let intentosFallidos = 0;
 
-            inp.addEventListener('input', () => {
-              clearTimeout(timersPorFrase['c-' + cardEjIdx + '-' + fIdx]);
+            function evaluarCorreccion() {
               const val = normalizar(inp.value);
               if (!val) { pill.hidden = true; return; }
-              timersPorFrase['c-' + cardEjIdx + '-' + fIdx] = setTimeout(() => {
-                if (val === normalizar(f.solucion)) {
-                  actualizarFeedbackPill(pill, true, '✓ Correcto');
-                  marcarCompletada(cardEjIdx, fIdx);
-                } else {
-                  actualizarFeedbackPill(pill, false, 'Revisa la corrección');
-                  registrarError(cardEjIdx + '-' + fIdx, cardEjIdx, fIdx, (cardEjIdx + 1) + ' · ' + ej.nombre, f.mala, inp.value.trim() || '(sin respuesta)', f.solucion);
-                }
-              }, 1000);
+              if (val === normalizar(f.solucion)) {
+                actualizarFeedbackPill(pill, true, '✓ Correcto');
+                marcarCompletada(cardEjIdx, fIdx);
+              } else {
+                intentosFallidos++;
+                actualizarFeedbackPill(pill, false, intentosFallidos >= 3 ? 'Solución: ' + f.solucion : 'Revisa la corrección');
+                registrarError(cardEjIdx + '-' + fIdx, cardEjIdx, fIdx, (cardEjIdx + 1) + ' · ' + ej.nombre, f.mala, inp.value.trim() || '(sin respuesta)', f.solucion);
+              }
+            }
+            inp.addEventListener('input', () => { pill.hidden = true; });
+            inp.addEventListener('blur', (e) => {
+              if (e.relatedTarget && e.relatedTarget.closest('#tz-tildes')) return;
+              evaluarCorreccion();
+            });
+            inp.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter') { e.preventDefault(); inp.blur(); }
             });
 
             inpRow.append(inp, pill);
@@ -2347,21 +2378,28 @@ details.rounded-md[open]>summary::after,#tz-ficha[open]>summary::after{transform
             inp.placeholder = 'Escribe tu respuesta según el texto...';
             inp.className = 'flex-1 min-w-[220px] px-3 py-1.5 rounded border border-borde bg-marfil font-body text-body-md text-tinta focus:outline-none focus:border-foco';
             const pill = crearFeedbackPill();
+            let intentosFallidos = 0;
 
-            inp.addEventListener('input', () => {
-              clearTimeout(timersPorFrase['lec-' + cardEjIdx + '-' + fIdx]);
+            function evaluarLectura() {
               const val = normalizar(inp.value);
               if (!val) { pill.hidden = true; return; }
-              timersPorFrase['lec-' + cardEjIdx + '-' + fIdx] = setTimeout(() => {
-                const ok = qItem.keywords.some((kw) => val.includes(normalizar(kw)));
-                if (ok) {
-                  actualizarFeedbackPill(pill, true, '✓ ' + qItem.a);
-                  marcarCompletada(cardEjIdx, fIdx);
-                } else {
-                  actualizarFeedbackPill(pill, false, 'Vuelve a mirar el texto');
-                  registrarError(cardEjIdx + '-' + fIdx, cardEjIdx, fIdx, (cardEjIdx + 1) + ' · ' + ej.nombre, qItem.q, inp.value.trim() || '(sin respuesta)', qItem.a);
-                }
-              }, 1000);
+              const ok = qItem.keywords.some((kw) => val.includes(normalizar(kw)));
+              if (ok) {
+                actualizarFeedbackPill(pill, true, '✓ ' + qItem.a);
+                marcarCompletada(cardEjIdx, fIdx);
+              } else {
+                intentosFallidos++;
+                actualizarFeedbackPill(pill, false, intentosFallidos >= 3 ? 'Solución: ' + qItem.a : 'Vuelve a mirar el texto');
+                registrarError(cardEjIdx + '-' + fIdx, cardEjIdx, fIdx, (cardEjIdx + 1) + ' · ' + ej.nombre, qItem.q, inp.value.trim() || '(sin respuesta)', qItem.a);
+              }
+            }
+            inp.addEventListener('input', () => { pill.hidden = true; });
+            inp.addEventListener('blur', (e) => {
+              if (e.relatedTarget && e.relatedTarget.closest('#tz-tildes')) return;
+              evaluarLectura();
+            });
+            inp.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter') { e.preventDefault(); inp.blur(); }
             });
 
             inpRow.append(inp, pill);
@@ -2509,13 +2547,12 @@ details.rounded-md[open]>summary::after,#tz-ficha[open]>summary::after{transform
             ta.className = 'w-full resize-none border-0 bg-transparent text-[18px] text-tinta focus:outline-none focus:ring-0 p-1';
 
             const pill = crearFeedbackPill();
-            ta.addEventListener('input', () => {
-              clearTimeout(timersPorFrase['rp-' + cardEjIdx + '-' + fIdx]);
+            ta.addEventListener('input', () => { pill.hidden = true; });
+            ta.addEventListener('blur', (e) => {
+              if (e.relatedTarget && e.relatedTarget.closest('#tz-tildes')) return;
               if (ta.value.trim().length < 8) { pill.hidden = true; return; }
-              timersPorFrase['rp-' + cardEjIdx + '-' + fIdx] = setTimeout(() => {
-                actualizarFeedbackPill(pill, true, '✓ Intervención guardada');
-                marcarCompletada(cardEjIdx, fIdx);
-              }, 1000);
+              actualizarFeedbackPill(pill, true, '✓ Intervención guardada');
+              marcarCompletada(cardEjIdx, fIdx);
             });
 
             replyCard.append(ta, pill);
@@ -2558,7 +2595,7 @@ details.rounded-md[open]>summary::after,#tz-ficha[open]>summary::after{transform
             ta.className = 'w-full px-3 py-2 rounded border border-borde bg-marfil font-body text-body-md text-tinta focus:outline-none focus:border-foco';
             const pill = crearFeedbackPill();
 
-            ta.addEventListener('input', () => {
+            function actualizarChipsEscritura() {
               const txt = normalizar(ta.value);
               let hits = 0;
               chipEls.forEach(({ kw, el }) => {
@@ -2568,16 +2605,22 @@ details.rounded-md[open]>summary::after,#tz-ficha[open]>summary::after{transform
                   ? 'px-2.5 py-0.5 rounded-full border border-acierto bg-acierto-fondo text-acierto-texto font-label text-label-sm'
                   : 'px-2.5 py-0.5 rounded-full border border-borde-suave bg-marfil text-tinta-suave font-label text-label-sm';
               });
-              clearTimeout(timersPorFrase['es-' + cardEjIdx + '-' + fIdx]);
+              return { txt, hits };
+            }
+            ta.addEventListener('input', () => {
+              actualizarChipsEscritura();
+              pill.hidden = true;
+            });
+            ta.addEventListener('blur', (e) => {
+              if (e.relatedTarget && e.relatedTarget.closest('#tz-tildes')) return;
+              const { txt, hits } = actualizarChipsEscritura();
               if (txt.length < 8) { pill.hidden = true; return; }
-              timersPorFrase['es-' + cardEjIdx + '-' + fIdx] = setTimeout(() => {
-                if (hits >= 1) {
-                  actualizarFeedbackPill(pill, true, '✓ Frase lista (' + hits + ' palabras clave)');
-                  marcarCompletada(cardEjIdx, fIdx);
-                } else {
-                  actualizarFeedbackPill(pill, false, 'Intenta incluir una palabra clave');
-                }
-              }, 1000);
+              if (hits >= 1) {
+                actualizarFeedbackPill(pill, true, '✓ Frase lista (' + hits + ' palabras clave)');
+                marcarCompletada(cardEjIdx, fIdx);
+              } else {
+                actualizarFeedbackPill(pill, false, 'Intenta incluir una palabra clave');
+              }
             });
 
             body.append(...[consP, consEnP, chipsWrap, ta, pill].filter(Boolean));
@@ -4028,4 +4071,109 @@ L.forEach(function(n){var t=n.nodeValue.replace(/\s+/g,' ').trim();if(t.length<3
 obs.observe(document.body,{childList:true,subtree:true,characterData:true})}
 new MutationObserver(run).observe(R,{attributes:true,attributeFilter:['data-apoyo']});
 setTimeout(run,500)})();</script>
+<script>(function(){
+var img=document.getElementById('tz-page-bg-img');
+if(!img)return;
+var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(rm){img.style.transform='translate3d(0,0,0) scale(1.65)';return;}
+var raf=0;
+function update(){
+  raf=0;
+  var max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+  var y=window.scrollY||document.documentElement.scrollTop||0;
+  var p=Math.min(1,Math.max(0,y/max));
+  var tx=(28-p*56).toFixed(3);
+  var ty=(8-p*16).toFixed(3);
+  img.style.transform='translate3d('+tx+'%,'+ty+'%,0) scale(1.65)';
+}
+function onScroll(){if(!raf)raf=requestAnimationFrame(update);}
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',onScroll,{passive:true});
+update();
+})();</script>
+<script id="tz-sound">(function(){
+var AC=window.AudioContext||window.webkitAudioContext;
+if(!AC)return;
+var ctx=null,last={};
+function isMuted(){try{return localStorage.getItem('trazo_sonido')==='off';}catch(e){return false;}}
+function ensureCtx(){
+  if(isMuted())return null;
+  if(!ctx){try{ctx=new AC();}catch(e){return null;}}
+  if(ctx.state==='suspended'){try{ctx.resume();}catch(e){}}
+  return ctx;
+}
+function okRate(k,ms){var now=performance.now();if(last[k]&&now-last[k]<(ms||60))return false;last[k]=now;return true;}
+function tone(opts){
+  var c=ensureCtx();if(!c)return;
+  var t=c.currentTime+(opts.delay||0);
+  var osc=c.createOscillator();
+  var flt=c.createBiquadFilter();
+  var g=c.createGain();
+  osc.type=opts.type||'sine';
+  osc.frequency.setValueAtTime(opts.f1,t);
+  if(opts.f2)osc.frequency.exponentialRampToValueAtTime(Math.max(20,opts.f2),t+opts.dur);
+  flt.type='lowpass';
+  flt.frequency.setValueAtTime(opts.cut||1800,t);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.linearRampToValueAtTime(opts.vol||0.025,t+0.006);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+opts.dur);
+  osc.connect(flt);flt.connect(g);g.connect(c.destination);
+  osc.start(t);osc.stop(t+opts.dur+0.015);
+}
+var sfx={
+  tap:function(){if(!okRate('tap',50))return;tone({f1:520,f2:240,dur:0.032,vol:0.02,cut:1500});},
+  select:function(){if(!okRate('sel',55))return;tone({f1:420,f2:560,dur:0.055,vol:0.022,cut:1700});},
+  send:function(){if(!okRate('send',80))return;tone({f1:360,f2:640,dur:0.07,vol:0.024,cut:1900});},
+  ok:function(){if(!okRate('ok',140))return;tone({f1:523.25,f2:523.25,dur:0.14,vol:0.026,cut:2000});tone({f1:659.25,f2:659.25,dur:0.22,vol:0.028,cut:2200,delay:0.075});},
+  no:function(){if(!okRate('no',140))return;tone({f1:220,f2:165,dur:0.11,vol:0.022,cut:900,type:'triangle'});}
+};
+window.__tzAudio=sfx;
+document.addEventListener('pointerdown',function(e){
+  var el=e.target&&e.target.closest('button,summary,[role="tab"],.flip-card');
+  if(!el||el.disabled)return;
+  if(el.classList.contains('tz-opt')){sfx.select();return;}
+  if(el.closest('#contenedor-ejercicios')&&el.classList.contains('bg-marfil')){sfx.send();return;}
+  sfx.tap();
+},{passive:true});
+var seen=new WeakMap();
+var mo=new MutationObserver(function(muts){
+  if(!ctx||isMuted())return;
+  for(var i=0;i<muts.length;i++){
+    var m=muts[i],t=m.target;
+    if(!t||t.nodeType!==1)continue;
+    if(m.attributeName==='class'){
+      var prev=seen.get(t)||'';
+      var cur=t.className||'';
+      if(cur!==prev){
+        seen.set(t,cur);
+        if(cur.indexOf('tz-ok')>-1&&prev.indexOf('tz-ok')===-1){sfx.ok();return;}
+        if(cur.indexOf('tz-no')>-1&&prev.indexOf('tz-no')===-1){sfx.no();return;}
+        if(cur.indexOf('bg-acierto-fondo')>-1&&prev.indexOf('bg-acierto-fondo')===-1){sfx.ok();return;}
+        if(cur.indexOf('bg-error-fondo')>-1&&prev.indexOf('bg-error-fondo')===-1){sfx.no();return;}
+      }
+    }
+  }
+});
+mo.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+var btnS=document.getElementById('ds-sonido');
+var svgOn='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+var svgOff='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+function syncSoundBtn(){
+  if(!btnS)return;
+  var on=!isMuted();
+  btnS.setAttribute('aria-pressed',on?'true':'false');
+  btnS.setAttribute('aria-label',on?'Desactivar efectos de sonido':'Activar efectos de sonido');
+  btnS.title=on?'Sonido activado':'Sonido desactivado';
+  btnS.innerHTML=on?svgOn:svgOff;
+}
+if(btnS){
+  syncSoundBtn();
+  btnS.addEventListener('click',function(){
+    var nextOn=isMuted();
+    try{localStorage.setItem('trazo_sonido',nextOn?'on':'off');}catch(e){}
+    syncSoundBtn();
+    if(nextOn)sfx.tap();
+  });
+}
+})();</script>
 </body></html>
