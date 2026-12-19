@@ -145,7 +145,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&amp;family=Outfit:wght@300..900&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;family=Capriola&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style data-stitch-css-vh="e465f3ceebc4ba7a===
+  <style data-stitch-css-vh="b570569d5c449bbe===
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
       display: inline-block;
       width: 1em;
@@ -176,6 +176,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .animate-pack-wobble { animation: packWobble 0.9s ease-in-out infinite; }
     .animate-pack-burst { animation: packOpenBurst 0.55s ease-out forwards; }
     .animate-card-pop { animation: cardPopIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* 3D Isometric Voxel Stage for Constructor de Frases 3D y 2D */
+    .stage-3d-viewport { perspective: 960px; user-select: none; }
+    .stage-3d-scene { position: relative; width: 320px; height: 260px; transform-style: preserve-3d; transition: transform 220ms cubic-bezier(0.2, 0, 0, 1); }
+    .stage-3d-floor {
+      position: absolute; left: 50%; top: 50%; width: 280px; height: 220px;
+      transform: translate(-50%, -50%) rotateX(90deg) translateZ(-74px);
+      background-image: linear-gradient(to right, rgba(24, 29, 26, 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(24, 29, 26, 0.14) 1px, transparent 1px);
+      background-size: 56px 56px; background-color: rgba(218, 229, 224, 0.45);
+      border: 2px solid #181D1A; border-radius: 14px;
+    }
+    .voxel-slot { position: absolute; left: 50%; top: 50%; width: 78px; height: 78px; transform-style: preserve-3d; cursor: pointer; }
+    .voxel-cube { position: relative; width: 78px; height: 78px; transform-style: preserve-3d; transition: transform 180ms cubic-bezier(0.2, 0, 0, 1); }
+    .voxel-slot:hover .voxel-cube { transform: translateY(-4px); }
+    .voxel-face {
+      position: absolute; width: 78px; height: 78px; border: 2px solid #181D1A; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; backface-visibility: visible;
+      box-sizing: border-box; padding: 6px; text-align: center;
+    }
+    .voxel-face-front  { transform: rotateY(0deg) translateZ(39px); }
+    .voxel-face-back   { transform: rotateY(180deg) translateZ(39px); }
+    .voxel-face-right  { transform: rotateY(90deg) translateZ(39px); filter: brightness(0.92); }
+    .voxel-face-left   { transform: rotateY(-90deg) translateZ(39px); filter: brightness(0.86); }
+    .voxel-face-top    { transform: rotateX(90deg) translateZ(39px); filter: brightness(1.08); }
+    .voxel-face-bottom { transform: rotateX(-90deg) translateZ(39px); filter: brightness(0.75); }
+    .voxel-empty .voxel-face { background-color: rgba(255, 255, 255, 0.45); border: 2px dashed #6F7975; }
+    .voxel-empty.voxel-next .voxel-face { background-color: rgba(255, 160, 56, 0.22); border: 2px dashed #005243; }
+    .cube-teal .voxel-face  { background-color: #1B6B5A; color: #FFFFFF; }
+    .cube-amber .voxel-face { background-color: #FFA038; color: #181D1A; }
+    .cube-terra .voxel-face { background-color: #8F4D40; color: #FFFFFF; }
+    .cube-mint .voxel-face  { background-color: #9EE9D3; color: #00382D; }
+    .cube-cream .voxel-face { background-color: #FFFFFF; color: #181D1A; }
+    @keyframes cubePop { 0% { transform: scale(0.92); } 55% { transform: scale(1.06); } 100% { transform: scale(1); } }
+    .cube-solved { animation: cubePop 220ms cubic-bezier(0.2, 0, 0, 1); }
 
 #eq-root{
   --paper:#FAF3E7; --paper-2:#F1E6D2;
@@ -1039,6 +1073,40 @@ input[type=range]{
     .animate-pack-wobble { animation: packWobble 0.9s ease-in-out infinite; }
     .animate-pack-burst { animation: packOpenBurst 0.55s ease-out forwards; }
     .animate-card-pop { animation: cardPopIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* 3D Isometric Voxel Stage for Constructor de Frases 3D y 2D */
+    .stage-3d-viewport { perspective: 960px; user-select: none; }
+    .stage-3d-scene { position: relative; width: 320px; height: 260px; transform-style: preserve-3d; transition: transform 220ms cubic-bezier(0.2, 0, 0, 1); }
+    .stage-3d-floor {
+      position: absolute; left: 50%; top: 50%; width: 280px; height: 220px;
+      transform: translate(-50%, -50%) rotateX(90deg) translateZ(-74px);
+      background-image: linear-gradient(to right, rgba(24, 29, 26, 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(24, 29, 26, 0.14) 1px, transparent 1px);
+      background-size: 56px 56px; background-color: rgba(218, 229, 224, 0.45);
+      border: 2px solid #181D1A; border-radius: 14px;
+    }
+    .voxel-slot { position: absolute; left: 50%; top: 50%; width: 78px; height: 78px; transform-style: preserve-3d; cursor: pointer; }
+    .voxel-cube { position: relative; width: 78px; height: 78px; transform-style: preserve-3d; transition: transform 180ms cubic-bezier(0.2, 0, 0, 1); }
+    .voxel-slot:hover .voxel-cube { transform: translateY(-4px); }
+    .voxel-face {
+      position: absolute; width: 78px; height: 78px; border: 2px solid #181D1A; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; backface-visibility: visible;
+      box-sizing: border-box; padding: 6px; text-align: center;
+    }
+    .voxel-face-front  { transform: rotateY(0deg) translateZ(39px); }
+    .voxel-face-back   { transform: rotateY(180deg) translateZ(39px); }
+    .voxel-face-right  { transform: rotateY(90deg) translateZ(39px); filter: brightness(0.92); }
+    .voxel-face-left   { transform: rotateY(-90deg) translateZ(39px); filter: brightness(0.86); }
+    .voxel-face-top    { transform: rotateX(90deg) translateZ(39px); filter: brightness(1.08); }
+    .voxel-face-bottom { transform: rotateX(-90deg) translateZ(39px); filter: brightness(0.75); }
+    .voxel-empty .voxel-face { background-color: rgba(255, 255, 255, 0.45); border: 2px dashed #6F7975; }
+    .voxel-empty.voxel-next .voxel-face { background-color: rgba(255, 160, 56, 0.22); border: 2px dashed #005243; }
+    .cube-teal .voxel-face  { background-color: #1B6B5A; color: #FFFFFF; }
+    .cube-amber .voxel-face { background-color: #FFA038; color: #181D1A; }
+    .cube-terra .voxel-face { background-color: #8F4D40; color: #FFFFFF; }
+    .cube-mint .voxel-face  { background-color: #9EE9D3; color: #00382D; }
+    .cube-cream .voxel-face { background-color: #FFFFFF; color: #181D1A; }
+    @keyframes cubePop { 0% { transform: scale(0.92); } 55% { transform: scale(1.06); } 100% { transform: scale(1); } }
+    .cube-solved { animation: cubePop 220ms cubic-bezier(0.2, 0, 0, 1); }
 
 #eq-root{
   --paper:#FAF3E7; --paper-2:#F1E6D2;
@@ -1967,6 +2035,27 @@ input[type=range]{
         <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Toca un bioma para craftear</span>
       </div>
 
+      <!-- Featured Exercise Card: Constructor de Frases 3D y 2D -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest text-light-on-surface border-2 border-b-4 border-light-on-surface p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-14 h-14 rounded-md bg-light-secondary-container text-light-on-secondary-container border-2 border-light-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">deployed_code</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container border border-light-on-surface">Nuevo · 3D + 2D</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Español A0 · 4 Retos</span>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Constructor de Frases con Cubos 3D y 2D</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Ordena cubos de palabras para formar frases en español y arma figuras en 3D o 2D.</p>
+          </div>
+        </div>
+        <button id="open-cube-puzzle-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary border-2 border-b-4 border-light-on-surface font-label text-label-lg hover:bg-light-primary-container active:translate-y-0.5 active:border-b-2 transition-transform duration-block-press ease-block-press shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">view_in_ar</span>
+          <span data-design-text-token="label-lg">Abrir rompecabezas 3D/2D</span>
+        </button>
+      </article>
+
       <div id="classes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
         <!-- Populated cleanly with static cards so initial render is complete -->
 
@@ -2164,6 +2253,130 @@ input[type=range]{
 
       </div>
     </main>
+
+    <!-- In-Page 3D & 2D Word-Cube Sentence Puzzle View -->
+    <section id="cube-puzzle-view" hidden aria-labelledby="cube-heading" class="flex-1 flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md bg-light-surface-container-lowest border-2 border-b-4 border-light-on-surface rounded-lg p-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <button id="cube-back-to-hub-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border-2 border-b-4 border-light-on-surface font-label text-label-md transition-transform duration-block-press ease-block-press hover:bg-light-surface-variant active:translate-y-0.5 active:border-b-2">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Volver a Villa Hola</span>
+          </button>
+          <div>
+            <span id="cube-level-badge" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Reto 1 de 4 · Figura: Casa</span>
+            <h2 id="cube-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Constructor de Frases 3D y 2D</h2>
+          </div>
+        </div>
+        <span id="cube-progress-pill" data-design-text-token="mono-md" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container border-2 border-light-on-surface font-mono text-mono-md tabular-nums">1 / 4 Retos</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left: Prompt & Word Cube Bank -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <article class="rounded-lg bg-light-surface-container-lowest text-light-on-surface border-2 border-b-4 border-light-on-surface p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Significado (A0):</span>
+                <p id="cube-prompt-meaning" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">&#34;I have a red cat.&#34;</p>
+              </div>
+              <button id="cube-speak-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container border-2 border-b-4 border-light-on-surface font-label text-label-md hover:bg-light-secondary hover:text-light-on-secondary active:translate-y-0.5 active:border-b-2 transition-transform duration-block-press shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+                <span data-design-text-token="label-md">Escuchar</span>
+              </button>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Toca los cubos en orden para formar la frase y completar la figura en 3D o 2D.</p>
+          </article>
+
+          <article class="rounded-lg bg-light-surface-container-lowest text-light-on-surface border-2 border-b-4 border-light-on-surface p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Banco de cubos</h3>
+              <span id="cube-bank-count" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">5 disponibles</span>
+            </header>
+            <div id="cube-word-bank" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-md min-h-28"></div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Toca un cubo colocado en la figura para devolverlo aquí.</p>
+          </article>
+        </div>
+
+        <!-- Right: 3D & 2D Puzzle Stage -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <article class="rounded-lg bg-light-surface-container-lowest text-light-on-surface border-2 border-b-4 border-light-on-surface p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 id="cube-figure-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Figura: Casa</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Cambia entre 3D y 2D en cualquier momento</p>
+              </div>
+              <div role="tablist" aria-label="Vista del rompecabezas" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-md bg-light-surface-container border-2 border-light-on-surface">
+                <button role="tab" id="cube-tab-3d" aria-selected="true" aria-controls="cube-panel-3d" tabindex="0" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_in_ar</span>
+                  <span data-design-text-token="label-md">Vista 3D</span>
+                </button>
+                <button role="tab" id="cube-tab-2d" aria-selected="false" aria-controls="cube-panel-2d" tabindex="-1" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+                  <span data-design-text-token="label-md">Vista 2D</span>
+                </button>
+              </div>
+            </header>
+
+            <div class="rounded-md bg-light-surface-container-low border-2 border-light-on-surface p-gutter-md flex flex-col gap-gutter-md">
+              <div role="tabpanel" id="cube-panel-3d" aria-labelledby="cube-tab-3d" tabindex="0" class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Arrastra o usa los botones para girar la figura 3D</span>
+                  <div class="flex items-center gap-gutter-xs">
+                    <button id="cube-rotate-left" type="button" aria-label="Girar a la izquierda" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface-container-lowest text-light-on-surface border-2 border-b-4 border-light-on-surface hover:bg-light-surface-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">rotate_left</span></button>
+                    <button id="cube-rotate-reset" type="button" aria-label="Centrar vista 3D" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface-container-lowest text-light-on-surface border-2 border-b-4 border-light-on-surface hover:bg-light-surface-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">center_focus_strong</span></button>
+                    <button id="cube-rotate-right" type="button" aria-label="Girar a la derecha" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface-container-lowest text-light-on-surface border-2 border-b-4 border-light-on-surface hover:bg-light-surface-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">rotate_right</span></button>
+                  </div>
+                </div>
+                <div id="cube-stage-3d-viewport" class="stage-3d-viewport w-full h-72 flex items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing rounded-sm bg-light-surface">
+                  <div id="cube-stage-3d-scene" class="stage-3d-scene"><div class="stage-3d-floor"></div></div>
+                </div>
+              </div>
+
+              <div role="tabpanel" id="cube-panel-2d" aria-labelledby="cube-tab-2d" tabindex="0" hidden class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Plano 2D del rompecabezas</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Orden 1 → N</span>
+                </div>
+                <div id="cube-stage-2d-grid" class="w-full min-h-72 rounded-sm bg-light-surface p-gutter-lg flex items-center justify-center"></div>
+              </div>
+
+              <div class="rounded-md bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tu frase construida:</span>
+                <div id="cube-sentence-strip" class="flex flex-wrap items-center gap-gutter-sm min-h-10"></div>
+              </div>
+
+              <div id="cube-feedback-banner" role="status" hidden class="rounded-md border-2 border-light-on-surface px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+                <span id="cube-feedback-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+                <p id="cube-feedback-text" data-design-text-token="body-md" class="font-body text-body-md"></p>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button id="cube-reset-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest text-light-on-surface border-2 border-b-4 border-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low active:translate-y-0.5 active:border-b-2 transition-transform duration-block-press">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                  <span data-design-text-token="label-lg">Reiniciar</span>
+                </button>
+                <button id="cube-hint-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest text-light-on-surface border-2 border-b-4 border-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low active:translate-y-0.5 active:border-b-2 transition-transform duration-block-press">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">lightbulb</span>
+                  <span data-design-text-token="label-lg">Pista</span>
+                </button>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button id="cube-check-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary border-2 border-b-4 border-light-on-surface font-label text-label-lg hover:bg-light-primary-container active:translate-y-0.5 active:border-b-2 transition-transform duration-block-press disabled:opacity-50 disabled:cursor-not-allowed">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-lg">Comprobar frase</span>
+                </button>
+                <button id="cube-next-btn" type="button" hidden class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container border-2 border-b-4 border-light-on-surface font-label text-label-lg hover:bg-light-secondary hover:text-light-on-secondary active:translate-y-0.5 active:border-b-2 transition-transform duration-block-press">
+                  <span data-design-text-token="label-lg">Siguiente reto</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <!-- In-Page Class Workshop View (opened when clicking any unlocked class 01-07) -->
     <section id="class-workshop-view" hidden aria-labelledby="ws-heading" class="flex-1 flex flex-col gap-gutter-lg">
@@ -2594,9 +2807,12 @@ input[type=range]{
         wsView.hidden = view !== "workshop";
         builderView.hidden = view !== "builder";
         if (stickersView) stickersView.hidden = view !== "stickers";
+        const cubePuzzleView = document.getElementById("cube-puzzle-view");
+        if (cubePuzzleView) cubePuzzleView.hidden = view !== "cube";
       }
 
       window.eqAddXp = (n) => { addXp(n); };
+      window.eqAddCoins = (n) => { addCoins(n); };
       window.eqLevelDone = (clsIdx, coinsEarned) => {
         addCoins(coinsEarned);
         const reward = rewardBlocks[clsIdx];
@@ -9554,4 +9770,463 @@ window.eqResetSound = () => { Snd.ensure(); };
   </script>
 
 
+  <script>
+    (function () {
+      const openBtn = document.getElementById("open-cube-puzzle-btn");
+      const backBtn = document.getElementById("cube-back-to-hub-btn");
+      const cubeView = document.getElementById("cube-puzzle-view");
+      if (!openBtn || !cubeView) return;
+
+      const hubBanner = document.getElementById("hub-banner");
+      const hubClasses = document.getElementById("hub-classes");
+      const wsView = document.getElementById("class-workshop-view");
+      const builderView = document.getElementById("builder-view");
+      const stickersView = document.getElementById("stickers-view");
+
+      const levelBadge = document.getElementById("cube-level-badge");
+      const progressPill = document.getElementById("cube-progress-pill");
+      const promptMeaning = document.getElementById("cube-prompt-meaning");
+      const speakBtn = document.getElementById("cube-speak-btn");
+      const bankCount = document.getElementById("cube-bank-count");
+      const wordBank = document.getElementById("cube-word-bank");
+      const figureTitle = document.getElementById("cube-figure-title");
+      const tab3d = document.getElementById("cube-tab-3d");
+      const tab2d = document.getElementById("cube-tab-2d");
+      const panel3d = document.getElementById("cube-panel-3d");
+      const panel2d = document.getElementById("cube-panel-2d");
+      const viewport3d = document.getElementById("cube-stage-3d-viewport");
+      const scene3d = document.getElementById("cube-stage-3d-scene");
+      const rotLeftBtn = document.getElementById("cube-rotate-left");
+      const rotRightBtn = document.getElementById("cube-rotate-right");
+      const rotResetBtn = document.getElementById("cube-rotate-reset");
+      const grid2d = document.getElementById("cube-stage-2d-grid");
+      const sentenceStrip = document.getElementById("cube-sentence-strip");
+      const feedbackBanner = document.getElementById("cube-feedback-banner");
+      const feedbackIcon = document.getElementById("cube-feedback-icon");
+      const feedbackText = document.getElementById("cube-feedback-text");
+      const resetBtn = document.getElementById("cube-reset-btn");
+      const hintBtn = document.getElementById("cube-hint-btn");
+      const checkBtn = document.getElementById("cube-check-btn");
+      const nextBtn = document.getElementById("cube-next-btn");
+
+      const CUBE_CHALLENGES = [
+        {
+          id: "casa",
+          figure: "Casa",
+          meaning: '"I have a red cat."',
+          words: ["Yo", "tengo", "un", "gato", "rojo"],
+          colors: ["cube-teal", "cube-amber", "cube-cream", "cube-mint", "cube-terra"],
+          // x, y (up), z in grid units + 2D col/row
+          slots: [
+            { x: -1, y: 0, z: 0, col: 1, row: 2 },
+            { x: 0, y: 0, z: 0, col: 2, row: 2 },
+            { x: 1, y: 0, z: 0, col: 3, row: 2 },
+            { x: -0.5, y: 1, z: 0, col: 1, row: 1 },
+            { x: 0.5, y: 1, z: 0, col: 2, row: 1 }
+          ],
+          cols2d: 3,
+          rows2d: 2
+        },
+        {
+          id: "torre",
+          figure: "Torre",
+          meaning: '"The blue house is big."',
+          words: ["La", "casa", "azul", "es", "grande"],
+          colors: ["cube-cream", "cube-terra", "cube-teal", "cube-amber", "cube-mint"],
+          slots: [
+            { x: 0, y: 0, z: 0, col: 2, row: 5 },
+            { x: 0, y: 1, z: 0, col: 2, row: 4 },
+            { x: 0, y: 2, z: 0, col: 2, row: 3 },
+            { x: 0, y: 3, z: 0, col: 2, row: 2 },
+            { x: 0, y: 4, z: 0, col: 2, row: 1 }
+          ],
+          cols2d: 3,
+          rows2d: 5
+        },
+        {
+          id: "puente",
+          figure: "Puente",
+          meaning: '"My dog drinks cold water."',
+          words: ["Mi", "perro", "bebe", "agua", "fría"],
+          colors: ["cube-amber", "cube-terra", "cube-teal", "cube-mint", "cube-cream"],
+          slots: [
+            { x: -1.5, y: 0, z: 0, col: 1, row: 2 },
+            { x: -1.5, y: 1, z: 0, col: 1, row: 1 },
+            { x: 0, y: 1, z: 0, col: 2, row: 1 },
+            { x: 1.5, y: 1, z: 0, col: 3, row: 1 },
+            { x: 1.5, y: 0, z: 0, col: 3, row: 2 }
+          ],
+          cols2d: 3,
+          rows2d: 2
+        },
+        {
+          id: "piramide",
+          figure: "Pirámide",
+          meaning: '"We live in a sunny town."',
+          words: ["Vivimos", "en", "un", "pueblo", "alegre", "hoy"],
+          colors: ["cube-teal", "cube-cream", "cube-amber", "cube-terra", "cube-mint", "cube-amber"],
+          slots: [
+            { x: -1, y: 0, z: 0, col: 1, row: 3 },
+            { x: 0, y: 0, z: 0, col: 2, row: 3 },
+            { x: 1, y: 0, z: 0, col: 3, row: 3 },
+            { x: -0.5, y: 1, z: 0, col: 1, row: 2 },
+            { x: 0.5, y: 1, z: 0, col: 2, row: 2 },
+            { x: 0, y: 2, z: 0, col: 2, row: 1 }
+          ],
+          cols2d: 3,
+          rows2d: 3
+        }
+      ];
+
+      let challengeIdx = 0;
+      let bankItems = []; // { word, color, used }
+      let placedSlots = []; // array of bankItem index or null
+      let solvedChallenges = {};
+      let rotX = -18;
+      let rotY = 26;
+      let dragging = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      function speakEs(text) {
+        if (typeof window !== "undefined" && "speechSynthesis" in window) {
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = "es-ES";
+            u.rate = 0.88;
+            window.speechSynthesis.speak(u);
+          } catch (e) {}
+        }
+      }
+
+      function shuffleIndices(n) {
+        const arr = Array.from({ length: n }, (_, i) => i);
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+        return arr;
+      }
+
+      function applySceneTransform() {
+        if (scene3d) {
+          scene3d.style.transform = "rotateX(" + rotX + "deg) rotateY(" + rotY + "deg)";
+        }
+      }
+
+      function showFeedback(ok, msg) {
+        if (!feedbackBanner) return;
+        feedbackBanner.hidden = false;
+        feedbackBanner.className = ok
+          ? "rounded-md border-2 border-light-on-surface px-gutter-md py-gutter-sm flex items-center gap-gutter-sm bg-light-primary-container text-light-on-primary-container"
+          : "rounded-md border-2 border-light-on-surface px-gutter-md py-gutter-sm flex items-center gap-gutter-sm bg-light-error-container text-light-on-error-container";
+        if (feedbackIcon) feedbackIcon.textContent = ok ? "check_circle" : "error";
+        if (feedbackText) feedbackText.textContent = msg;
+      }
+
+      function hideFeedback() {
+        if (feedbackBanner) feedbackBanner.hidden = true;
+      }
+
+      function loadChallenge(idx) {
+        challengeIdx = idx % CUBE_CHALLENGES.length;
+        const ch = CUBE_CHALLENGES[challengeIdx];
+        const order = shuffleIndices(ch.words.length);
+        bankItems = order.map((origIdx) => ({
+          word: ch.words[origIdx],
+          color: ch.colors[origIdx % ch.colors.length],
+          used: false
+        }));
+        placedSlots = new Array(ch.slots.length).fill(null);
+        hideFeedback();
+        if (nextBtn) nextBtn.hidden = true;
+        if (checkBtn) checkBtn.disabled = false;
+        if (levelBadge) levelBadge.textContent = "Reto " + (challengeIdx + 1) + " de " + CUBE_CHALLENGES.length + " · Figura: " + ch.figure;
+        if (progressPill) progressPill.textContent = (challengeIdx + 1) + " / " + CUBE_CHALLENGES.length + " Retos";
+        if (promptMeaning) promptMeaning.textContent = ch.meaning;
+        if (figureTitle) figureTitle.textContent = "Figura: " + ch.figure;
+        renderAll();
+      }
+
+      function renderBank() {
+        if (!wordBank) return;
+        wordBank.innerHTML = "";
+        let avail = 0;
+        bankItems.forEach((item, idx) => {
+          if (!item.used) avail++;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.disabled = item.used;
+          const colorMap = {
+            "cube-teal": "bg-light-primary text-light-on-primary",
+            "cube-amber": "bg-light-secondary-container text-light-on-secondary-container",
+            "cube-terra": "bg-light-tertiary-container text-light-on-primary",
+            "cube-mint": "bg-light-primary-container text-light-on-primary-container",
+            "cube-cream": "bg-light-surface-container-lowest text-light-on-surface"
+          };
+          const paletteCls = colorMap[item.color] || "bg-light-surface-container-lowest text-light-on-surface";
+          btn.className = "px-gutter-md py-gutter-sm rounded-md border-2 border-b-4 border-light-on-surface font-title text-title-md transition-transform duration-block-press ease-block-press " +
+            (item.used ? "opacity-30 cursor-not-allowed bg-light-surface-container text-light-outline" : paletteCls + " hover:-translate-y-0.5 active:translate-y-0.5 active:border-b-2");
+          btn.textContent = item.word;
+          btn.onclick = () => placeWord(idx);
+          wordBank.appendChild(btn);
+        });
+        if (bankCount) bankCount.textContent = avail + " disponibles";
+      }
+
+      function renderStrip() {
+        if (!sentenceStrip) return;
+        sentenceStrip.innerHTML = "";
+        const ch = CUBE_CHALLENGES[challengeIdx];
+        placedSlots.forEach((bankIdx, slotIdx) => {
+          const slotEl = document.createElement("button");
+          slotEl.type = "button";
+          if (bankIdx === null) {
+            slotEl.className = "px-gutter-md py-gutter-xs rounded-sm border-2 border-dashed border-light-outline bg-light-surface-container-low text-light-outline font-mono text-mono-md";
+            slotEl.textContent = String(slotIdx + 1);
+            slotEl.disabled = true;
+          } else {
+            const item = bankItems[bankIdx];
+            slotEl.className = "px-gutter-md py-gutter-xs rounded-sm border-2 border-b-4 border-light-on-surface bg-light-primary-container text-light-on-primary-container font-title text-title-md hover:opacity-90";
+            slotEl.textContent = item.word;
+            slotEl.title = "Devolver cubo al banco";
+            slotEl.onclick = () => removeSlot(slotIdx);
+          }
+          sentenceStrip.appendChild(slotEl);
+        });
+        if (checkBtn) {
+          checkBtn.disabled = placedSlots.some((v) => v === null);
+        }
+      }
+
+      function render3d() {
+        if (!scene3d) return;
+        const floor = scene3d.querySelector(".stage-3d-floor");
+        scene3d.innerHTML = "";
+        if (floor) scene3d.appendChild(floor);
+
+        const ch = CUBE_CHALLENGES[challengeIdx];
+        const nextEmpty = placedSlots.indexOf(null);
+        const step = 84;
+        const baseOffsetY = ch.id === "torre" ? 80 : 30;
+
+        ch.slots.forEach((slot, slotIdx) => {
+          const bankIdx = placedSlots[slotIdx];
+          const isPlaced = bankIdx !== null;
+          const item = isPlaced ? bankItems[bankIdx] : null;
+
+          const wrapper = document.createElement("button");
+          wrapper.type = "button";
+          wrapper.className = "voxel-slot " + (isPlaced ? item.color : "voxel-empty" + (slotIdx === nextEmpty ? " voxel-next" : ""));
+          wrapper.setAttribute("aria-label", isPlaced ? "Quitar palabra " + item.word : "Espacio " + (slotIdx + 1));
+
+          const tx = slot.x * step - 39;
+          const ty = baseOffsetY - slot.y * step - 39;
+          const tz = slot.z * step;
+          wrapper.style.transform = "translate3d(" + tx + "px, " + ty + "px, " + tz + "px)";
+
+          const cube = document.createElement("div");
+          cube.className = "voxel-cube" + (isPlaced ? " cube-solved" : "");
+
+          const labelText = isPlaced ? item.word : String(slotIdx + 1);
+          ["front", "back", "right", "left", "top", "bottom"].forEach((faceName) => {
+            const face = document.createElement("div");
+            face.className = "voxel-face voxel-face-" + faceName + " font-title text-title-md";
+            if (faceName === "front" || faceName === "back" || faceName === "top") {
+              face.textContent = labelText;
+            }
+            cube.appendChild(face);
+          });
+
+          wrapper.appendChild(cube);
+          if (isPlaced) {
+            wrapper.onclick = () => removeSlot(slotIdx);
+          }
+          scene3d.appendChild(wrapper);
+        });
+        applySceneTransform();
+      }
+
+      function render2d() {
+        if (!grid2d) return;
+        const ch = CUBE_CHALLENGES[challengeIdx];
+        const nextEmpty = placedSlots.indexOf(null);
+
+        const board = document.createElement("div");
+        board.className = "grid gap-gutter-md";
+        board.style.gridTemplateColumns = "repeat(" + ch.cols2d + ", minmax(84px, 110px))";
+
+        ch.slots.forEach((slot, slotIdx) => {
+          const bankIdx = placedSlots[slotIdx];
+          const isPlaced = bankIdx !== null;
+          const item = isPlaced ? bankItems[bankIdx] : null;
+
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.style.gridColumn = String(slot.col);
+          cell.style.gridRow = String(slot.row);
+
+          if (isPlaced) {
+            cell.className = "h-20 rounded-md border-2 border-b-4 border-light-on-surface bg-light-primary text-light-on-primary font-title text-title-md flex flex-col items-center justify-center gap-gutter-xs shadow-none hover:bg-light-primary-container";
+            cell.innerHTML = '<span class="font-mono text-label-sm opacity-80">' + (slotIdx + 1) + '</span><span>' + item.word + '</span>';
+            cell.onclick = () => removeSlot(slotIdx);
+          } else {
+            const isNext = slotIdx === nextEmpty;
+            cell.className = "h-20 rounded-md border-2 border-dashed flex flex-col items-center justify-center font-mono text-mono-md " +
+              (isNext ? "border-light-primary bg-light-secondary-container/25 text-light-primary" : "border-light-outline bg-light-surface-container-low text-light-outline");
+            cell.textContent = String(slotIdx + 1);
+            cell.disabled = true;
+          }
+          board.appendChild(cell);
+        });
+
+        grid2d.innerHTML = "";
+        grid2d.appendChild(board);
+      }
+
+      function renderAll() {
+        renderBank();
+        renderStrip();
+        render3d();
+        render2d();
+      }
+
+      function placeWord(bankIdx) {
+        if (bankItems[bankIdx].used) return;
+        const nextEmpty = placedSlots.indexOf(null);
+        if (nextEmpty === -1) return;
+        bankItems[bankIdx].used = true;
+        placedSlots[nextEmpty] = bankIdx;
+        hideFeedback();
+        speakEs(bankItems[bankIdx].word);
+        renderAll();
+      }
+
+      function removeSlot(slotIdx) {
+        const bankIdx = placedSlots[slotIdx];
+        if (bankIdx === null) return;
+        bankItems[bankIdx].used = false;
+        placedSlots[slotIdx] = null;
+        hideFeedback();
+        if (nextBtn) nextBtn.hidden = true;
+        renderAll();
+      }
+
+      function checkSentence() {
+        const ch = CUBE_CHALLENGES[challengeIdx];
+        if (placedSlots.some((v) => v === null)) return;
+        const built = placedSlots.map((idx) => bankItems[idx].word);
+        const isCorrect = built.every((w, i) => w === ch.words[i]);
+        const fullSentence = ch.words.join(" ");
+
+        if (isCorrect) {
+          speakEs(fullSentence);
+          if (!solvedChallenges[ch.id]) {
+            solvedChallenges[ch.id] = true;
+            if (window.eqAddXp) window.eqAddXp(25);
+            if (window.eqAddCoins) window.eqAddCoins(10);
+            showFeedback(true, "¡Perfecto! \"" + fullSentence + "\" (+25 XP, +10 Coins)");
+          } else {
+            showFeedback(true, "¡Muy bien! \"" + fullSentence + "\" completada.");
+          }
+          if (nextBtn) nextBtn.hidden = false;
+        } else {
+          showFeedback(false, "Casi… revisa el orden de los cubos y vuelve a intentarlo.");
+        }
+      }
+
+      function giveHint() {
+        const ch = CUBE_CHALLENGES[challengeIdx];
+        const nextEmpty = placedSlots.indexOf(null);
+        if (nextEmpty === -1) {
+          showFeedback(false, "Quita un cubo si quieres cambiar el orden de la frase.");
+          return;
+        }
+        const targetWord = ch.words[nextEmpty];
+        const foundIdx = bankItems.findIndex((item) => !item.used && item.word === targetWord);
+        if (foundIdx !== -1) {
+          placeWord(foundIdx);
+        }
+      }
+
+      function switchTab(mode) {
+        const is3d = mode === "3d";
+        if (tab3d) {
+          tab3d.setAttribute("aria-selected", is3d ? "true" : "false");
+          tab3d.tabIndex = is3d ? 0 : -1;
+          tab3d.className = is3d
+            ? "inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-md"
+            : "inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md";
+        }
+        if (tab2d) {
+          tab2d.setAttribute("aria-selected", !is3d ? "true" : "false");
+          tab2d.tabIndex = !is3d ? 0 : -1;
+          tab2d.className = !is3d
+            ? "inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-md"
+            : "inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md";
+        }
+        if (panel3d) panel3d.hidden = !is3d;
+        if (panel2d) panel2d.hidden = is3d;
+      }
+
+      openBtn.addEventListener("click", () => {
+        if (hubBanner) hubBanner.hidden = true;
+        if (hubClasses) hubClasses.hidden = true;
+        if (wsView) wsView.hidden = true;
+        if (builderView) builderView.hidden = true;
+        if (stickersView) stickersView.hidden = true;
+        cubeView.hidden = false;
+        loadChallenge(challengeIdx);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      if (backBtn) {
+        backBtn.addEventListener("click", () => {
+          if (window.eqBackToHub) {
+            window.eqBackToHub();
+          } else {
+            cubeView.hidden = true;
+            if (hubBanner) hubBanner.hidden = false;
+            if (hubClasses) hubClasses.hidden = false;
+          }
+        });
+      }
+
+      if (speakBtn) speakBtn.addEventListener("click", () => speakEs(CUBE_CHALLENGES[challengeIdx].words.join(" ")));
+      if (resetBtn) resetBtn.addEventListener("click", () => loadChallenge(challengeIdx));
+      if (hintBtn) hintBtn.addEventListener("click", giveHint);
+      if (checkBtn) checkBtn.addEventListener("click", checkSentence);
+      if (nextBtn) nextBtn.addEventListener("click", () => loadChallenge(challengeIdx + 1));
+
+      if (tab3d) tab3d.addEventListener("click", () => switchTab("3d"));
+      if (tab2d) tab2d.addEventListener("click", () => switchTab("2d"));
+
+      if (rotLeftBtn) rotLeftBtn.addEventListener("click", () => { rotY -= 25; applySceneTransform(); });
+      if (rotRightBtn) rotRightBtn.addEventListener("click", () => { rotY += 25; applySceneTransform(); });
+      if (rotResetBtn) rotResetBtn.addEventListener("click", () => { rotX = -18; rotY = 26; applySceneTransform(); });
+
+      if (viewport3d) {
+        viewport3d.addEventListener("pointerdown", (e) => {
+          if (e.target.closest("button")) return;
+          dragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+        });
+        window.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          rotY += dx * 0.45;
+          rotX = Math.max(-55, Math.min(20, rotX - dy * 0.35));
+          applySceneTransform();
+        });
+        window.addEventListener("pointerup", () => { dragging = false; });
+      }
+    })();
+  </script>
 </body></html>
