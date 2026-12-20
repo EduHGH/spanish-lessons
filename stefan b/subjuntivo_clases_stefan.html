@@ -4382,42 +4382,42 @@ const interfCard = document.createElement('div');
         const completadas = getCompletadas();
         menuClaseEl.innerHTML = '';
 
-        const inicioMenuBtn = document.createElement('button');
-        inicioMenuBtn.type = 'button';
-        inicioMenuBtn.setAttribute('role', 'menuitem');
-        inicioMenuBtn.className = 'w-full px-2.5 py-2 rounded bg-melocoton/60 hover:bg-melocoton text-tinta font-label text-label-sm font-semibold flex items-center justify-between gap-2 text-left mb-1';
-        inicioMenuBtn.innerHTML = '<span>Portada del hub (Inicio)</span><span class="font-mono text-mono-sm text-tinta-suave">' + ALL_CLASSES.length + ' clases</span>';
-        inicioMenuBtn.addEventListener('click', () => { cerrarMenuClase(); volverAInicio(); });
-        menuClaseEl.appendChild(inicioMenuBtn);
+        if (vistaActual === 'inicio') {
+          const inicioMenuBtn = document.createElement('button');
+          inicioMenuBtn.type = 'button';
+          inicioMenuBtn.setAttribute('role', 'menuitem');
+          inicioMenuBtn.className = 'w-full px-2.5 py-2 rounded bg-melocoton/60 hover:bg-melocoton text-tinta font-label text-label-sm font-semibold flex items-center justify-between gap-2 text-left mb-1';
+          inicioMenuBtn.innerHTML = '<span>Portada del hub (Inicio)</span><span class="font-mono text-mono-sm text-tinta-suave">' + ALL_CLASSES.length + ' clases</span>';
+          inicioMenuBtn.addEventListener('click', () => { cerrarMenuClase(); volverAInicio(); });
+          menuClaseEl.appendChild(inicioMenuBtn);
 
-        const encClases = document.createElement('div');
-        encClases.className = 'px-2.5 py-1.5 font-label text-label-sm text-tinta-suave';
-        encClases.textContent = HUB.txt('menuClases', ALL_CLASSES.length);
-        menuClaseEl.appendChild(encClases);
+          const encClases = document.createElement('div');
+          encClases.className = 'px-2.5 py-1.5 font-label text-label-sm text-tinta-suave';
+          encClases.textContent = HUB.txt('menuClases', ALL_CLASSES.length);
+          menuClaseEl.appendChild(encClases);
 
-        ALL_CLASSES.forEach((c, idx) => {
-          const item = document.createElement('button');
-          item.type = 'button';
-          item.setAttribute('role', 'menuitem');
-          const activo = idx === claseIdx;
-          item.className = activo
-            ? 'w-full px-2.5 py-1.5 rounded bg-beige text-tinta font-label text-label-sm flex items-center justify-between gap-2 text-left'
-            : 'w-full px-2.5 py-1.5 rounded text-tinta font-label text-label-sm hover:bg-marfil flex items-center justify-between gap-2 text-left';
-          item.innerHTML = '<span>' + c.num + ' · ' + c.shortTitle + '</span><span class="font-mono text-mono-sm text-tinta-suave">' + HUB.arco(c.arc) + '</span>';
-          if (claseBloqueada(idx)) {
-            item.firstChild.textContent = '🔒 ' + c.num + ' · ' + c.shortTitle;
-            item.setAttribute('aria-disabled', 'true');
-            item.title = textoBloqueo(idx);
-            item.style.opacity = '.55';
-            item.style.cursor = 'not-allowed';
-          }
-          item.addEventListener('click', () => { cerrarMenuClase(); selectClass(idx); });
-          menuClaseEl.appendChild(item);
-        });
+          ALL_CLASSES.forEach((c, idx) => {
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.setAttribute('role', 'menuitem');
+            const activo = idx === claseIdx;
+            item.className = activo
+              ? 'w-full px-2.5 py-1.5 rounded bg-beige text-tinta font-label text-label-sm flex items-center gap-2 text-left'
+              : 'w-full px-2.5 py-1.5 rounded text-tinta font-label text-label-sm hover:bg-marfil flex items-center gap-2 text-left';
+            item.innerHTML = '<span class="truncate">' + c.num + ' · ' + c.shortTitle + '</span>';
+            if (claseBloqueada(idx)) {
+              item.firstChild.textContent = '🔒 ' + c.num + ' · ' + c.shortTitle;
+              item.setAttribute('aria-disabled', 'true');
+              item.title = textoBloqueo(idx);
+              item.style.opacity = '.55';
+              item.style.cursor = 'not-allowed';
+            }
+            item.addEventListener('click', () => { cerrarMenuClase(); selectClass(idx); });
+            menuClaseEl.appendChild(item);
+          });
 
-        const sep1 = document.createElement('div');
-        sep1.className = 'border-t border-borde-suave my-1';
-        menuClaseEl.appendChild(sep1);
+          return;
+        }
 
         const encCat = document.createElement('div');
         encCat.className = 'px-2.5 py-1.5 font-label text-label-sm text-tinta-suave';
