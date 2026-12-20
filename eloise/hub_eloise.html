@@ -809,6 +809,7 @@ button.border:is(.border-borde,.border-borde-suave,.border-transparent,[class*="
 th.border-b-2,th[class*="border-b-2"]{border-bottom:1px solid rgb(var(--c-borde)) !important}
 table thead th{border-bottom-width:1px !important;border-bottom-color:rgb(var(--c-borde)) !important}
 </style>
+<style id="opciones-estables">body .tz-opt,body .tz-sel,body .tz-ok,body .tz-no{border-width:2px}.tz-opt{position:relative;box-sizing:border-box}.tz-opt[data-res]::after{content:attr(data-res);position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:.75em;line-height:1;font-family:system-ui,sans-serif}</style>
 </head>
 <body class="bg-arena text-tinta font-body antialiased"><a class="tz-salto" href="#contenedor-ejercicios">Saltar a los ejercicios</a><div id="tz-voz" class="tz-sr" role="status"></div>
   <!-- REGLA: antes de añadir una función, ¿hace más fácil recordar el trabajo principal del curso (ver hub-config) o le da al alumno un segundo trabajo? Si es lo segundo, va a «más adelante». Sin puntos, rachas ni medallas hasta que el vínculo esté ganado. -->
@@ -1784,6 +1785,9 @@ table thead th{border-bottom-width:1px !important;border-bottom-color:rgb(var(--
       }
 
       function renderSelectorClases() {
+        const hPrev = selectorClasesEl.getBoundingClientRect().height, xPrev = selectorClasesEl.scrollLeft;
+        if (hPrev) selectorClasesEl.style.minHeight = hPrev + 'px';
+        requestAnimationFrame(() => { selectorClasesEl.style.minHeight = ''; selectorClasesEl.scrollLeft = xPrev; });
         selectorClasesEl.innerHTML = '';
         document.getElementById('clase-progreso-curso').textContent = 'Clase ' + ALL_CLASSES[claseIdx].num + ' de ' + ALL_CLASSES.length;
 
@@ -2198,7 +2202,7 @@ table thead th{border-bottom-width:1px !important;border-bottom-color:rgb(var(--
             fraseP.className = 'tz-frase';
             const huecoSpan = document.createElement('span');
             huecoSpan.className = 'inline-block min-w-[64px] px-2 py-0.5 mx-1 rounded border-b-2 border-borde bg-marfil text-center font-semibold';
-            huecoSpan.textContent = '___';
+            huecoSpan.textContent = '___'; huecoSpan.style.minWidth = (Math.max.apply(null, f.opciones.map((o) => o.length).concat([3])) + 2) + 'ch';
             fraseP.append(document.createTextNode(f.before), huecoSpan, document.createTextNode(f.after));
             body.appendChild(fraseP);
             const trText = idiomaApoyo === 'es-fr' ? (f.fr || f.en) : f.en;
@@ -2221,7 +2225,7 @@ table thead th{border-bottom-width:1px !important;border-bottom-color:rgb(var(--
               btn.textContent = op;
               btn.addEventListener('click', () => {
                 opts.querySelectorAll('button').forEach((b) => {
-                  b.className = 'tz-opt'; b.setAttribute('aria-pressed','false'); b.textContent = b.textContent.replace(/ [✓✕]$/, '');
+                  b.className = 'tz-opt'; b.setAttribute('aria-pressed','false'); b.removeAttribute('data-res');
                 });
                 btn.className = 'tz-opt tz-sel'; btn.setAttribute('aria-pressed','true');
                 huecoSpan.textContent = op;
@@ -2229,11 +2233,11 @@ table thead th{border-bottom-width:1px !important;border-bottom-color:rgb(var(--
                 timersPorFrase['s-' + cardEjIdx + '-' + fIdx] = setTimeout(() => {
                   if (op === f.correcta) {
                     pill.hidden = true;
-                    btn.className = 'tz-opt tz-ok'; btn.textContent = op + ' ✓'; document.getElementById('tz-voz').textContent = 'Correcto: ' + op;
+                    btn.className = 'tz-opt tz-ok'; btn.dataset.res = '✓'; document.getElementById('tz-voz').textContent = 'Correcto: ' + op;
                     marcarCompletada(cardEjIdx, fIdx);
                   } else {
                     intentosFallidos++;
-                    btn.className = 'tz-opt tz-no'; btn.textContent = op + ' ✕'; document.getElementById('tz-voz').textContent = 'Incorrecto: ' + op;
+                    btn.className = 'tz-opt tz-no'; btn.dataset.res = '✕'; document.getElementById('tz-voz').textContent = 'Incorrecto: ' + op;
                     if (intentosFallidos >= 3) actualizarFeedbackPill(pill, false, 'Solución: ' + f.correcta);
                     registrarError(cardEjIdx + '-' + fIdx, cardEjIdx, fIdx, (cardEjIdx + 1) + ' · ' + ej.nombre, f.before + '___' + f.after, op, f.correcta);
                   }
