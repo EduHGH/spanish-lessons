@@ -788,6 +788,7 @@ body header.rounded-md{border-radius:0}
 <style id="tr-sobre-imagen">
 /* traducciones sobre imágenes oscuras: blanco legible */
 #cls-hero-art ~ div .tz-tr,#inicio-hero-featured .tz-tr{color:#fff !important;opacity:.95 !important;text-shadow:0 1px 6px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.7)}
+.quote-kw{color:#F7BA3E;font-style:italic;font-weight:700}
 </style>
 <style id="escala-final">
 /* 1 · escala de radios: 28 widgets · 16 interior · pastilla botones */
@@ -1445,6 +1446,63 @@ body.tz-arriba header.rounded-md,body:has(#tz-linea:hover) header.rounded-md,bod
         return `<img src="${src}" alt="${alt}" class="w-full h-full object-cover" />`;
       }
 
+      const QUOTE_HIGHLIGHTS = {
+        "01": "psicología corporativa",
+        "02": "estoy un poco nervioso",
+        "03": "he hecho prácticas",
+        "04": "decidí hacer el máster",
+        "05": "vergüenza",
+        "06": "todavía no he visitado",
+        "07": "Me gustaría trabajar",
+        "08": "clima laboral",
+        "09": "para el viernes",
+        "10": "no creo que sea fácil",
+        "11": "veía las carreras",
+        "12": "trabajaré en España",
+        "13": "se cena más tarde",
+        "14": "terminé la carrera",
+        "15": "Ojalá me den el trabajo",
+        "16": "es posible que tenga",
+        "17": "guardo el informe",
+        "18": "cambies de enfoque",
+        "19": "está agotado",
+        "20": "sin embargo",
+        "R1": "he hecho prácticas",
+        "21": "yo que tú, miraría",
+        "22": "no te preocupes",
+        "23": "cita previa",
+        "24": "ganará quien tú digas",
+        "R2": "empecé el máster",
+        "25": "aunque cenemos más tarde",
+        "26": "no niego que tengas",
+        "R3": "guardo buenos recuerdos",
+        "27": "cuando llegue el camión",
+        "28": "bienestar laboral",
+        "29": "ojalá todo siga creciendo",
+        "R4": "trabajaré en Madrid"
+      };
+
+      function escapeHtmlQuote(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatQuoteWithHighlight(cls) {
+        const text = (cls && cls.patternSentence && cls.patternSentence.es) || "";
+        const num = String((cls && cls.num) || "").padStart(2, "0");
+        const kw = QUOTE_HIGHLIGHTS[cls && cls.num] || QUOTE_HIGHLIGHTS[num];
+        if (!kw) return "“" + escapeHtmlQuote(text) + "”";
+        const idx = text.toLowerCase().indexOf(kw.toLowerCase());
+        if (idx === -1) return "“" + escapeHtmlQuote(text) + "”";
+        const before = text.slice(0, idx);
+        const match = text.slice(idx, idx + kw.length);
+        const after = text.slice(idx + kw.length);
+        return "“" + escapeHtmlQuote(before) + '<span class="quote-kw">' + escapeHtmlQuote(match) + "</span>" + escapeHtmlQuote(after) + "”";
+      }
+
       const TRADUCCIONES_FR = {
         seleccion: { nombre: 'Choix multiple', indicacion: 'Choisis la bonne forme pour chaque phrase.' },
         huecos: { nombre: 'Texte à trous', indicacion: 'Écris le mot qui manque dans chaque phrase.' },
@@ -1884,7 +1942,7 @@ body.tz-arriba header.rounded-md,body:has(#tz-linea:hover) header.rounded-md,bod
         })();
         document.getElementById('clase-contexto').textContent = c.continuityFrom;
         document.getElementById('clase-subtitulo-gram').textContent = c.grammar;
-        document.getElementById('pattern-es').textContent = '“' + c.patternSentence.es + '”';
+        document.getElementById('pattern-es').innerHTML = formatQuoteWithHighlight(c);
         document.getElementById('pattern-en').textContent = c.patternSentence.en;
         const heroArtEl = document.getElementById('cls-hero-art');
         if (heroArtEl) heroArtEl.innerHTML = getClassPhotoHtml(c);
@@ -3957,7 +4015,7 @@ const interfCard = document.createElement('div');
             : (idiomaApoyo === 'es-fr' ? 'Lezione ' : 'Class ') + heroClass.num + (idiomaApoyo === 'es-fr' ? ' di ' : ' of ') + ALL_CLASSES.length + ' · ' + nombreCurso;
         }
         const heroQuoteEl = document.getElementById('inicio-hero-quote');
-        if (heroQuoteEl) heroQuoteEl.textContent = '“' + heroClass.patternSentence.es + '”';
+        if (heroQuoteEl) heroQuoteEl.innerHTML = formatQuoteWithHighlight(heroClass);
         const heroGrammarEl = document.getElementById('inicio-hero-grammar');
         if (heroGrammarEl) heroGrammarEl.textContent = heroClass.grammar;
 
@@ -4102,7 +4160,7 @@ const interfCard = document.createElement('div');
             const quote = document.createElement('p');
             quote.className = 'font-headline font-bold text-[16px] sm:text-[17px] text-[#FEFEFE] leading-[1.16] tracking-tight m-0 line-clamp-3';
             quote.style.textShadow = '0 2px 12px rgba(0,0,0,0.95), 0 1px 3px rgba(0,0,0,0.98)';
-            quote.textContent = '“' + c.patternSentence.es + '”';
+            quote.innerHTML = formatQuoteWithHighlight(c);
             centerWrap.appendChild(quote);
 
             if (idiomaApoyo !== 'es') {
