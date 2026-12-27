@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Hola! Your first Spanish class</title>
+<link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Capriola&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6FAF5;--w:#fff;--ink:#181D1A;--teal:#1B6B5A;--mint:#9EE9D3;--amber:#FFA038;--terra:#8F4D40}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Capriola,sans-serif}
+main{max-width:920px;margin:auto;padding:20px;display:grid;gap:16px}
+h1,h2,h3{font-family:Boogaloo,sans-serif;font-weight:400;line-height:1.1;margin:0 0 8px}
+h1{font-size:2.8rem}h2{font-size:2rem}h3{font-size:1.45rem}
+.box{background:var(--w);border:2px solid var(--ink);border-bottom-width:5px;border-radius:18px;padding:18px}
+nav,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,input{font:inherit;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:9px 16px;background:var(--w)}
+button{border-bottom-width:4px;cursor:pointer}
+button:active{transform:translateY(2px);border-bottom-width:2px}
+button[aria-selected=true],.go{background:var(--teal);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.card{text-align:center;border-radius:14px}
+.card b{display:block;font:400 1.7rem Boogaloo,sans-serif}
+.ar{display:block;direction:rtl;color:var(--teal)}
+.big{font:400 3.4rem Boogaloo,sans-serif;text-align:center;margin:8px}
+.center{justify-content:center}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+.sq{min-height:74px;border:2px solid var(--ink);border-radius:10px;background:var(--w);padding:4px;font-size:.72rem;text-align:center;overflow-wrap:anywhere}
+.sq.oca{background:var(--mint)}.sq.end{background:var(--amber)}
+.sq i{display:block;font:700 .75rem 'Space Mono',monospace}
+.tok{display:inline-block;border:2px solid var(--ink);border-radius:8px;padding:0 6px;margin:2px;background:var(--terra);color:#fff;font-style:normal}
+table{border-collapse:collapse;width:100%}td{border-top:2px solid #DAE5E0;padding:8px;vertical-align:top}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header class="box">
+  <h1 id="hi">¡Hola, campeón!</h1>
+  <p>Your first Spanish class: football, video games and a board game.</p>
+  <label class="row">What’s your name? <input id="name" autocomplete="off"></label>
+</header>
+<nav role="tablist" id="nav"></nav>
+
+<section class="box">
+  <h2>1. Saludos y mi mundo</h2>
+  <p>Tap a card, listen and repeat.</p>
+  <div class="grid" id="cards"></div>
+</section>
+
+<section class="box" hidden>
+  <h2>2. Palmas: clap the word</h2>
+  <p>Say the word and clap once for each part. Then tap “Clap” the same number of times.</p>
+  <div class="big" id="word"></div>
+  <div class="row center">
+    <button id="hear">Listen</button><button class="go" id="clap">Clap 👏</button>
+    <button id="check">Check</button><button id="next">Next word</button>
+  </div>
+  <p class="big" id="res" aria-live="polite"></p>
+</section>
+
+<section class="box" hidden>
+  <h2>3. Construye la frase</h2>
+  <p id="mean"></p>
+  <div class="row center" id="answer" style="min-height:52px"></div>
+  <hr>
+  <div class="row center" id="bank"></div>
+  <p class="big" id="fb" aria-live="polite"></p>
+  <div class="row center"><button id="reset">Try again</button><button class="go" id="nextS">Next sentence</button></div>
+</section>
+
+<section class="box" hidden>
+  <h2>4. La oca: you against your grown-up</h2>
+  <p>Roll, move and say the answer in Spanish. A green “oca” square jumps you to the next one. First to the goal wins.</p>
+  <div class="row"><button class="go" id="roll">Roll the dice 🎲</button><button id="again">New game</button><strong id="turn" aria-live="polite"></strong></div>
+  <div class="board" id="board"></div>
+</section>
+
+<section class="box" hidden>
+  <h2>How we learn</h2>
+  <div class="grid">
+    <div><h3>Play first</h3>Card and board games, so practice doesn’t feel like studying.</div>
+    <div><h3>Listen and speak</h3>Spanish sounds, and clapping syllables to feel the rhythm.</div>
+    <div><h3>Build sentences</h3>Put words in order, then say them aloud.</div>
+    <div><h3>Keep it fresh</h3>Short, varied activities with gentle correction, so he stays confident.</div>
+  </div>
+  <h2 style="margin-top:20px">First month: 8 classes, 2 a week</h2>
+  <table id="plan"></table>
+  <p>Every class ends with a game. Reading and writing grow little by little from the words he can already say. The plan adapts to his pace and to what he enjoys, including useful phrases for your holiday in Spain.</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const say=t=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=.8;speechSynthesis.speak(u)};
+const add=(p,tag,html,cls)=>{const e=document.createElement(tag);e.innerHTML=html;if(cls)e.className=cls;p.appendChild(e);return e};
+
+const panels=[...document.querySelectorAll('section')];
+['Hola','Palmas','Frases','La oca','Plan (for parents)'].forEach((n,i)=>{
+  const b=add($('nav'),'button',n);b.setAttribute('role','tab');b.setAttribute('aria-selected',!i);
+  b.onclick=()=>{panels.forEach((p,j)=>p.hidden=i!==j);[...$('nav').children].forEach((x,j)=>x.setAttribute('aria-selected',i===j))};
+});
+$('name').oninput=e=>{$('hi').textContent='¡Hola, '+(e.target.value.trim()||'campeón')+'!';if(!s)showS()};
+
+[['👋','¡Hola!','Hello','مرحبا'],['🙂','Me llamo…','My name is…','اسمي'],['⚽','el fútbol','football','كرة القدم'],['🥅','¡Gol!','Goal!','هدف'],['🎮','el videojuego','video game','لعبة فيديو'],['👍','Me gusta','I like','يعجبني'],['🤝','el equipo','team','فريق'],['👋','¡Adiós!','Goodbye','مع السلامة']]
+.forEach(([i,es,en,ar])=>add($('cards'),'button',`${i}<b lang="es">${es}</b>${en}<span class="ar" lang="ar">${ar}</span>`,'card').onclick=()=>say(es));
+
+const words=['gol','fút-bol','ba-lón','por-te-ro','e-qui-po','con-so-la'];
+let w=0,claps=0;
+const showW=()=>{claps=0;$('word').textContent=words[w].replace(/-/g,'');$('res').textContent=''};
+$('hear').onclick=()=>say(words[w].replace(/-/g,''));
+$('clap').onclick=()=>$('res').textContent='👏'.repeat(++claps);
+$('check').onclick=()=>{const ok=claps===words[w].split('-').length;$('res').textContent=ok?'¡Correcto!':'Otra vez: '+words[w];if(!ok)claps=0};
+$('next').onclick=()=>{w=(w+1)%words.length;showW()};
+showW();
+
+const S=[['Me llamo Leo','My name is Leo'],['Me gusta el fútbol','I like football'],['Soy del Real Madrid','I’m a Real Madrid fan'],['Me gusta la PlayStation','I like the PlayStation']];
+let s=0,n=0;
+function showS(){const nm=$('name').value.trim().split(' ')[0];if(nm){S[0][0]='Me llamo '+nm;S[0][1]='My name is '+nm}const ws=S[s][0].split(' ');n=0;$('mean').textContent=S[s][1];$('answer').innerHTML=$('bank').innerHTML=$('fb').innerHTML='';
+  [...ws.slice(1).reverse(),ws[0]].forEach(t=>{const b=add($('bank'),'button',t);b.onclick=()=>{
+    if(t!==ws[n]){$('fb').textContent='Casi… try another word';return}
+    $('answer').appendChild(b);b.onclick=null;$('fb').textContent='';
+    if(++n===ws.length){$('fb').textContent='¡Correcto!';say(S[s][0])}}})}
+$('reset').onclick=showS;
+$('nextS').onclick=()=>{s=(s+1)%S.length;showS()};
+showS();
+
+const Q=['Salida','Say “hello”','What’s your name?','Say “goal!”','🦢 Oca','Clap “fútbol”','Say “I like”','Name a team','Say “goodbye”','🦢 Oca','Do you like football?','Clap “portero”','Say “team”','Your favourite game?','🦢 Oca','Say “video game”','Do you like PlayStation?','Say your name and team','Teach your grown-up a word','🏆 Meta'];
+let pos=[0,0],t=0;
+function draw(msg){$('board').innerHTML='';
+  Q.forEach((q,i)=>add($('board'),'div',`<i>${i+1}</i>${q}<br>${pos.map((p,k)=>p===i?`<em class="tok">${k?'Adult':'Kid'}</em>`:'').join('')}`,'sq'+(q.includes('Oca')?' oca':i===19?' end':'')));
+  $('turn').textContent=msg||(t?'Adult’s turn':'Kid’s turn')}
+$('roll').onclick=()=>{if(pos.includes(19))return;const d=1+Math.random()*6|0;let p=Math.min(19,pos[t]+d),who=t?'Adult':'Kid',extra=false;
+  if(p===4||p===9){p+=5;extra=true}
+  pos[t]=p;if(!extra)t=1-t;
+  draw(p===19?`${who} wins! ¡Campeón!`:`${who} rolled ${d}.${extra?' ¡De oca a oca! Roll again.':''}`)};
+$('again').onclick=()=>{pos=[0,0];t=0;draw()};
+draw();
+
+[['Hola','Greetings and “Me llamo…”'],['Fútbol','Football words and syllable clapping'],['Me gusta','Likes and dislikes'],['Números','1–20 with scores and shirt numbers'],['Colores','Colours and football kits'],['Videojuegos','Actions: run, jump, play'],['De viaje','Ordering food and asking politely'],['La gran final','Review games and a short presentation about himself']]
+.forEach(([a,b],i)=>add($('plan'),'tr',`<td>${i+1}</td><td><strong>${a}</strong></td><td>${b}</td>`));
+</script>
+</body>
+</html>
